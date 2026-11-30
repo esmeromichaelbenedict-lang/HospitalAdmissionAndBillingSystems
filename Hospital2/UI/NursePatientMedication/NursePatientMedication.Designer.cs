@@ -53,9 +53,9 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(141, 79);
+            label2.Location = new Point(161, 105);
             label2.Name = "label2";
-            label2.Size = new Size(143, 32);
+            label2.Size = new Size(178, 41);
             label2.TabIndex = 25;
             label2.Text = "Medication";
             // 
@@ -70,9 +70,10 @@
             panel4.Controls.Add(button7);
             panel4.Controls.Add(button8);
             panel4.Controls.Add(btnPatient);
-            panel4.Location = new Point(-1, -2);
+            panel4.Location = new Point(-1, -3);
+            panel4.Margin = new Padding(3, 4, 3, 4);
             panel4.Name = "panel4";
-            panel4.Size = new Size(136, 752);
+            panel4.Size = new Size(155, 1003);
             panel4.TabIndex = 24;
             // 
             // btnDashboard
@@ -81,9 +82,10 @@
             btnDashboard.FlatStyle = FlatStyle.Popup;
             btnDashboard.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDashboard.ForeColor = Color.White;
-            btnDashboard.Location = new Point(0, 66);
+            btnDashboard.Location = new Point(0, 88);
+            btnDashboard.Margin = new Padding(3, 4, 3, 4);
             btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(136, 41);
+            btnDashboard.Size = new Size(155, 55);
             btnDashboard.TabIndex = 0;
             btnDashboard.Text = "Dashboard";
             btnDashboard.UseVisualStyleBackColor = false;
@@ -94,9 +96,10 @@
             btnLogout.FlatStyle = FlatStyle.Popup;
             btnLogout.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(0, 542);
+            btnLogout.Location = new Point(0, 723);
+            btnLogout.Margin = new Padding(3, 4, 3, 4);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(136, 41);
+            btnLogout.Size = new Size(155, 55);
             btnLogout.TabIndex = 3;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
@@ -105,26 +108,28 @@
             // 
             panel5.BackColor = SystemColors.AppWorkspace;
             panel5.Controls.Add(label16);
-            panel5.Location = new Point(150, 116);
+            panel5.Location = new Point(171, 155);
+            panel5.Margin = new Padding(3, 4, 3, 4);
             panel5.Name = "panel5";
-            panel5.Size = new Size(147, 104);
+            panel5.Size = new Size(168, 139);
             panel5.TabIndex = 2;
             // 
             // label16
             // 
             label16.AutoSize = true;
             label16.Font = new Font("Arial Narrow", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label16.Location = new Point(21, 20);
+            label16.Location = new Point(24, 27);
             label16.Name = "label16";
-            label16.Size = new Size(110, 29);
+            label16.Size = new Size(139, 35);
             label16.TabIndex = 0;
             label16.Text = "Hi, Admin!";
             // 
             // panel6
             // 
-            panel6.Location = new Point(122, 2);
+            panel6.Location = new Point(139, 3);
+            panel6.Margin = new Padding(3, 4, 3, 4);
             panel6.Name = "panel6";
-            panel6.Size = new Size(200, 79);
+            panel6.Size = new Size(229, 105);
             panel6.TabIndex = 1;
             // 
             // button6
@@ -133,9 +138,10 @@
             button6.FlatStyle = FlatStyle.Popup;
             button6.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button6.ForeColor = Color.White;
-            button6.Location = new Point(0, 217);
+            button6.Location = new Point(0, 289);
+            button6.Margin = new Padding(3, 4, 3, 4);
             button6.Name = "button6";
-            button6.Size = new Size(136, 41);
+            button6.Size = new Size(155, 55);
             button6.TabIndex = 1;
             button6.Text = "Nurses Notes";
             button6.UseVisualStyleBackColor = false;
@@ -146,9 +152,10 @@
             button7.FlatStyle = FlatStyle.Popup;
             button7.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button7.ForeColor = Color.White;
-            button7.Location = new Point(0, 179);
+            button7.Location = new Point(0, 239);
+            button7.Margin = new Padding(3, 4, 3, 4);
             button7.Name = "button7";
-            button7.Size = new Size(136, 41);
+            button7.Size = new Size(155, 55);
             button7.TabIndex = 1;
             button7.Text = "Medication";
             button7.UseVisualStyleBackColor = false;
@@ -159,9 +166,10 @@
             button8.FlatStyle = FlatStyle.Popup;
             button8.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button8.ForeColor = Color.White;
-            button8.Location = new Point(0, 141);
+            button8.Location = new Point(0, 188);
+            button8.Margin = new Padding(3, 4, 3, 4);
             button8.Name = "button8";
-            button8.Size = new Size(136, 41);
+            button8.Size = new Size(155, 55);
             button8.TabIndex = 1;
             button8.Text = "Add Patient";
             button8.UseVisualStyleBackColor = false;
@@ -172,9 +180,10 @@
             btnPatient.FlatStyle = FlatStyle.Popup;
             btnPatient.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPatient.ForeColor = Color.White;
-            btnPatient.Location = new Point(0, 106);
+            btnPatient.Location = new Point(0, 141);
+            btnPatient.Margin = new Padding(3, 4, 3, 4);
             btnPatient.Name = "btnPatient";
-            btnPatient.Size = new Size(136, 38);
+            btnPatient.Size = new Size(155, 51);
             btnPatient.TabIndex = 1;
             btnPatient.Text = "Patient";
             btnPatient.UseVisualStyleBackColor = false;
@@ -183,18 +192,19 @@
             // 
             panel1.BackColor = SystemColors.ActiveBorder;
             panel1.Controls.Add(label1);
-            panel1.Location = new Point(121, -2);
+            panel1.Location = new Point(138, -3);
+            panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1250, 70);
+            panel1.Size = new Size(1429, 93);
             panel1.TabIndex = 23;
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(20, 20);
+            label1.Location = new Point(23, 27);
             label1.Name = "label1";
-            label1.Size = new Size(94, 32);
+            label1.Size = new Size(118, 41);
             label1.TabIndex = 0;
             label1.Text = "Patient";
             // 
@@ -202,28 +212,32 @@
             // 
             dgvPatients.BackgroundColor = Color.White;
             dgvPatients.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPatients.Location = new Point(170, 264);
+            dgvPatients.Location = new Point(194, 352);
+            dgvPatients.Margin = new Padding(3, 4, 3, 4);
             dgvPatients.Name = "dgvPatients";
-            dgvPatients.Size = new Size(1064, 448);
+            dgvPatients.RowHeadersWidth = 51;
+            dgvPatients.Size = new Size(1216, 597);
             dgvPatients.TabIndex = 26;
             // 
             // dateTimePicker1
             // 
-            dateTimePicker1.Location = new Point(1036, 235);
+            dateTimePicker1.Location = new Point(1184, 313);
+            dateTimePicker1.Margin = new Padding(3, 4, 3, 4);
             dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(198, 23);
+            dateTimePicker1.Size = new Size(226, 27);
             dateTimePicker1.TabIndex = 27;
             // 
             // NursePatientMedication
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1370, 749);
+            ClientSize = new Size(1566, 999);
             Controls.Add(dateTimePicker1);
             Controls.Add(dgvPatients);
             Controls.Add(label2);
             Controls.Add(panel4);
             Controls.Add(panel1);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "NursePatientMedication";
             Text = "NursePatientMedication";
             panel4.ResumeLayout(false);
