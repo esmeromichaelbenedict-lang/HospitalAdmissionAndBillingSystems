@@ -33,7 +33,6 @@
             panel5 = new Panel();
             label16 = new Label();
             panel6 = new Panel();
-            button6 = new Button();
             button7 = new Button();
             btnAdmitting = new Button();
             btnPatient = new Button();
@@ -92,7 +91,6 @@
             panel4.Controls.Add(btnLogout);
             panel4.Controls.Add(panel5);
             panel4.Controls.Add(panel6);
-            panel4.Controls.Add(button6);
             panel4.Controls.Add(button7);
             panel4.Controls.Add(btnAdmitting);
             panel4.Controls.Add(btnPatient);
@@ -141,19 +139,6 @@
             panel6.Name = "panel6";
             panel6.Size = new Size(200, 79);
             panel6.TabIndex = 1;
-            // 
-            // button6
-            // 
-            button6.BackColor = Color.FromArgb(0, 0, 64);
-            button6.FlatStyle = FlatStyle.Popup;
-            button6.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button6.ForeColor = Color.White;
-            button6.Location = new Point(0, 217);
-            button6.Name = "button6";
-            button6.Size = new Size(116, 41);
-            button6.TabIndex = 1;
-            button6.Text = "Manage User";
-            button6.UseVisualStyleBackColor = false;
             // 
             // button7
             // 
@@ -649,7 +634,6 @@
         private Panel panel5;
         private Label label16;
         private Panel panel6;
-        private Button button6;
         private Button button7;
         private Button btnAdmitting;
         private Button btnPatient;

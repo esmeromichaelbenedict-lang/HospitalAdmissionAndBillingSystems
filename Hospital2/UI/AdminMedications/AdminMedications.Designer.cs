@@ -81,6 +81,8 @@
             label12 = new Label();
             label14 = new Label();
             Medications = new Label();
+            button1 = new Button();
+            button2 = new Button();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
             panel1.SuspendLayout();
@@ -103,6 +105,8 @@
             // panel4
             // 
             panel4.BackColor = Color.FromArgb(0, 0, 64);
+            panel4.Controls.Add(button2);
+            panel4.Controls.Add(button1);
             panel4.Controls.Add(btnDashboard);
             panel4.Controls.Add(btnLogout);
             panel4.Controls.Add(panel5);
@@ -655,6 +659,32 @@
             Medications.TabIndex = 18;
             Medications.Text = "Dose:";
             // 
+            // button1
+            // 
+            button1.BackColor = Color.FromArgb(0, 0, 64);
+            button1.FlatStyle = FlatStyle.Popup;
+            button1.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(0, 257);
+            button1.Name = "button1";
+            button1.Size = new Size(136, 41);
+            button1.TabIndex = 4;
+            button1.Text = "Discharge";
+            button1.UseVisualStyleBackColor = false;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.FromArgb(0, 0, 64);
+            button2.FlatStyle = FlatStyle.Popup;
+            button2.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button2.ForeColor = Color.White;
+            button2.Location = new Point(0, 297);
+            button2.Name = "button2";
+            button2.Size = new Size(136, 41);
+            button2.TabIndex = 5;
+            button2.Text = "Services";
+            button2.UseVisualStyleBackColor = false;
+            // 
             // AdminMedications
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -742,5 +772,7 @@
         private Label label13;
         private Label label8;
         private Label label6;
+        private Button button1;
+        private Button button2;
     }
 }
