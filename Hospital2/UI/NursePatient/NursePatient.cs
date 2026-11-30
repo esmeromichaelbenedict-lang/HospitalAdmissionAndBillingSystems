@@ -1,11 +1,16 @@
-﻿using HospitalPRAC.BusinessLogic.Controller;
+﻿using Hospital2;
+using HospitalPRAC.BusinessLogic.Controller;
 using HospitalPRAC.Model;
+using HospitalUI.UI.NursesNotes;
 
 namespace HospitalUI.UI.NursePatient
 {
     public partial class NursePatient : Form
     {
         private readonly NurseCensusController _controller = new NurseCensusController();
+
+        // BAGO: Admission ID ng patient na naka-open sa profile popup
+        private int _currentAdmissionId;
 
         public NursePatient()
         {
@@ -33,6 +38,7 @@ namespace HospitalUI.UI.NursePatient
             Load += NursePatient_Load;
             btnSearch.Click += btnSearch_Click;
             dgvPatients.CellDoubleClick += dgvPatients_CellDoubleClick;
+            btnMedication.Click += btnMedication_Click;   // BAGO
         }
 
         // FORM LOAD
@@ -129,6 +135,8 @@ namespace HospitalUI.UI.NursePatient
         // PATIENT PROFILE PANEL
         private void ShowProfile(CensusPatientProfile profile)
         {
+            _currentAdmissionId = profile.AdmissionID;   // BAGO
+
             // Patient Profile
             lblFullName.Text = profile.FullName;
             lblAdmissionID.Text = profile.AdmissionID.ToString();
@@ -148,6 +156,34 @@ namespace HospitalUI.UI.NursePatient
             lblStatus.Text = profile.Status;
 
             OpenProfileWindow();
+        }
+
+        // BAGO: MEDICATION BUTTON (nasa loob ng profile popup)
+        private void btnMedication_Click(object? sender, EventArgs e)
+        {
+            if (_currentAdmissionId <= 0)
+            {
+                MessageBox.Show("No patient selected.");
+                return;
+            }
+
+            try
+            {
+                // Ang may-ari ay ang profile popup, para lumabas ito sa ibabaw niya
+                IWin32Window owner = pnlProfile.FindForm() ?? this;
+
+                using var medicationForm = new global::HospitalUI.UI.NursePatientMedication.NursePatientMedication(_currentAdmissionId);
+                medicationForm.StartPosition = FormStartPosition.CenterParent;
+                medicationForm.ShowDialog(owner);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error opening Medication:\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         // POPUP WINDOW: nagagalaw (i-drag ang title bar) at may X button
@@ -223,6 +259,53 @@ namespace HospitalUI.UI.NursePatient
                 width += SystemInformation.VerticalScrollBarWidth;
 
             return new Size(Math.Min(width, maxWidth), Math.Min(height, maxHeight));
+        }
+
+        private void btnNursesNotes_Click(object sender, EventArgs e)
+        {
+            if (_currentAdmissionId <= 0)
+            {
+                MessageBox.Show("No patient selected.");
+                return;
+            }
+
+            try
+            {
+                IWin32Window owner = pnlProfile.FindForm() ?? this;
+
+                using var notesForm = new global::HospitalUI.UI.NursePatientNotes.NursePatientNotes(_currentAdmissionId);
+                notesForm.StartPosition = FormStartPosition.CenterParent;
+                notesForm.ShowDialog(owner);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error opening Nurses Notes:\n" + ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnNursesNotess_Click(object sender, EventArgs e)
+        {
+            var nursesNotesForm = new global::HospitalUI.UI.NursesNotes.NursesNotes();
+            nursesNotesForm.FormClosed += (s, args) => this.Show();
+            nursesNotesForm.Show();
+            this.Hide();
+        }
+
+        private void btnMedicationss_Click(object sender, EventArgs e)
+        {
+            var medicationForm = new global::HospitalUI.UI.NurseMedication.NurseMedication();
+            medicationForm.FormClosed += (s, args) => this.Show();
+            medicationForm.Show();
+            this.Hide();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            Form1 loginForm = new Form1();
+            loginForm.FormClosed += (s, args) => this.Close();
+            loginForm.Show();
+            this.Hide();
         }
     }
 }

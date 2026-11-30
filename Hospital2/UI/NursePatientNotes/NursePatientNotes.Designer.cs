@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            dataGridView1 = new DataGridView();
-            dateTimePicker1 = new DateTimePicker();
-            btnSearch = new Button();
+            dgvNotes = new DataGridView();
+            dtpFilterDate = new DateTimePicker();
+            btnAddNotes = new Button();
             label1 = new Label();
             panel4 = new Panel();
             btnDashboard = new Button();
@@ -44,64 +44,64 @@
             btnPatient = new Button();
             panel1 = new Panel();
             label3 = new Label();
-            panel2 = new Panel();
-            button3 = new Button();
-            button4 = new Button();
+            pnlAddNote = new Panel();
+            btnAddNote = new Button();
+            btnCancel = new Button();
             panel7 = new Panel();
-            textBox4 = new TextBox();
-            textBox2 = new TextBox();
-            textBox3 = new TextBox();
+            txtResponse = new TextBox();
+            txtAction = new TextBox();
+            txtData = new TextBox();
             label9 = new Label();
             label11 = new Label();
             label12 = new Label();
             panel3 = new Panel();
             label2 = new Label();
-            comboBox2 = new ComboBox();
+            cmbStatus = new ComboBox();
             label4 = new Label();
-            comboBox1 = new ComboBox();
+            cmbNurse = new ComboBox();
             label7 = new Label();
-            dateTimePicker2 = new DateTimePicker();
-            textBox1 = new TextBox();
+            dtpNoteDateTime = new DateTimePicker();
+            txtFocus = new TextBox();
             label6 = new Label();
             label5 = new Label();
             button1 = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvNotes).BeginInit();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
             panel1.SuspendLayout();
-            panel2.SuspendLayout();
+            pnlAddNote.SuspendLayout();
             panel7.SuspendLayout();
             panel3.SuspendLayout();
             SuspendLayout();
             // 
-            // dataGridView1
+            // dgvNotes
             // 
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(170, 239);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1163, 369);
-            dataGridView1.TabIndex = 93;
+            dgvNotes.BackgroundColor = Color.White;
+            dgvNotes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvNotes.Location = new Point(170, 239);
+            dgvNotes.Name = "dgvNotes";
+            dgvNotes.Size = new Size(1163, 369);
+            dgvNotes.TabIndex = 93;
             // 
-            // dateTimePicker1
+            // dtpFilterDate
             // 
-            dateTimePicker1.Location = new Point(821, 210);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(228, 23);
-            dateTimePicker1.TabIndex = 92;
+            dtpFilterDate.Location = new Point(821, 210);
+            dtpFilterDate.Name = "dtpFilterDate";
+            dtpFilterDate.Size = new Size(228, 23);
+            dtpFilterDate.TabIndex = 92;
             // 
-            // btnSearch
+            // btnAddNotes
             // 
-            btnSearch.BackColor = Color.FromArgb(0, 192, 0);
-            btnSearch.FlatStyle = FlatStyle.Popup;
-            btnSearch.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(1197, 192);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(136, 41);
-            btnSearch.TabIndex = 91;
-            btnSearch.Text = "Add Notes";
-            btnSearch.UseVisualStyleBackColor = false;
+            btnAddNotes.BackColor = Color.FromArgb(0, 192, 0);
+            btnAddNotes.FlatStyle = FlatStyle.Popup;
+            btnAddNotes.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAddNotes.ForeColor = Color.White;
+            btnAddNotes.Location = new Point(1197, 192);
+            btnAddNotes.Name = "btnAddNotes";
+            btnAddNotes.Size = new Size(136, 41);
+            btnAddNotes.TabIndex = 91;
+            btnAddNotes.Text = "Add Notes";
+            btnAddNotes.UseVisualStyleBackColor = false;
             // 
             // label1
             // 
@@ -183,7 +183,7 @@
             // 
             // button6
             // 
-            button6.BackColor = Color.FromArgb(0, 0, 64);
+            button6.BackColor = Color.MidnightBlue;
             button6.FlatStyle = FlatStyle.Popup;
             button6.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button6.ForeColor = Color.White;
@@ -196,7 +196,7 @@
             // 
             // button7
             // 
-            button7.BackColor = Color.MidnightBlue;
+            button7.BackColor = Color.FromArgb(0, 0, 64);
             button7.FlatStyle = FlatStyle.Popup;
             button7.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button7.ForeColor = Color.White;
@@ -206,6 +206,7 @@
             button7.TabIndex = 1;
             button7.Text = "Medication";
             button7.UseVisualStyleBackColor = false;
+            button7.Click += button7_Click;
             // 
             // button8
             // 
@@ -219,6 +220,7 @@
             button8.TabIndex = 1;
             button8.Text = "Add Patient";
             button8.UseVisualStyleBackColor = false;
+            button8.Click += button8_Click;
             // 
             // btnPatient
             // 
@@ -252,49 +254,49 @@
             label3.TabIndex = 0;
             label3.Text = "Nurse";
             // 
-            // panel2
+            // pnlAddNote
             // 
-            panel2.Controls.Add(button3);
-            panel2.Controls.Add(button4);
-            panel2.Controls.Add(panel7);
-            panel2.Controls.Add(panel3);
-            panel2.Location = new Point(361, 258);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(800, 444);
-            panel2.TabIndex = 94;
+            pnlAddNote.Controls.Add(btnAddNote);
+            pnlAddNote.Controls.Add(btnCancel);
+            pnlAddNote.Controls.Add(panel7);
+            pnlAddNote.Controls.Add(panel3);
+            pnlAddNote.Location = new Point(231, 260);
+            pnlAddNote.Name = "pnlAddNote";
+            pnlAddNote.Size = new Size(800, 444);
+            pnlAddNote.TabIndex = 94;
             // 
-            // button3
+            // btnAddNote
             // 
-            button3.BackColor = Color.FromArgb(0, 192, 0);
-            button3.FlatStyle = FlatStyle.Popup;
-            button3.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.ForeColor = Color.White;
-            button3.Location = new Point(659, 393);
-            button3.Name = "button3";
-            button3.Size = new Size(123, 36);
-            button3.TabIndex = 5;
-            button3.Text = "Add Note";
-            button3.UseVisualStyleBackColor = false;
+            btnAddNote.BackColor = Color.FromArgb(0, 192, 0);
+            btnAddNote.FlatStyle = FlatStyle.Popup;
+            btnAddNote.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAddNote.ForeColor = Color.White;
+            btnAddNote.Location = new Point(659, 393);
+            btnAddNote.Name = "btnAddNote";
+            btnAddNote.Size = new Size(123, 36);
+            btnAddNote.TabIndex = 5;
+            btnAddNote.Text = "Add Note";
+            btnAddNote.UseVisualStyleBackColor = false;
             // 
-            // button4
+            // btnCancel
             // 
-            button4.BackColor = Color.Gray;
-            button4.FlatStyle = FlatStyle.Popup;
-            button4.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button4.ForeColor = Color.White;
-            button4.Location = new Point(511, 393);
-            button4.Name = "button4";
-            button4.Size = new Size(123, 36);
-            button4.TabIndex = 11;
-            button4.Text = "Cancel";
-            button4.UseVisualStyleBackColor = false;
+            btnCancel.BackColor = Color.Gray;
+            btnCancel.FlatStyle = FlatStyle.Popup;
+            btnCancel.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCancel.ForeColor = Color.White;
+            btnCancel.Location = new Point(511, 393);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(123, 36);
+            btnCancel.TabIndex = 11;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
             // 
             // panel7
             // 
             panel7.BackColor = Color.White;
-            panel7.Controls.Add(textBox4);
-            panel7.Controls.Add(textBox2);
-            panel7.Controls.Add(textBox3);
+            panel7.Controls.Add(txtResponse);
+            panel7.Controls.Add(txtAction);
+            panel7.Controls.Add(txtData);
             panel7.Controls.Add(label9);
             panel7.Controls.Add(label11);
             panel7.Controls.Add(label12);
@@ -303,29 +305,29 @@
             panel7.Size = new Size(457, 341);
             panel7.TabIndex = 10;
             // 
-            // textBox4
+            // txtResponse
             // 
-            textBox4.Location = new Point(20, 231);
-            textBox4.Multiline = true;
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(401, 65);
-            textBox4.TabIndex = 10;
+            txtResponse.Location = new Point(20, 231);
+            txtResponse.Multiline = true;
+            txtResponse.Name = "txtResponse";
+            txtResponse.Size = new Size(401, 65);
+            txtResponse.TabIndex = 10;
             // 
-            // textBox2
+            // txtAction
             // 
-            textBox2.Location = new Point(20, 122);
-            textBox2.Multiline = true;
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(401, 62);
-            textBox2.TabIndex = 9;
+            txtAction.Location = new Point(20, 122);
+            txtAction.Multiline = true;
+            txtAction.Name = "txtAction";
+            txtAction.Size = new Size(401, 62);
+            txtAction.TabIndex = 9;
             // 
-            // textBox3
+            // txtData
             // 
-            textBox3.Location = new Point(20, 33);
-            textBox3.Multiline = true;
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(401, 57);
-            textBox3.TabIndex = 8;
+            txtData.Location = new Point(20, 33);
+            txtData.Multiline = true;
+            txtData.Name = "txtData";
+            txtData.Size = new Size(401, 57);
+            txtData.TabIndex = 8;
             // 
             // label9
             // 
@@ -358,12 +360,12 @@
             // 
             panel3.BackColor = Color.White;
             panel3.Controls.Add(label2);
-            panel3.Controls.Add(comboBox2);
+            panel3.Controls.Add(cmbStatus);
             panel3.Controls.Add(label4);
-            panel3.Controls.Add(comboBox1);
+            panel3.Controls.Add(cmbNurse);
             panel3.Controls.Add(label7);
-            panel3.Controls.Add(dateTimePicker2);
-            panel3.Controls.Add(textBox1);
+            panel3.Controls.Add(dtpNoteDateTime);
+            panel3.Controls.Add(txtFocus);
             panel3.Controls.Add(label6);
             panel3.Controls.Add(label5);
             panel3.Location = new Point(20, 38);
@@ -381,30 +383,30 @@
             label2.TabIndex = 0;
             label2.Text = "Add Nursing Notes";
             // 
-            // comboBox2
+            // cmbStatus
             // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(20, 266);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(254, 23);
-            comboBox2.TabIndex = 8;
+            cmbStatus.FormattingEnabled = true;
+            cmbStatus.Location = new Point(20, 266);
+            cmbStatus.Name = "cmbStatus";
+            cmbStatus.Size = new Size(254, 23);
+            cmbStatus.TabIndex = 8;
             // 
             // label4
             // 
             label4.AutoSize = true;
             label4.Location = new Point(20, 48);
             label4.Name = "label4";
-            label4.Size = new Size(74, 15);
+            label4.Size = new Size(73, 15);
             label4.TabIndex = 1;
             label4.Text = "Date / Time*";
             // 
-            // comboBox1
+            // cmbNurse
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(20, 212);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(254, 23);
-            comboBox1.TabIndex = 6;
+            cmbNurse.FormattingEnabled = true;
+            cmbNurse.Location = new Point(20, 212);
+            cmbNurse.Name = "cmbNurse";
+            cmbNurse.Size = new Size(254, 23);
+            cmbNurse.TabIndex = 6;
             // 
             // label7
             // 
@@ -415,20 +417,20 @@
             label7.TabIndex = 7;
             label7.Text = "Status";
             // 
-            // dateTimePicker2
+            // dtpNoteDateTime
             // 
-            dateTimePicker2.Location = new Point(20, 66);
-            dateTimePicker2.Name = "dateTimePicker2";
-            dateTimePicker2.Size = new Size(254, 23);
-            dateTimePicker2.TabIndex = 2;
+            dtpNoteDateTime.Location = new Point(20, 66);
+            dtpNoteDateTime.Name = "dtpNoteDateTime";
+            dtpNoteDateTime.Size = new Size(254, 23);
+            dtpNoteDateTime.TabIndex = 2;
             // 
-            // textBox1
+            // txtFocus
             // 
-            textBox1.Location = new Point(20, 133);
-            textBox1.Multiline = true;
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(254, 45);
-            textBox1.TabIndex = 4;
+            txtFocus.Location = new Point(20, 133);
+            txtFocus.Multiline = true;
+            txtFocus.Name = "txtFocus";
+            txtFocus.Size = new Size(254, 45);
+            txtFocus.TabIndex = 4;
             // 
             // label6
             // 
@@ -460,6 +462,7 @@
             button1.TabIndex = 95;
             button1.Text = "View in Chart";
             button1.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // NursePatientNotes
             // 
@@ -467,22 +470,24 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1370, 749);
             Controls.Add(button1);
-            Controls.Add(panel2);
-            Controls.Add(dataGridView1);
-            Controls.Add(dateTimePicker1);
-            Controls.Add(btnSearch);
+            Controls.Add(pnlAddNote);
+            Controls.Add(dgvNotes);
+            Controls.Add(dtpFilterDate);
+            Controls.Add(btnAddNotes);
             Controls.Add(label1);
             Controls.Add(panel4);
             Controls.Add(panel1);
             Name = "NursePatientNotes";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "NursePatientNotes";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            WindowState = FormWindowState.Maximized;
+            ((System.ComponentModel.ISupportInitialize)dgvNotes).EndInit();
             panel4.ResumeLayout(false);
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            panel2.ResumeLayout(false);
+            pnlAddNote.ResumeLayout(false);
             panel7.ResumeLayout(false);
             panel7.PerformLayout();
             panel3.ResumeLayout(false);
@@ -493,9 +498,9 @@
 
         #endregion
 
-        private DataGridView dataGridView1;
-        private DateTimePicker dateTimePicker1;
-        private Button btnSearch;
+        private DataGridView dgvNotes;
+        private DateTimePicker dtpFilterDate;
+        private Button btnAddNotes;
         private Label label1;
         private Panel panel4;
         private Button btnDashboard;
@@ -509,24 +514,24 @@
         private Button btnPatient;
         private Panel panel1;
         private Label label3;
-        private Panel panel2;
-        private Button button3;
-        private Button button4;
+        private Panel pnlAddNote;
+        private Button btnAddNote;
+        private Button btnCancel;
         private Panel panel7;
-        private TextBox textBox4;
-        private TextBox textBox2;
-        private TextBox textBox3;
+        private TextBox txtResponse;
+        private TextBox txtAction;
+        private TextBox txtData;
         private Label label9;
         private Label label11;
         private Label label12;
         private Panel panel3;
         private Label label2;
-        private ComboBox comboBox2;
+        private ComboBox cmbStatus;
         private Label label4;
-        private ComboBox comboBox1;
+        private ComboBox cmbNurse;
         private Label label7;
-        private DateTimePicker dateTimePicker2;
-        private TextBox textBox1;
+        private DateTimePicker dtpNoteDateTime;
+        private TextBox txtFocus;
         private Label label6;
         private Label label5;
         private Button button1;

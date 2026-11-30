@@ -3,7 +3,10 @@ using Hospital2.UI;
 using HospitalPRAC.BusinessLogic.Controller;
 using HospitalPRAC.Model;
 using HospitalPRAC.UI.RoomUI;
+using HospitalUI.UI.AdminDiagnosisUI;
+using HospitalUI.UI.AdminDischargeUI;
 using HospitalUI.UI.AdminMedications;
+using HospitalUI.UI.AdminServicesUI;
 
 namespace HospitalPRAC.UI.AdminPatient
 {
@@ -535,6 +538,31 @@ namespace HospitalPRAC.UI.AdminPatient
             AdminMedications adminMedications = new AdminMedications();
             adminMedications.FormClosed += (s, args) => this.Close();
             adminMedications.Show();
+            this.Hide();
+        }
+
+        private void btnDiagnosis_Click(object sender, EventArgs e)
+        {
+            AdminDiagnosisUI diagnosisForm = new AdminDiagnosisUI();
+            diagnosisForm.FormClosed += (s, args) => this.Close();
+            diagnosisForm.Show();
+            this.Hide();
+        }
+
+        private void btnDischarge_Click(object sender, EventArgs e)
+        {
+            AdminDischargePatientUI dischargeForm = new AdminDischargePatientUI();
+            dischargeForm.FormClosed += (s, args) => this.Close();
+            dischargeForm.Show();
+            this.Hide();
+
+        }
+
+        private void btnServices_Click(object sender, EventArgs e)
+        {
+            AdminServicesUI servicesForm = new AdminServicesUI();
+            servicesForm.FormClosed += (s, args) => this.Close();
+            servicesForm.Show();
             this.Hide();
         }
     }

@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             label2 = new Label();
-            dataGridView1 = new DataGridView();
-            dateTimePicker1 = new DateTimePicker();
+            dgvMedications = new DataGridView();
+            dtpFilterDate = new DateTimePicker();
             btnSearch = new Button();
             txtSearch = new TextBox();
             label1 = new Label();
@@ -47,19 +47,19 @@
             btnPatient = new Button();
             panel1 = new Panel();
             label3 = new Label();
-            panel2 = new Panel();
+            pnlGive = new Panel();
             panel3 = new Panel();
-            label5 = new Label();
-            dateTimePicker2 = new DateTimePicker();
-            comboBox1 = new ComboBox();
+            btnGive = new Button();
+            cmbNurse = new ComboBox();
             label6 = new Label();
-            button2 = new Button();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            label5 = new Label();
+            dtpGiveDateTime = new DateTimePicker();
+            ((System.ComponentModel.ISupportInitialize)dgvMedications).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvPatients).BeginInit();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
             panel1.SuspendLayout();
-            panel2.SuspendLayout();
+            pnlGive.SuspendLayout();
             panel3.SuspendLayout();
             SuspendLayout();
             // 
@@ -74,21 +74,21 @@
             label2.TabIndex = 0;
             label2.Text = "Welcome Back, Nurse!";
             // 
-            // dataGridView1
+            // dgvMedications
             // 
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(170, 435);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1163, 250);
-            dataGridView1.TabIndex = 85;
+            dgvMedications.BackgroundColor = Color.White;
+            dgvMedications.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvMedications.Location = new Point(170, 435);
+            dgvMedications.Name = "dgvMedications";
+            dgvMedications.Size = new Size(1163, 250);
+            dgvMedications.TabIndex = 85;
             // 
-            // dateTimePicker1
+            // dtpFilterDate
             // 
-            dateTimePicker1.Location = new Point(1105, 210);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(228, 23);
-            dateTimePicker1.TabIndex = 83;
+            dtpFilterDate.Location = new Point(1105, 210);
+            dtpFilterDate.Name = "dtpFilterDate";
+            dtpFilterDate.Size = new Size(228, 23);
+            dtpFilterDate.TabIndex = 83;
             // 
             // btnSearch
             // 
@@ -157,6 +157,7 @@
             btnDashboard.TabIndex = 0;
             btnDashboard.Text = "Dashboard";
             btnDashboard.UseVisualStyleBackColor = false;
+            btnDashboard.Click += btnDashboard_Click;
             // 
             // btnLogout
             // 
@@ -170,6 +171,7 @@
             btnLogout.TabIndex = 3;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // panel5
             // 
@@ -209,6 +211,7 @@
             button6.TabIndex = 1;
             button6.Text = "Nurses Notes";
             button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
             // 
             // button7
             // 
@@ -235,6 +238,7 @@
             button8.TabIndex = 1;
             button8.Text = "Add Patient";
             button8.UseVisualStyleBackColor = false;
+            button8.Click += button8_Click;
             // 
             // btnPatient
             // 
@@ -248,6 +252,7 @@
             btnPatient.TabIndex = 1;
             btnPatient.Text = "Patient";
             btnPatient.UseVisualStyleBackColor = false;
+            btnPatient.Click += btnPatient_Click;
             // 
             // panel1
             // 
@@ -268,50 +273,47 @@
             label3.TabIndex = 0;
             label3.Text = "Nurse";
             // 
-            // panel2
+            // pnlGive
             // 
-            panel2.Controls.Add(panel3);
-            panel2.Location = new Point(610, 417);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(346, 268);
-            panel2.TabIndex = 86;
+            pnlGive.Controls.Add(panel3);
+            pnlGive.Location = new Point(579, 239);
+            pnlGive.Name = "pnlGive";
+            pnlGive.Size = new Size(346, 268);
+            pnlGive.TabIndex = 86;
             // 
             // panel3
             // 
             panel3.BackColor = Color.White;
-            panel3.Controls.Add(button2);
-            panel3.Controls.Add(comboBox1);
+            panel3.Controls.Add(btnGive);
+            panel3.Controls.Add(cmbNurse);
             panel3.Controls.Add(label6);
             panel3.Controls.Add(label5);
-            panel3.Controls.Add(dateTimePicker2);
+            panel3.Controls.Add(dtpGiveDateTime);
             panel3.Location = new Point(30, 19);
             panel3.Name = "panel3";
             panel3.Size = new Size(288, 229);
             panel3.TabIndex = 10;
             // 
-            // label5
+            // btnGive
             // 
-            label5.AutoSize = true;
-            label5.Location = new Point(20, 14);
-            label5.Name = "label5";
-            label5.Size = new Size(74, 15);
-            label5.TabIndex = 1;
-            label5.Text = "Date / Time*";
+            btnGive.BackColor = Color.FromArgb(0, 0, 64);
+            btnGive.FlatStyle = FlatStyle.Popup;
+            btnGive.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnGive.ForeColor = Color.White;
+            btnGive.Location = new Point(72, 164);
+            btnGive.Name = "btnGive";
+            btnGive.Size = new Size(136, 41);
+            btnGive.TabIndex = 87;
+            btnGive.Text = "Give";
+            btnGive.UseVisualStyleBackColor = false;
             // 
-            // dateTimePicker2
+            // cmbNurse
             // 
-            dateTimePicker2.Location = new Point(20, 41);
-            dateTimePicker2.Name = "dateTimePicker2";
-            dateTimePicker2.Size = new Size(254, 23);
-            dateTimePicker2.TabIndex = 2;
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(20, 116);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(254, 23);
-            comboBox1.TabIndex = 8;
+            cmbNurse.FormattingEnabled = true;
+            cmbNurse.Location = new Point(20, 116);
+            cmbNurse.Name = "cmbNurse";
+            cmbNurse.Size = new Size(254, 23);
+            cmbNurse.TabIndex = 8;
             // 
             // label6
             // 
@@ -322,27 +324,30 @@
             label6.TabIndex = 7;
             label6.Text = "Nurse*";
             // 
-            // button2
+            // label5
             // 
-            button2.BackColor = Color.FromArgb(0, 0, 64);
-            button2.FlatStyle = FlatStyle.Popup;
-            button2.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(72, 164);
-            button2.Name = "button2";
-            button2.Size = new Size(136, 41);
-            button2.TabIndex = 87;
-            button2.Text = "Give";
-            button2.UseVisualStyleBackColor = false;
+            label5.AutoSize = true;
+            label5.Location = new Point(20, 14);
+            label5.Name = "label5";
+            label5.Size = new Size(73, 15);
+            label5.TabIndex = 1;
+            label5.Text = "Date / Time*";
+            // 
+            // dtpGiveDateTime
+            // 
+            dtpGiveDateTime.Location = new Point(20, 41);
+            dtpGiveDateTime.Name = "dtpGiveDateTime";
+            dtpGiveDateTime.Size = new Size(254, 23);
+            dtpGiveDateTime.TabIndex = 2;
             // 
             // NurseMedication
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1370, 749);
-            Controls.Add(panel2);
-            Controls.Add(dataGridView1);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(pnlGive);
+            Controls.Add(dgvMedications);
+            Controls.Add(dtpFilterDate);
             Controls.Add(btnSearch);
             Controls.Add(txtSearch);
             Controls.Add(label1);
@@ -351,14 +356,14 @@
             Controls.Add(panel1);
             Name = "NurseMedication";
             Text = "NurseMedication";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvMedications).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvPatients).EndInit();
             panel4.ResumeLayout(false);
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            panel2.ResumeLayout(false);
+            pnlGive.ResumeLayout(false);
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             ResumeLayout(false);
@@ -376,8 +381,8 @@
         private Button btnPatient;
         private Panel panel1;
         private Label label2;
-        private DataGridView dataGridView1;
-        private DateTimePicker dateTimePicker1;
+        private DataGridView dgvMedications;
+        private DateTimePicker dtpFilterDate;
         private Button btnSearch;
         private TextBox txtSearch;
         private Label label1;
@@ -386,12 +391,12 @@
         private Button button7;
         private Button button8;
         private Label label3;
-        private Panel panel2;
+        private Panel pnlGive;
         private Panel panel3;
         private Label label5;
-        private DateTimePicker dateTimePicker2;
-        private Button button2;
-        private ComboBox comboBox1;
+        private DateTimePicker dtpGiveDateTime;
+        private Button btnGive;
+        private ComboBox cmbNurse;
         private Label label6;
     }
 }

@@ -115,6 +115,7 @@
             btnLogout.TabIndex = 3;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click_1;
             // 
             // panel5
             // 
@@ -154,6 +155,7 @@
             button6.TabIndex = 1;
             button6.Text = "Nurses Notes";
             button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
             // 
             // button7
             // 
@@ -167,6 +169,7 @@
             button7.TabIndex = 1;
             button7.Text = "Medication";
             button7.UseVisualStyleBackColor = false;
+            button7.Click += button7_Click;
             // 
             // btnAddPatient
             // 

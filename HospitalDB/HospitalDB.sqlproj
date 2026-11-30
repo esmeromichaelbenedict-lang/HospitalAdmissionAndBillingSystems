@@ -57,8 +57,28 @@
   <ItemGroup>
     <Folder Include="Properties" />
     <Folder Include="DBO" />
+    <Folder Include="Tables" />
+    <Folder Include="dbo\Tables\" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="DBO\Patient.sql" />
+    <Build Include="dbo\Tables\wards.sql" />
+    <Build Include="dbo\Tables\Users.sql" />
+    <Build Include="dbo\Tables\Services.sql" />
+    <Build Include="dbo\Tables\RoomTransfer.sql" />
+    <Build Include="dbo\Tables\rooms.sql" />
+    <Build Include="dbo\Tables\payments.sql" />
+    <Build Include="dbo\Tables\nursing_notes.sql" />
+    <Build Include="dbo\Tables\nurses.sql" />
+    <Build Include="dbo\Tables\Medicines.sql" />
+    <Build Include="dbo\Tables\medication_administrations.sql" />
+    <Build Include="dbo\Tables\doctors.sql" />
+    <Build Include="dbo\Tables\diagnoses.sql" />
+    <Build Include="dbo\Tables\Companion.sql" />
+    <Build Include="dbo\Tables\Beds.sql" />
+    <Build Include="dbo\Tables\admissions.sql" />
+    <Build Include="dbo\Tables\admission_types.sql" />
+    <Build Include="dbo\Tables\admission_services.sql" />
+    <Build Include="dbo\Tables\admission_medicines.sql" />
   </ItemGroup>
 </Project>

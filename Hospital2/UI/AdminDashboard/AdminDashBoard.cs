@@ -2,6 +2,9 @@
 using HospitalPRAC.Model;
 using HospitalPRAC.UI.AdminPatient;
 using HospitalPRAC.UI.RoomUI;
+using HospitalUI.UI.AdminDiagnosisUI;
+using HospitalUI.UI.AdminDischargeUI;
+using HospitalUI.UI.AdminServicesUI;
 
 namespace Hospital2.UI
 {
@@ -79,6 +82,30 @@ namespace Hospital2.UI
             Form1 loginForm = new Form1();
             loginForm.FormClosed += (s, args) => this.Close();
             loginForm.Show();
+            this.Hide();
+        }
+
+        private void btnDiagnosis_Click(object sender, EventArgs e)
+        {
+            AdminDiagnosisUI diagnosisForm = new AdminDiagnosisUI();
+            diagnosisForm.FormClosed += (s, args) => this.Close();
+            diagnosisForm.Show();
+            this.Hide();
+        }
+
+        private void btnDischarge_Click(object sender, EventArgs e)
+        {
+            AdminDischargePatientUI dischargeForm = new AdminDischargePatientUI();
+            dischargeForm.FormClosed += (s, args) => this.Close();
+            dischargeForm.Show();
+            this.Hide();
+        }
+
+        private void btnServices_Click(object sender, EventArgs e)
+        {
+            AdminServicesUI servicesForm = new AdminServicesUI();
+            servicesForm.FormClosed += (s, args) => this.Close();
+            servicesForm.Show();
             this.Hide();
         }
     }

@@ -1,6 +1,8 @@
 ﻿using HospitalPRAC.BusinessLogic.Controller;
 using HospitalPRAC.Model;
 using HospitalUI.UI.NurseAddPatient;
+using HospitalUI.UI.NurseMedication;
+using HospitalUI.UI.NursesNotes;
 using NursePatientForm = HospitalUI.UI.NursePatient.NursePatient;
 
 namespace Hospital2.UI.NurseDashboard
@@ -68,6 +70,30 @@ namespace Hospital2.UI.NurseDashboard
             NurseAddPatient addPatientForm = new NurseAddPatient();
             addPatientForm.FormClosed += (s, args) => this.Close();
             addPatientForm.Show();
+            this.Hide();
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            NurseMedication medicationForm = new NurseMedication();
+            medicationForm.FormClosed += (s, args) => this.Close();
+            medicationForm.Show();
+            this.Hide();
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            NursesNotes notesForm = new NursesNotes();
+            notesForm.FormClosed += (s, args) => this.Close();
+            notesForm.Show();
+            this.Hide();
+        }
+
+        private void btnLogout_Click_1(object sender, EventArgs e)
+        {
+            Form1 loginForm = new Form1();
+            loginForm.FormClosed += (s, args) => this.Close();
+            loginForm.Show();
             this.Hide();
         }
     }

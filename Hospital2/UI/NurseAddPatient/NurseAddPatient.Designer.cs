@@ -42,6 +42,8 @@
             label1 = new Label();
             rbUnconscious = new RadioButton();
             pnlPatientInfo = new Panel();
+            cmbSex = new ComboBox();
+            label9 = new Label();
             txtContactNo = new TextBox();
             label12 = new Label();
             txtAddress = new TextBox();
@@ -70,8 +72,6 @@
             label15 = new Label();
             label14 = new Label();
             btnAddPatient = new Button();
-            label9 = new Label();
-            cmbSex = new ComboBox();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
             panel1.SuspendLayout();
@@ -107,6 +107,7 @@
             btnDashboard.TabIndex = 0;
             btnDashboard.Text = "Dashboard";
             btnDashboard.UseVisualStyleBackColor = false;
+            btnDashboard.Click += btnDashboard_Click;
             // 
             // btnLogout
             // 
@@ -120,6 +121,7 @@
             btnLogout.TabIndex = 3;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // panel5
             // 
@@ -159,6 +161,7 @@
             button6.TabIndex = 1;
             button6.Text = "Nurses Notes";
             button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
             // 
             // button7
             // 
@@ -172,6 +175,7 @@
             button7.TabIndex = 1;
             button7.Text = "Medication";
             button7.UseVisualStyleBackColor = false;
+            button7.Click += button7_Click;
             // 
             // button8
             // 
@@ -198,6 +202,7 @@
             btnPatient.TabIndex = 1;
             btnPatient.Text = "Patient";
             btnPatient.UseVisualStyleBackColor = false;
+            btnPatient.Click += btnPatient_Click;
             // 
             // panel1
             // 
@@ -257,6 +262,24 @@
             pnlPatientInfo.Name = "pnlPatientInfo";
             pnlPatientInfo.Size = new Size(1151, 309);
             pnlPatientInfo.TabIndex = 18;
+            // 
+            // cmbSex
+            // 
+            cmbSex.FormattingEnabled = true;
+            cmbSex.Location = new Point(575, 116);
+            cmbSex.Name = "cmbSex";
+            cmbSex.Size = new Size(83, 23);
+            cmbSex.TabIndex = 67;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.Location = new Point(527, 120);
+            label9.Name = "label9";
+            label9.Size = new Size(36, 17);
+            label9.TabIndex = 66;
+            label9.Text = "Sex*:";
             // 
             // txtContactNo
             // 
@@ -515,24 +538,6 @@
             btnAddPatient.TabIndex = 4;
             btnAddPatient.Text = "Add Patient";
             btnAddPatient.UseVisualStyleBackColor = false;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label9.Location = new Point(527, 120);
-            label9.Name = "label9";
-            label9.Size = new Size(36, 17);
-            label9.TabIndex = 66;
-            label9.Text = "Sex*:";
-            // 
-            // cmbSex
-            // 
-            cmbSex.FormattingEnabled = true;
-            cmbSex.Location = new Point(575, 116);
-            cmbSex.Name = "cmbSex";
-            cmbSex.Size = new Size(83, 23);
-            cmbSex.TabIndex = 67;
             // 
             // NurseAddPatient
             // 

@@ -1,5 +1,9 @@
-﻿using HospitalPRAC.BusinessLogic.Controller;
+﻿using Hospital2;
+using Hospital2.UI.NurseDashboard;
+using HospitalPRAC.BusinessLogic.Controller;
 using HospitalPRAC.Model;
+using HospitalUI.UI.NurseMedication;
+using HospitalUI.UI.NursesNotes;
 using System;
 using System.Windows.Forms;
 
@@ -119,7 +123,7 @@ namespace HospitalUI.UI.NurseAddPatient
                     return false;
                 }
 
-                if (cmbSex.SelectedIndex == -1)          
+                if (cmbSex.SelectedIndex == -1)
                 {
                     MessageBox.Show("Please select Sex.",
                         "Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -156,7 +160,7 @@ namespace HospitalUI.UI.NurseAddPatient
                 Suffix = unconscious ? "" : txtSuffix.Text.Trim(),
                 DateOfBirth = dtpBirthdate.Value.Date,
                 Age = unconscious ? "" : lblAge.Text,
-                Sex = unconscious ? "" : cmbSex.Text,            
+                Sex = unconscious ? "" : cmbSex.Text,
                 CivilStatus = unconscious ? "" : cmbCivilStatus.Text,
                 Address = unconscious ? "" : txtAddress.Text.Trim(),
                 ContactNumber = unconscious ? "" : txtContactNo.Text.Trim(),
@@ -181,6 +185,51 @@ namespace HospitalUI.UI.NurseAddPatient
             rbUnconscious.Checked = false;
             ClearPatientInfo();
             ClearAccompanyingPerson();
+        }
+
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            NurseDashboard nurseDashboard = new NurseDashboard();
+            nurseDashboard.FormClosed += (s, args) => this.Close();
+            nurseDashboard.Show();
+        }
+
+        private void btnPatient_Click(object sender, EventArgs e)
+        {
+            NurseAddPatient nurseAddPatient = new NurseAddPatient();
+            nurseAddPatient.FormClosed += (s, args) => this.Close();
+            nurseAddPatient.Show();
+            this.Hide();
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            global::HospitalUI.UI.NurseMedication.NurseMedication nurseMedication =
+        new global::HospitalUI.UI.NurseMedication.NurseMedication();
+
+            nurseMedication.FormClosed += (s, args) => this.Close();
+
+            nurseMedication.Show();
+            this.Hide();
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            global::HospitalUI.UI.NursesNotes.NursesNotes nurseNotes =
+     new global::HospitalUI.UI.NursesNotes.NursesNotes();
+
+            nurseNotes.FormClosed += (s, args) => this.Close();
+
+            nurseNotes.Show();
+            this.Hide();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            Form1 loginForm = new Form1();
+            loginForm.FormClosed += (s, args) => this.Close();
+            loginForm.Show();
+            this.Hide();
         }
     }
 }
