@@ -5,7 +5,7 @@ namespace HospitalPRAC.BusinessLogic.Controller
 {
     /// <summary>
     /// Business logic for admitting an existing patient: searching patients,
-    /// loading the Room Type, Room and Bed dropdowns, checking the admission details,
+    /// loading the dropdowns, checking the admission details,
     /// and keeping the service list free of duplicates.
     /// </summary>
     public class AdmissionController
@@ -37,13 +37,31 @@ namespace HospitalPRAC.BusinessLogic.Controller
         // ---------- DROPDOWN DATA ----------
 
         public List<DoctorItem> GetDoctors() => _admissions.GetDoctors();
+        public List<DoctorItem> GetResidents() => _admissions.GetDoctors("Resident");
+        public List<DoctorItem> GetAttendingPhysicians() => _admissions.GetDoctors("Attending");
         public List<AdmissionTypeItem> GetAdmissionTypes() => _admissions.GetAdmissionTypes();
         public List<ServiceItem> GetServices() => _admissions.GetServices();
+        public List<WardItem> GetWards() => _admissions.GetWards();
+        public List<NurseItem> GetNurses(int wardId) => _admissions.GetNurses(wardId);
 
-        // Same Room Type -> Room -> Bed chain as the Room page: only rooms/beds that are still available.
+        public List<string> GetPriorityLevels() => new() { "Low", "Medium", "High", "Critical" };
+        public List<string> GetPayerTypes() => new() { "Self-Pay", "PhilHealth", "HMO", "Company" };
+
+        // Room Type -> Room -> Bed (walang ward, para sa ibang form na gumagamit nito)
         public List<string> GetRoomTypes() => _rooms.GetRoomTypes();
         public List<RoomOption> GetRooms(string roomType) => _rooms.GetAvailableRooms(roomType);
         public List<BedOption> GetBeds(int roomId) => _rooms.GetAvailableBeds(roomId);
+
+        // Ward -> Room Type -> Room: mga room lang na nasa napiling ward
+        public List<string> GetRoomTypes(int wardId) => _admissions.GetRoomTypesInWard(wardId);
+
+        public List<RoomOption> GetRooms(int wardId, string roomType)
+        {
+            HashSet<int> roomsInWard = _admissions.GetRoomIdsInWard(wardId);
+            return _rooms.GetAvailableRooms(roomType)
+                         .Where(r => roomsInWard.Contains(r.RoomID))
+                         .ToList();
+        }
 
         // ---------- SERVICES LIST ----------
 
@@ -65,6 +83,12 @@ namespace HospitalPRAC.BusinessLogic.Controller
             return services.Sum(s => s.Price);
         }
 
+        // Insurance Company at Member ID: kailangan lang kapag hindi Self-Pay
+        public bool NeedsInsuranceDetails(string payerType)
+        {
+            return !string.IsNullOrWhiteSpace(payerType) && payerType != "Self-Pay";
+        }
+
         // ---------- ADMIT ----------
 
         public OperationResult AdmitPatient(AdmissionRequest request)
@@ -74,11 +98,15 @@ namespace HospitalPRAC.BusinessLogic.Controller
                 return OperationResult.Fail(error);
 
             request.Reason = request.Reason.Trim();
+            request.AdmittingDiagnosis = request.AdmittingDiagnosis.Trim();
 
             try
             {
-                _admissions.AdmitPatient(request);
-                return OperationResult.Ok("Patient admitted successfully!");
+                if (_admissions.IsPatientAdmitted(request.PatientID))
+                    return OperationResult.Fail("This patient is already admitted.");
+
+                int admissionId = _admissions.AdmitPatient(request);
+                return OperationResult.Ok($"Patient admitted successfully! Admission No. {admissionId}");
             }
             catch (InvalidOperationException ex)
             {
@@ -94,19 +122,35 @@ namespace HospitalPRAC.BusinessLogic.Controller
         public string? Validate(AdmissionRequest request)
         {
             if (request.PatientID <= 0)
-                return "Please search and double-click a patient first.";
+                return "Please select a patient from the list first.";
+
+            if (request.AdmissionDateTime > DateTime.Now.AddMinutes(5))
+                return "Admission date and time cannot be in the future.";
 
             if (string.IsNullOrWhiteSpace(request.Reason))
-                return "Please enter the Reason for Admission.";
+                return "Please enter the Chief Complaint.";
 
-            if (request.Doctor == null)
-                return "Please select an Admitting Doctor.";
+            if (request.Reason.Trim().Length > 255)
+                return "Chief Complaint must be 255 characters or less.";
+
+            if (request.AdmittingDiagnosis.Trim().Length > 500)
+                return "Admitting Diagnosis must be 500 characters or less.";
+
+            if (request.AdmissionType == null)
+                return "Please select an Admission Type.";
+
+            if (request.Ward == null)
+                return "Please select a Ward.";
 
             if (request.Room == null || request.Bed == null)
                 return "Please select a Room and a Bed.";
 
-            if (request.AdmissionType == null)
-                return "Please select an Admission Type.";
+            if (request.Doctor == null)
+                return "Please select a Resident.";
+
+            if (NeedsInsuranceDetails(request.PayerType) &&
+                (string.IsNullOrWhiteSpace(request.InsuranceCompany) || string.IsNullOrWhiteSpace(request.MemberID)))
+                return "Please enter the Insurance Company and Member ID.";
 
             return null;
         }

@@ -16,13 +16,14 @@
         public int Age { get; set; }
         public decimal? Weight { get; set; }
         public decimal? Height { get; set; }
-
+        public bool IsUnconscious { get; set; }
         public string? CompanionName { get; set; }
         public string? CompanionRelationship { get; set; }
         public string? CompanionContact { get; set; }
     }
     public class PatientInput
     {
+        public bool IsUnconscious { get; set; }
         public string LastName { get; set; } = string.Empty;
         public string FirstName { get; set; } = string.Empty;
         public string MiddleName { get; set; } = string.Empty;

@@ -2,7 +2,7 @@
 using Hospital2.UI;
 using HospitalPRAC.BusinessLogic.Controller;
 using HospitalPRAC.Model;
-using HospitalPRAC.UI.AdminAdmitPatient;
+using HospitalPRAC.UI.AdminPatient;
 using HospitalPRAC.UI.AdminPatient;
 
 namespace HospitalPRAC.UI.RoomUI
@@ -310,15 +310,15 @@ namespace HospitalPRAC.UI.RoomUI
 
         private void btnAdmitting_Click(object sender, EventArgs e)
         {
-            AdmitPatient admitPatientForm = new AdmitPatient();
-            admitPatientForm.FormClosed += (s, args) => this.Close();
-            admitPatientForm.Show();
+            AdmitPatient admitPatient = new AdmitPatient();
+            admitPatient.FormClosed += (s, args) => this.Close();
+            admitPatient.Show();
             this.Hide();
         }
 
         private void btnPatient_Click(object sender, EventArgs e)
         {
-            Patient patientForm = new Patient();
+            AdminPatient.AdmitPatient patientForm = new AdminPatient.AdmitPatient();
             patientForm.FormClosed += (s, args) => this.Close();
             patientForm.Show();
             this.Hide();

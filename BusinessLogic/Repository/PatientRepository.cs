@@ -25,9 +25,9 @@ namespace HospitalPRAC.BusinessLogic.Repository
         public List<PatientRecord> GetPatients(string search)
         {
             string query = @"
-                SELECT p.PatientID,p.FullName, p.LastName, p.FirstName, p.MiddleName, p.Suffix,
+                SELECT p.PatientID, p.FullName, p.LastName, p.FirstName, p.MiddleName, p.Suffix,
                        p.DateOfBirth, p.Sex, p.CivilStatus, p.Address, p.ContactNumber, p.Age,
-                       p.Weight, p.Height,
+                       p.Weight, p.Height, p.IsUnconscious,
                        c.FullName AS CompanionName, c.Relationship AS CompanionRelationship,
                        c.ContactNumber AS CompanionContact
                 FROM dbo.Patient p
@@ -74,6 +74,8 @@ namespace HospitalPRAC.BusinessLogic.Repository
                     Age = reader["Age"] == DBNull.Value ? 0 : Convert.ToInt32(reader["Age"]),
                     Weight = reader["Weight"] == DBNull.Value ? null : Convert.ToDecimal(reader["Weight"]),
                     Height = reader["Height"] == DBNull.Value ? null : Convert.ToDecimal(reader["Height"]),
+                    IsUnconscious = reader["IsUnconscious"] != DBNull.Value
+                                    && Convert.ToBoolean(reader["IsUnconscious"]),
                     CompanionName = Str(reader, "CompanionName"),
                     CompanionRelationship = Str(reader, "CompanionRelationship"),
                     CompanionContact = Str(reader, "CompanionContact")
@@ -82,16 +84,15 @@ namespace HospitalPRAC.BusinessLogic.Repository
             return list;
         }
 
-
         public int AddPatient(PatientRecord patient)
         {
             const string query = @"
                 INSERT INTO dbo.Patient
                     (FullName, LastName, FirstName, MiddleName, Suffix, DateOfBirth,
-                     Sex, Age, CivilStatus, Address, ContactNumber, Weight, Height)
+                     Sex, Age, CivilStatus, Address, ContactNumber, Weight, Height, IsUnconscious)
                 VALUES
                     (@FullName, @LastName, @FirstName, @MiddleName, @Suffix, @DateOfBirth,
-                     @Sex, @Age, @CivilStatus, @Address, @ContactNumber, @Weight, @Height);
+                     @Sex, @Age, @CivilStatus, @Address, @ContactNumber, @Weight, @Height, @IsUnconscious);
                 SELECT CAST(SCOPE_IDENTITY() AS int);";
 
             using var conn = new SqlConnection(_connectionString);
@@ -118,8 +119,6 @@ namespace HospitalPRAC.BusinessLogic.Repository
             }
         }
 
-
-
         public void UpdatePatient(PatientRecord patient)
         {
             const string query = @"
@@ -136,7 +135,8 @@ namespace HospitalPRAC.BusinessLogic.Repository
                     Address = @Address,
                     ContactNumber = @ContactNumber,
                     Weight = @Weight,
-                    Height = @Height
+                    Height = @Height,
+                    IsUnconscious = @IsUnconscious
                 WHERE PatientID = @PatientID";
 
             using var conn = new SqlConnection(_connectionString);
@@ -162,7 +162,6 @@ namespace HospitalPRAC.BusinessLogic.Repository
             }
         }
 
-
         public void DeletePatient(int patientId)
         {
             using var conn = new SqlConnection(_connectionString);
@@ -185,19 +184,22 @@ namespace HospitalPRAC.BusinessLogic.Repository
 
         private static void AddPatientParameters(SqlCommand cmd, PatientRecord p)
         {
+            bool unconscious = p.IsUnconscious;
+
             cmd.Parameters.AddWithValue("@FullName", p.FullName);
-            cmd.Parameters.AddWithValue("@LastName", p.LastName);
-            cmd.Parameters.AddWithValue("@FirstName", p.FirstName);
+            cmd.Parameters.AddWithValue("@LastName", unconscious ? DBNull.Value : p.LastName);
+            cmd.Parameters.AddWithValue("@FirstName", unconscious ? DBNull.Value : p.FirstName);
             cmd.Parameters.AddWithValue("@MiddleName", DbValue(p.MiddleName));
             cmd.Parameters.AddWithValue("@Suffix", DbValue(p.Suffix));
-            cmd.Parameters.AddWithValue("@DateOfBirth", p.DateOfBirth.Date);
-            cmd.Parameters.AddWithValue("@Sex", p.Sex);
-            cmd.Parameters.AddWithValue("@Age", p.Age);
-            cmd.Parameters.AddWithValue("@CivilStatus", p.CivilStatus);
+            cmd.Parameters.AddWithValue("@DateOfBirth", unconscious ? DBNull.Value : p.DateOfBirth.Date);
+            cmd.Parameters.AddWithValue("@Sex", unconscious ? DbValue(p.Sex) : p.Sex);
+            cmd.Parameters.AddWithValue("@Age", unconscious ? DBNull.Value : p.Age);
+            cmd.Parameters.AddWithValue("@CivilStatus", unconscious ? DBNull.Value : p.CivilStatus);
             cmd.Parameters.AddWithValue("@Address", p.Address ?? string.Empty);
             cmd.Parameters.AddWithValue("@ContactNumber", p.ContactNumber ?? string.Empty);
             cmd.Parameters.AddWithValue("@Weight", p.Weight.HasValue ? p.Weight.Value : DBNull.Value);
             cmd.Parameters.AddWithValue("@Height", p.Height.HasValue ? p.Height.Value : DBNull.Value);
+            cmd.Parameters.AddWithValue("@IsUnconscious", unconscious);
         }
 
         private static void SaveCompanion(SqlConnection conn, SqlTransaction tx, int patientId, PatientRecord p)
@@ -221,7 +223,6 @@ namespace HospitalPRAC.BusinessLogic.Repository
 
         private static void DeleteRows(SqlConnection conn, SqlTransaction tx, string tableName, int patientId)
         {
-
             using var cmd = new SqlCommand(
                 "DELETE FROM dbo." + tableName + " WHERE PatientID = @PatientID", conn, tx);
             cmd.Parameters.AddWithValue("@PatientID", patientId);

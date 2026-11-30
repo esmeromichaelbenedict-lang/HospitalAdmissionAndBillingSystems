@@ -3,7 +3,6 @@ using HospitalPRAC.Model;
 
 namespace HospitalPRAC.BusinessLogic.Controller
 {
-
     public class PatientController
     {
         private readonly IPatientRepository _repository;
@@ -19,7 +18,6 @@ namespace HospitalPRAC.BusinessLogic.Controller
         {
             return _repository.GetPatients((search ?? string.Empty).Trim());
         }
-
 
         public OperationResult AddPatient(PatientInput input)
         {
@@ -37,7 +35,6 @@ namespace HospitalPRAC.BusinessLogic.Controller
                 return OperationResult.Fail("Could not add the patient: " + ex.Message);
             }
         }
-
 
         public OperationResult UpdatePatient(int patientId, PatientInput input)
         {
@@ -59,7 +56,6 @@ namespace HospitalPRAC.BusinessLogic.Controller
             }
         }
 
-
         public OperationResult DeletePatient(int patientId)
         {
             if (patientId <= 0)
@@ -76,9 +72,18 @@ namespace HospitalPRAC.BusinessLogic.Controller
             }
         }
 
-
         public string? Validate(PatientInput input)
         {
+            // ===== Unconscious: Accompanying Person lang ang required =====
+            if (input.IsUnconscious)
+            {
+                if (string.IsNullOrWhiteSpace(input.CompanionName))
+                    return "Please enter the Accompanying Person's full name.";
+
+                return null;
+            }
+
+            // ===== Normal na pasyente =====
             if (string.IsNullOrWhiteSpace(input.LastName) || string.IsNullOrWhiteSpace(input.FirstName))
                 return "Last Name and First Name are required.";
 
@@ -109,6 +114,9 @@ namespace HospitalPRAC.BusinessLogic.Controller
 
         public static string MakeFullName(PatientInput input)
         {
+            if (input.IsUnconscious)
+                return "Unknown Patient";
+
             string name = input.FirstName.Trim();
 
             if (!string.IsNullOrWhiteSpace(input.MiddleName))
@@ -124,20 +132,23 @@ namespace HospitalPRAC.BusinessLogic.Controller
 
         private static PatientRecord ToRecord(PatientInput input, int patientId)
         {
+            bool unconscious = input.IsUnconscious;
+
             return new PatientRecord
             {
                 PatientID = patientId,
+                IsUnconscious = unconscious,
                 FullName = MakeFullName(input),
-                LastName = input.LastName.Trim(),
-                FirstName = input.FirstName.Trim(),
-                MiddleName = NullIfBlank(input.MiddleName),
-                Suffix = NullIfBlank(input.Suffix),
+                LastName = unconscious ? string.Empty : input.LastName.Trim(),
+                FirstName = unconscious ? string.Empty : input.FirstName.Trim(),
+                MiddleName = unconscious ? null : NullIfBlank(input.MiddleName),
+                Suffix = unconscious ? null : NullIfBlank(input.Suffix),
                 DateOfBirth = input.DateOfBirth.Date,
-                Sex = input.Sex,
-                CivilStatus = input.CivilStatus,
-                Age = int.Parse(input.Age),
-                Address = NullIfBlank(input.Address),
-                ContactNumber = NullIfBlank(input.ContactNumber),
+                Sex = unconscious ? string.Empty : input.Sex,
+                CivilStatus = unconscious ? string.Empty : input.CivilStatus,
+                Age = unconscious ? 0 : int.Parse(input.Age),
+                Address = unconscious ? null : NullIfBlank(input.Address),
+                ContactNumber = unconscious ? null : NullIfBlank(input.ContactNumber),
                 Weight = string.IsNullOrWhiteSpace(input.Weight) ? null : decimal.Parse(input.Weight),
                 Height = string.IsNullOrWhiteSpace(input.Height) ? null : decimal.Parse(input.Height),
                 CompanionName = NullIfBlank(input.CompanionName),

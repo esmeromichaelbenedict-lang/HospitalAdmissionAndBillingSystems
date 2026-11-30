@@ -2,7 +2,6 @@ using BusinessLogic.Controller;
 using Model;
 using Hospital2.UI;
 using Hospital2.UI.CashierDashboard;
-
 using Hospital2.UI.NurseDashboard;
 
 namespace Hospital2
@@ -29,8 +28,8 @@ namespace Hospital2
                     switch (matchingUser.Role)
                     {
                         case "Nurse":
-                            NurseDashboard nurseForm = new NurseDashboard();
-                            nurseForm.FormClosed += (s, args) => this.Close();
+                           NurseDashboard nurseForm = new NurseDashboard();
+                           nurseForm.FormClosed += (s, args) => this.Close();
                             nurseForm.Show();
                             break;
 
