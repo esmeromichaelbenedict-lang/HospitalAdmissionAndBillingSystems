@@ -14,5 +14,10 @@ namespace HospitalUI.UI.NurseMedication
         {
             InitializeComponent();
         }
+
+        private void NurseMedication_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
