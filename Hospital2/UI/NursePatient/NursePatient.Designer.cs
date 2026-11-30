@@ -84,6 +84,7 @@
             label4 = new Label();
             label15 = new Label();
             label3 = new Label();
+            dateTimePicker1 = new DateTimePicker();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
             panel1.SuspendLayout();
@@ -339,7 +340,7 @@
             pnlProfile.Controls.Add(button2);
             pnlProfile.Controls.Add(button4);
             pnlProfile.Controls.Add(button3);
-            pnlProfile.Location = new Point(170, 204);
+            pnlProfile.Location = new Point(292, 215);
             pnlProfile.Name = "pnlProfile";
             pnlProfile.Size = new Size(819, 533);
             pnlProfile.TabIndex = 18;
@@ -704,6 +705,13 @@
             label3.TabIndex = 1;
             label3.Text = "Patient Profile";
             // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(717, 210);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(196, 23);
+            dateTimePicker1.TabIndex = 68;
+            // 
             // NursePatient
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -718,6 +726,7 @@
             Controls.Add(dgvPatients);
             Controls.Add(panel4);
             Controls.Add(panel1);
+            Controls.Add(dateTimePicker1);
             Name = "NursePatient";
             Text = "NursePatient";
             panel4.ResumeLayout(false);
@@ -798,5 +807,6 @@
         private Label lblDiagnosis;
         private Label label27;
         private Label label26;
+        private DateTimePicker dateTimePicker1;
     }
 }
