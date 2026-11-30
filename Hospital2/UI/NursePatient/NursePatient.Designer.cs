@@ -34,8 +34,8 @@
             panel5 = new Panel();
             label16 = new Label();
             panel6 = new Panel();
-            button6 = new Button();
-            button7 = new Button();
+            btnNursesNotess = new Button();
+            btnMedicationss = new Button();
             button8 = new Button();
             btnPatient = new Button();
             panel1 = new Panel();
@@ -47,8 +47,8 @@
             cmbStatusFilter = new ComboBox();
             cmbWardFilter = new ComboBox();
             button2 = new Button();
-            button3 = new Button();
-            button4 = new Button();
+            btnMedication = new Button();
+            btnNursesNotes = new Button();
             pnlProfile = new Panel();
             panel9 = new Panel();
             dataGridView2 = new DataGridView();
@@ -104,8 +104,8 @@
             panel4.Controls.Add(btnLogout);
             panel4.Controls.Add(panel5);
             panel4.Controls.Add(panel6);
-            panel4.Controls.Add(button6);
-            panel4.Controls.Add(button7);
+            panel4.Controls.Add(btnNursesNotess);
+            panel4.Controls.Add(btnMedicationss);
             panel4.Controls.Add(button8);
             panel4.Controls.Add(btnPatient);
             panel4.Location = new Point(-1, -2);
@@ -138,6 +138,7 @@
             btnLogout.TabIndex = 3;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // panel5
             // 
@@ -165,31 +166,33 @@
             panel6.Size = new Size(200, 79);
             panel6.TabIndex = 1;
             // 
-            // button6
+            // btnNursesNotess
             // 
-            button6.BackColor = Color.FromArgb(0, 0, 64);
-            button6.FlatStyle = FlatStyle.Popup;
-            button6.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button6.ForeColor = Color.White;
-            button6.Location = new Point(0, 217);
-            button6.Name = "button6";
-            button6.Size = new Size(136, 41);
-            button6.TabIndex = 1;
-            button6.Text = "Nurses Notes";
-            button6.UseVisualStyleBackColor = false;
+            btnNursesNotess.BackColor = Color.FromArgb(0, 0, 64);
+            btnNursesNotess.FlatStyle = FlatStyle.Popup;
+            btnNursesNotess.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnNursesNotess.ForeColor = Color.White;
+            btnNursesNotess.Location = new Point(0, 217);
+            btnNursesNotess.Name = "btnNursesNotess";
+            btnNursesNotess.Size = new Size(136, 41);
+            btnNursesNotess.TabIndex = 1;
+            btnNursesNotess.Text = "Nurses Notes";
+            btnNursesNotess.UseVisualStyleBackColor = false;
+            btnNursesNotess.Click += btnNursesNotess_Click;
             // 
-            // button7
+            // btnMedicationss
             // 
-            button7.BackColor = Color.FromArgb(0, 0, 64);
-            button7.FlatStyle = FlatStyle.Popup;
-            button7.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button7.ForeColor = Color.White;
-            button7.Location = new Point(0, 179);
-            button7.Name = "button7";
-            button7.Size = new Size(136, 41);
-            button7.TabIndex = 1;
-            button7.Text = "Medication";
-            button7.UseVisualStyleBackColor = false;
+            btnMedicationss.BackColor = Color.FromArgb(0, 0, 64);
+            btnMedicationss.FlatStyle = FlatStyle.Popup;
+            btnMedicationss.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnMedicationss.ForeColor = Color.White;
+            btnMedicationss.Location = new Point(0, 179);
+            btnMedicationss.Name = "btnMedicationss";
+            btnMedicationss.Size = new Size(136, 41);
+            btnMedicationss.TabIndex = 1;
+            btnMedicationss.Text = "Medication";
+            btnMedicationss.UseVisualStyleBackColor = false;
+            btnMedicationss.Click += btnMedicationss_Click;
             // 
             // button8
             // 
@@ -304,31 +307,32 @@
             button2.Text = "Overview";
             button2.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btnMedication
             // 
-            button3.BackColor = Color.FromArgb(0, 0, 64);
-            button3.FlatStyle = FlatStyle.Popup;
-            button3.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.ForeColor = Color.White;
-            button3.Location = new Point(155, 235);
-            button3.Name = "button3";
-            button3.Size = new Size(136, 41);
-            button3.TabIndex = 69;
-            button3.Text = "Medication";
-            button3.UseVisualStyleBackColor = false;
+            btnMedication.BackColor = Color.FromArgb(0, 0, 64);
+            btnMedication.FlatStyle = FlatStyle.Popup;
+            btnMedication.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnMedication.ForeColor = Color.White;
+            btnMedication.Location = new Point(155, 235);
+            btnMedication.Name = "btnMedication";
+            btnMedication.Size = new Size(136, 41);
+            btnMedication.TabIndex = 69;
+            btnMedication.Text = "Medication";
+            btnMedication.UseVisualStyleBackColor = false;
             // 
-            // button4
+            // btnNursesNotes
             // 
-            button4.BackColor = Color.FromArgb(0, 0, 64);
-            button4.FlatStyle = FlatStyle.Popup;
-            button4.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button4.ForeColor = Color.White;
-            button4.Location = new Point(297, 235);
-            button4.Name = "button4";
-            button4.Size = new Size(136, 41);
-            button4.TabIndex = 70;
-            button4.Text = "Nurses Notes";
-            button4.UseVisualStyleBackColor = false;
+            btnNursesNotes.BackColor = Color.FromArgb(0, 0, 64);
+            btnNursesNotes.FlatStyle = FlatStyle.Popup;
+            btnNursesNotes.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnNursesNotes.ForeColor = Color.White;
+            btnNursesNotes.Location = new Point(297, 235);
+            btnNursesNotes.Name = "btnNursesNotes";
+            btnNursesNotes.Size = new Size(136, 41);
+            btnNursesNotes.TabIndex = 70;
+            btnNursesNotes.Text = "Nurses Notes";
+            btnNursesNotes.UseVisualStyleBackColor = false;
+            btnNursesNotes.Click += btnNursesNotes_Click;
             // 
             // pnlProfile
             // 
@@ -338,9 +342,9 @@
             pnlProfile.Controls.Add(panel7);
             pnlProfile.Controls.Add(panel3);
             pnlProfile.Controls.Add(button2);
-            pnlProfile.Controls.Add(button4);
-            pnlProfile.Controls.Add(button3);
-            pnlProfile.Location = new Point(292, 215);
+            pnlProfile.Controls.Add(btnNursesNotes);
+            pnlProfile.Controls.Add(btnMedication);
+            pnlProfile.Location = new Point(223, 64);
             pnlProfile.Name = "pnlProfile";
             pnlProfile.Size = new Size(819, 533);
             pnlProfile.TabIndex = 18;
@@ -757,8 +761,8 @@
         private Panel panel5;
         private Label label16;
         private Panel panel6;
-        private Button button6;
-        private Button button7;
+        private Button btnNursesNotess;
+        private Button btnMedicationss;
         private Button button8;
         private Button btnPatient;
         private Panel panel1;
@@ -770,8 +774,8 @@
         private ComboBox cmbStatusFilter;
         private ComboBox cmbWardFilter;
         private Button button2;
-        private Button button3;
-        private Button button4;
+        private Button btnMedication;
+        private Button btnNursesNotes;
         private Panel pnlProfile;
         private Panel panel7;
         private Panel panel3;

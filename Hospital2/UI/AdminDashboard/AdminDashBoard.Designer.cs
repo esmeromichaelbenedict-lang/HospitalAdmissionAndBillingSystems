@@ -31,13 +31,14 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminDashBoard));
             button1 = new Button();
             panel1 = new Panel();
+            btnServices = new Button();
+            btnDischarge = new Button();
+            btnDiagnosis = new Button();
             btnLogout = new Button();
             panel4 = new Panel();
             label3 = new Label();
             panel2 = new Panel();
-            button5 = new Button();
             btnRoom = new Button();
-            btnAdmitting = new Button();
             btnPatient = new Button();
             panel3 = new Panel();
             lblAvailableRoomCount = new Label();
@@ -56,6 +57,7 @@
             pictureBox3 = new PictureBox();
             label10 = new Label();
             dgvRecentAdmissions = new DataGridView();
+            btnMedications = new Button();
             panel1.SuspendLayout();
             panel4.SuspendLayout();
             panel3.SuspendLayout();
@@ -84,18 +86,62 @@
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(0, 0, 64);
+            panel1.Controls.Add(btnMedications);
+            panel1.Controls.Add(btnServices);
+            panel1.Controls.Add(btnDischarge);
+            panel1.Controls.Add(btnDiagnosis);
             panel1.Controls.Add(btnLogout);
             panel1.Controls.Add(panel4);
             panel1.Controls.Add(panel2);
-            panel1.Controls.Add(button5);
             panel1.Controls.Add(btnRoom);
-            panel1.Controls.Add(btnAdmitting);
             panel1.Controls.Add(btnPatient);
             panel1.Controls.Add(button1);
             panel1.Location = new Point(0, -1);
             panel1.Name = "panel1";
             panel1.Size = new Size(116, 759);
             panel1.TabIndex = 0;
+            // 
+            // btnServices
+            // 
+            btnServices.BackColor = Color.FromArgb(0, 0, 64);
+            btnServices.FlatStyle = FlatStyle.Popup;
+            btnServices.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnServices.ForeColor = Color.White;
+            btnServices.Location = new Point(0, 252);
+            btnServices.Name = "btnServices";
+            btnServices.Size = new Size(116, 41);
+            btnServices.TabIndex = 6;
+            btnServices.Text = "Services";
+            btnServices.UseVisualStyleBackColor = false;
+            btnServices.Click += btnServices_Click;
+            // 
+            // btnDischarge
+            // 
+            btnDischarge.BackColor = Color.FromArgb(0, 0, 64);
+            btnDischarge.FlatStyle = FlatStyle.Popup;
+            btnDischarge.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDischarge.ForeColor = Color.White;
+            btnDischarge.Location = new Point(0, 214);
+            btnDischarge.Name = "btnDischarge";
+            btnDischarge.Size = new Size(116, 41);
+            btnDischarge.TabIndex = 5;
+            btnDischarge.Text = "Discharge";
+            btnDischarge.UseVisualStyleBackColor = false;
+            btnDischarge.Click += btnDischarge_Click;
+            // 
+            // btnDiagnosis
+            // 
+            btnDiagnosis.BackColor = Color.FromArgb(0, 0, 64);
+            btnDiagnosis.FlatStyle = FlatStyle.Popup;
+            btnDiagnosis.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDiagnosis.ForeColor = Color.White;
+            btnDiagnosis.Location = new Point(3, 175);
+            btnDiagnosis.Name = "btnDiagnosis";
+            btnDiagnosis.Size = new Size(116, 41);
+            btnDiagnosis.TabIndex = 4;
+            btnDiagnosis.Text = "Diagnosis";
+            btnDiagnosis.UseVisualStyleBackColor = false;
+            btnDiagnosis.Click += btnDiagnosis_Click;
             // 
             // btnLogout
             // 
@@ -137,45 +183,19 @@
             panel2.Size = new Size(200, 79);
             panel2.TabIndex = 1;
             // 
-            // button5
-            // 
-            button5.BackColor = Color.FromArgb(0, 0, 64);
-            button5.FlatStyle = FlatStyle.Popup;
-            button5.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button5.ForeColor = Color.White;
-            button5.Location = new Point(0, 217);
-            button5.Name = "button5";
-            button5.Size = new Size(116, 41);
-            button5.TabIndex = 1;
-            button5.Text = "Manage User";
-            button5.UseVisualStyleBackColor = false;
-            // 
             // btnRoom
             // 
             btnRoom.BackColor = Color.FromArgb(0, 0, 64);
             btnRoom.FlatStyle = FlatStyle.Popup;
             btnRoom.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRoom.ForeColor = Color.White;
-            btnRoom.Location = new Point(0, 179);
+            btnRoom.Location = new Point(3, 136);
             btnRoom.Name = "btnRoom";
             btnRoom.Size = new Size(116, 41);
             btnRoom.TabIndex = 1;
             btnRoom.Text = "Room";
             btnRoom.UseVisualStyleBackColor = false;
             btnRoom.Click += btnRoom_Click;
-            // 
-            // btnAdmitting
-            // 
-            btnAdmitting.BackColor = Color.FromArgb(0, 0, 64);
-            btnAdmitting.FlatStyle = FlatStyle.Popup;
-            btnAdmitting.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAdmitting.ForeColor = Color.White;
-            btnAdmitting.Location = new Point(0, 141);
-            btnAdmitting.Name = "btnAdmitting";
-            btnAdmitting.Size = new Size(116, 41);
-            btnAdmitting.TabIndex = 1;
-            btnAdmitting.Text = "Admitting";
-            btnAdmitting.UseVisualStyleBackColor = false;
             // 
             // btnPatient
             // 
@@ -187,7 +207,7 @@
             btnPatient.Name = "btnPatient";
             btnPatient.Size = new Size(116, 38);
             btnPatient.TabIndex = 1;
-            btnPatient.Text = "Patient";
+            btnPatient.Text = "Admitting";
             btnPatient.UseVisualStyleBackColor = false;
             btnPatient.Click += btnPatient_Click;
             // 
@@ -369,6 +389,19 @@
             dgvRecentAdmissions.Size = new Size(1126, 182);
             dgvRecentAdmissions.TabIndex = 5;
             // 
+            // btnMedications
+            // 
+            btnMedications.BackColor = Color.FromArgb(0, 0, 64);
+            btnMedications.FlatStyle = FlatStyle.Popup;
+            btnMedications.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnMedications.ForeColor = Color.White;
+            btnMedications.Location = new Point(0, 289);
+            btnMedications.Name = "btnMedications";
+            btnMedications.Size = new Size(116, 41);
+            btnMedications.TabIndex = 7;
+            btnMedications.Text = "Medications";
+            btnMedications.UseVisualStyleBackColor = false;
+            // 
             // AdminDashBoard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -385,6 +418,7 @@
             Name = "AdminDashBoard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "AdminDashBoard";
+            WindowState = FormWindowState.Maximized;
             panel1.ResumeLayout(false);
             panel4.ResumeLayout(false);
             panel4.PerformLayout();
@@ -409,9 +443,7 @@
         private Button button1;
         private Panel panel1;
         private Panel panel2;
-        private Button button5;
         private Button btnRoom;
-        private Button btnAdmitting;
         private Button btnPatient;
         private Panel panel3;
         private Label label1;
@@ -433,5 +465,9 @@
         private Label label10;
         private Button btnLogout;
         private DataGridView dgvRecentAdmissions;
+        private Button btnDiagnosis;
+        private Button btnDischarge;
+        private Button btnServices;
+        private Button btnMedications;
     }
 }

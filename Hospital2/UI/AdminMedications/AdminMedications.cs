@@ -1,5 +1,10 @@
-﻿using HospitalPRAC.BusinessLogic.Controller;
+﻿using Hospital2;
+using Hospital2.UI;
+using HospitalPRAC.BusinessLogic.Controller;
 using HospitalPRAC.Model;
+using HospitalPRAC.UI.AdminPatient;
+using HospitalPRAC.UI.RoomUI;
+using HospitalUI.UI.AdminDischargeUI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -308,5 +313,79 @@ namespace HospitalUI.UI.AdminMedications
         }
 
         private static string Dash(string s) => string.IsNullOrWhiteSpace(s) ? "—" : s;
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            AdminDashBoard dashboardForm = new AdminDashBoard();
+            dashboardForm.FormClosed += (s, args) => this.Close();
+            dashboardForm.Show();
+            this.Hide();
+        }
+
+        private void btnPatient_Click(object sender, EventArgs e)
+        {
+            AdmitPatient patientForm = new AdmitPatient();
+            patientForm.FormClosed += (s, args) => this.Close();
+            patientForm.Show();
+            this.Hide();
+
+        }
+
+        private void btnRoom_Click(object sender, EventArgs e)
+        {
+            AdminRoomUI roomForm = new AdminRoomUI();
+            roomForm.FormClosed += (s, args) => this.Close();
+            roomForm.Show();
+            this.Hide();
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            global::HospitalUI.UI.AdminMedications.AdminMedications medicationsForm =
+        new global::HospitalUI.UI.AdminMedications.AdminMedications();
+
+            medicationsForm.FormClosed += (s, args) => this.Close();
+
+            medicationsForm.Show();
+            this.Hide();
+        }
+
+        private void btnDiagnosis_Click(object sender, EventArgs e)
+        {
+            global::HospitalUI.UI.AdminDiagnosisUI.AdminDiagnosisUI diagnosisForm =
+        new global::HospitalUI.UI.AdminDiagnosisUI.AdminDiagnosisUI();
+
+            diagnosisForm.FormClosed += (s, args) => this.Close();
+
+            diagnosisForm.Show();
+            this.Hide();
+        }
+
+        private void btnDischarge_Click(object sender, EventArgs e)
+        {
+            AdminDischargePatientUI dischargeForm = new AdminDischargePatientUI();
+            dischargeForm.FormClosed += (s, args) => this.Close();
+            dischargeForm.Show();
+            this.Hide();
+        }
+
+        private void btnServices_Click(object sender, EventArgs e)
+        {
+            global::HospitalUI.UI.AdminServicesUI.AdminServicesUI servicesForm =
+         new global::HospitalUI.UI.AdminServicesUI.AdminServicesUI();
+
+            servicesForm.FormClosed += (s, args) => this.Close();
+
+            servicesForm.Show();
+            this.Hide();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            Form1 loginForm = new Form1();
+            loginForm.FormClosed += (s, args) => this.Close();
+            loginForm.Show();
+            this.Hide();
+        }
     }
 }

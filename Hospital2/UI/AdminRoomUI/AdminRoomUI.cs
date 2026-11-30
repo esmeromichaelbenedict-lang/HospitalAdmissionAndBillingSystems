@@ -3,7 +3,7 @@ using Hospital2.UI;
 using HospitalPRAC.BusinessLogic.Controller;
 using HospitalPRAC.Model;
 using HospitalPRAC.UI.AdminPatient;
-using HospitalPRAC.UI.AdminPatient;
+using HospitalUI.UI.AdminMedications;
 
 namespace HospitalPRAC.UI.RoomUI
 {
@@ -22,12 +22,6 @@ namespace HospitalPRAC.UI.RoomUI
             dgvPatients.AllowUserToAddRows = false;
             dgvPatients.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvPatients.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-
-            dgvRoomHistory.ReadOnly = true;
-            dgvRoomHistory.MultiSelect = false;
-            dgvRoomHistory.AllowUserToAddRows = false;
-            dgvRoomHistory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRoomHistory.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
             cboRoomType.DropDownStyle = ComboBoxStyle.DropDownList;
             cboRoom.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -84,19 +78,13 @@ namespace HospitalPRAC.UI.RoomUI
             LoadPatients(txtSearch.Text.Trim());
         }
 
-        // Clicking a patient clears the form and shows that patient's room history.
+        // Clicking a different patient clears the form.
         void dgvPatients_SelectionChanged(object? sender, EventArgs e)
         {
             ClearAll();
-
-            if (dgvPatients.SelectedRows.Count > 0 &&
-                dgvPatients.SelectedRows[0].DataBoundItem is AdmittedPatientRow row)
-            {
-                LoadHistory(row);
-            }
         }
 
-        // After a transfer, select the same patient again so their history is visible.
+        // After a transfer, select the same patient again.
         void SelectAdmission(int admissionId)
         {
             foreach (DataGridViewRow gridRow in dgvPatients.Rows)
@@ -107,38 +95,6 @@ namespace HospitalPRAC.UI.RoomUI
                     gridRow.Selected = true;
                     break;
                 }
-            }
-        }
-
-        // =====================================================
-        // ROOM HISTORY
-        // =====================================================
-
-        void LoadHistory(AdmittedPatientRow patient)
-        {
-            try
-            {
-                dgvRoomHistory.DataSource = _controller.GetTransferHistory(patient);
-
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.FromRoom)].HeaderText = "From Room";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.FromBed)].HeaderText = "From Bed";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.FromRate)].HeaderText = "Previous Rate";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.ToRoom)].HeaderText = "To Room";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.ToBed)].HeaderText = "To Bed";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.ToRate)].HeaderText = "New Rate";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.StayedFrom)].HeaderText = "Stayed From";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.TransferredOn)].HeaderText = "Transferred On";
-
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.FromRate)].DefaultCellStyle.Format = "N2";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.ToRate)].DefaultCellStyle.Format = "N2";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.StayedFrom)].DefaultCellStyle.Format = "MMM dd, yyyy h:mm tt";
-                dgvRoomHistory.Columns[nameof(RoomTransferRecord.TransferredOn)].DefaultCellStyle.Format = "MMM dd, yyyy h:mm tt";
-
-                dgvRoomHistory.ClearSelection();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Could not load room history:\n\n" + ex.Message);
             }
         }
 
@@ -155,7 +111,6 @@ namespace HospitalPRAC.UI.RoomUI
             lblBedNo.Text = "";
             lblRate.Text = "";
             lblAdmitted.Text = "";
-            dgvRoomHistory.DataSource = null;
             ResetTransfer();
         }
 
@@ -300,7 +255,7 @@ namespace HospitalPRAC.UI.RoomUI
             if (result.Success)
             {
                 LoadPatients(txtSearch.Text.Trim());
-                SelectAdmission(admissionId);   // shows the updated Room History
+                SelectAdmission(admissionId);   // keeps the same patient selected
             }
         }
 
@@ -318,7 +273,7 @@ namespace HospitalPRAC.UI.RoomUI
 
         private void btnPatient_Click(object sender, EventArgs e)
         {
-            AdminPatient.AdmitPatient patientForm = new AdminPatient.AdmitPatient();
+            AdmitPatient patientForm = new AdminPatient.AdmitPatient();
             patientForm.FormClosed += (s, args) => this.Close();
             patientForm.Show();
             this.Hide();
@@ -337,6 +292,36 @@ namespace HospitalPRAC.UI.RoomUI
             Form1 loginForm = new Form1();
             loginForm.FormClosed += (s, args) => this.Close();
             loginForm.Show();
+            this.Hide();
+        }
+
+        private void btnRoom_Click(object sender, EventArgs e)
+        {
+            AdminRoomUI roomForm = new AdminRoomUI();
+            roomForm.FormClosed += (s, args) => this.Close();
+            roomForm.Show();
+            this.Hide();
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            global::HospitalUI.UI.AdminMedications.AdminMedications medicationsForm =
+                    new global::HospitalUI.UI.AdminMedications.AdminMedications();
+
+            medicationsForm.FormClosed += (s, args) => this.Close();
+
+            medicationsForm.Show();
+            this.Hide();
+        }
+
+        private void btnDiagnosis_Click(object sender, EventArgs e)
+        {
+            global::HospitalUI.UI.AdminDiagnosisUI.AdminDiagnosisUI diagnosisForm =
+        new global::HospitalUI.UI.AdminDiagnosisUI.AdminDiagnosisUI();
+
+            diagnosisForm.FormClosed += (s, args) => this.Close();
+
+            diagnosisForm.Show();
             this.Hide();
         }
     }

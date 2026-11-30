@@ -1,6 +1,6 @@
 ﻿namespace HospitalUI.UI.AdminDischargeUI
 {
-    partial class AdminDischargePatientUI
+    public partial class AdminDischargePatientUI : Form
     {
         /// <summary>
         /// Required designer variable.
@@ -33,27 +33,16 @@
             btnSearch = new Button();
             txtSearch = new TextBox();
             label2 = new Label();
-            dgvPatients = new DataGridView();
-            panel4 = new Panel();
-            btnDashboard = new Button();
-            btnLogout = new Button();
-            panel5 = new Panel();
-            label16 = new Label();
-            panel6 = new Panel();
-            button6 = new Button();
-            button7 = new Button();
-            button8 = new Button();
-            btnPatient = new Button();
+            dgvDischargedPatients = new DataGridView();
             panel1 = new Panel();
             label1 = new Label();
-            pnlProfile = new Panel();
+            pnlPatientProfile = new Panel();
             panel9 = new Panel();
-            dataGridView2 = new DataGridView();
-            lblStatus = new Label();
-            label32 = new Label();
+            dgvDiagnoses = new DataGridView();
+            label26 = new Label();
             panel8 = new Panel();
-            label25 = new Label();
-            lblAttending = new Label();
+            lblAllergies = new Label();
+            lblAttendingPhysician = new Label();
             lblAdmissionDate = new Label();
             lblRoomBed = new Label();
             label21 = new Label();
@@ -63,14 +52,15 @@
             label17 = new Label();
             panel7 = new Panel();
             lblChiefComplaint = new Label();
+            lblStatus = new Label();
             label27 = new Label();
-            label26 = new Label();
+            label32 = new Label();
             panel3 = new Panel();
-            lblContactNo = new Label();
+            lblContactNumber = new Label();
             lblAddress = new Label();
             lblBirthdate = new Label();
             lblFullName = new Label();
-            lblAdmissionID = new Label();
+            lblAdmissionId = new Label();
             lblAgeSex = new Label();
             label8 = new Label();
             label7 = new Label();
@@ -80,18 +70,28 @@
             label15 = new Label();
             label3 = new Label();
             button2 = new Button();
+            panel2 = new Panel();
+            btnServices = new Button();
+            btnDischarge = new Button();
+            btnDiagnosis = new Button();
+            btnLogout = new Button();
+            panel4 = new Panel();
+            label9 = new Label();
+            panel5 = new Panel();
+            button5 = new Button();
+            btnRoom = new Button();
+            btnPatient = new Button();
             button1 = new Button();
-            button3 = new Button();
-            ((System.ComponentModel.ISupportInitialize)dgvPatients).BeginInit();
-            panel4.SuspendLayout();
-            panel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvDischargedPatients).BeginInit();
             panel1.SuspendLayout();
-            pnlProfile.SuspendLayout();
+            pnlPatientProfile.SuspendLayout();
             panel9.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDiagnoses).BeginInit();
             panel8.SuspendLayout();
             panel7.SuspendLayout();
             panel3.SuspendLayout();
+            panel2.SuspendLayout();
+            panel4.SuspendLayout();
             SuspendLayout();
             // 
             // cmbWardFilter
@@ -140,144 +140,22 @@
             label2.TabIndex = 71;
             label2.Text = "Patient Discharge / List";
             // 
-            // dgvPatients
+            // dgvDischargedPatients
             // 
-            dgvPatients.BackgroundColor = Color.White;
-            dgvPatients.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPatients.Location = new Point(170, 239);
-            dgvPatients.Name = "dgvPatients";
-            dgvPatients.Size = new Size(1064, 448);
-            dgvPatients.TabIndex = 70;
-            // 
-            // panel4
-            // 
-            panel4.BackColor = Color.FromArgb(0, 0, 64);
-            panel4.Controls.Add(button3);
-            panel4.Controls.Add(button1);
-            panel4.Controls.Add(btnDashboard);
-            panel4.Controls.Add(btnLogout);
-            panel4.Controls.Add(panel5);
-            panel4.Controls.Add(panel6);
-            panel4.Controls.Add(button6);
-            panel4.Controls.Add(button7);
-            panel4.Controls.Add(button8);
-            panel4.Controls.Add(btnPatient);
-            panel4.Location = new Point(-1, -2);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(136, 752);
-            panel4.TabIndex = 69;
-            // 
-            // btnDashboard
-            // 
-            btnDashboard.BackColor = Color.FromArgb(0, 0, 64);
-            btnDashboard.FlatStyle = FlatStyle.Popup;
-            btnDashboard.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDashboard.ForeColor = Color.White;
-            btnDashboard.Location = new Point(0, 66);
-            btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(136, 41);
-            btnDashboard.TabIndex = 0;
-            btnDashboard.Text = "Dashboard";
-            btnDashboard.UseVisualStyleBackColor = false;
-            // 
-            // btnLogout
-            // 
-            btnLogout.BackColor = Color.FromArgb(192, 0, 0);
-            btnLogout.FlatStyle = FlatStyle.Popup;
-            btnLogout.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(0, 542);
-            btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(136, 41);
-            btnLogout.TabIndex = 3;
-            btnLogout.Text = "Logout";
-            btnLogout.UseVisualStyleBackColor = false;
-            // 
-            // panel5
-            // 
-            panel5.BackColor = SystemColors.AppWorkspace;
-            panel5.Controls.Add(label16);
-            panel5.Location = new Point(150, 116);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(147, 104);
-            panel5.TabIndex = 2;
-            // 
-            // label16
-            // 
-            label16.AutoSize = true;
-            label16.Font = new Font("Arial Narrow", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label16.Location = new Point(21, 20);
-            label16.Name = "label16";
-            label16.Size = new Size(110, 29);
-            label16.TabIndex = 0;
-            label16.Text = "Hi, Admin!";
-            // 
-            // panel6
-            // 
-            panel6.Location = new Point(122, 2);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(200, 79);
-            panel6.TabIndex = 1;
-            // 
-            // button6
-            // 
-            button6.BackColor = Color.FromArgb(0, 0, 64);
-            button6.FlatStyle = FlatStyle.Popup;
-            button6.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button6.ForeColor = Color.White;
-            button6.Location = new Point(0, 217);
-            button6.Name = "button6";
-            button6.Size = new Size(136, 41);
-            button6.TabIndex = 1;
-            button6.Text = "Nurses Notes";
-            button6.UseVisualStyleBackColor = false;
-            // 
-            // button7
-            // 
-            button7.BackColor = Color.FromArgb(0, 0, 64);
-            button7.FlatStyle = FlatStyle.Popup;
-            button7.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button7.ForeColor = Color.White;
-            button7.Location = new Point(0, 179);
-            button7.Name = "button7";
-            button7.Size = new Size(136, 41);
-            button7.TabIndex = 1;
-            button7.Text = "Medication";
-            button7.UseVisualStyleBackColor = false;
-            // 
-            // button8
-            // 
-            button8.BackColor = Color.FromArgb(0, 0, 64);
-            button8.FlatStyle = FlatStyle.Popup;
-            button8.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button8.ForeColor = Color.White;
-            button8.Location = new Point(0, 141);
-            button8.Name = "button8";
-            button8.Size = new Size(136, 41);
-            button8.TabIndex = 1;
-            button8.Text = "Add Patient";
-            button8.UseVisualStyleBackColor = false;
-            // 
-            // btnPatient
-            // 
-            btnPatient.BackColor = Color.FromArgb(0, 0, 64);
-            btnPatient.FlatStyle = FlatStyle.Popup;
-            btnPatient.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPatient.ForeColor = Color.White;
-            btnPatient.Location = new Point(0, 106);
-            btnPatient.Name = "btnPatient";
-            btnPatient.Size = new Size(136, 38);
-            btnPatient.TabIndex = 1;
-            btnPatient.Text = "Patient";
-            btnPatient.UseVisualStyleBackColor = false;
+            dgvDischargedPatients.BackgroundColor = Color.White;
+            dgvDischargedPatients.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDischargedPatients.Location = new Point(170, 239);
+            dgvDischargedPatients.Name = "dgvDischargedPatients";
+            dgvDischargedPatients.Size = new Size(1064, 448);
+            dgvDischargedPatients.TabIndex = 70;
             // 
             // panel1
             // 
             panel1.BackColor = SystemColors.ActiveBorder;
             panel1.Controls.Add(label1);
-            panel1.Location = new Point(121, -2);
+            panel1.Location = new Point(103, -2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1250, 70);
+            panel1.Size = new Size(1268, 70);
             panel1.TabIndex = 68;
             // 
             // label1
@@ -290,62 +168,52 @@
             label1.TabIndex = 0;
             label1.Text = "Patient";
             // 
-            // pnlProfile
+            // pnlPatientProfile
             // 
-            pnlProfile.BackColor = SystemColors.Control;
-            pnlProfile.Controls.Add(panel9);
-            pnlProfile.Controls.Add(panel8);
-            pnlProfile.Controls.Add(panel7);
-            pnlProfile.Controls.Add(panel3);
-            pnlProfile.Controls.Add(button2);
-            pnlProfile.Location = new Point(318, 738);
-            pnlProfile.Name = "pnlProfile";
-            pnlProfile.Size = new Size(819, 533);
-            pnlProfile.TabIndex = 76;
+            pnlPatientProfile.BackColor = SystemColors.Control;
+            pnlPatientProfile.Controls.Add(panel9);
+            pnlPatientProfile.Controls.Add(panel8);
+            pnlPatientProfile.Controls.Add(panel7);
+            pnlPatientProfile.Controls.Add(panel3);
+            pnlPatientProfile.Controls.Add(button2);
+            pnlPatientProfile.Location = new Point(196, 186);
+            pnlPatientProfile.Name = "pnlPatientProfile";
+            pnlPatientProfile.Size = new Size(819, 533);
+            pnlPatientProfile.TabIndex = 76;
             // 
             // panel9
             // 
             panel9.BackColor = Color.White;
-            panel9.Controls.Add(dataGridView2);
+            panel9.Controls.Add(dgvDiagnoses);
             panel9.Controls.Add(label26);
             panel9.Location = new Point(450, 291);
             panel9.Name = "panel9";
             panel9.Size = new Size(352, 220);
             panel9.TabIndex = 73;
             // 
-            // dataGridView2
+            // dgvDiagnoses
             // 
-            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView2.Location = new Point(16, 48);
-            dataGridView2.Name = "dataGridView2";
-            dataGridView2.Size = new Size(321, 153);
-            dataGridView2.TabIndex = 20;
+            dgvDiagnoses.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDiagnoses.Location = new Point(16, 48);
+            dgvDiagnoses.Name = "dgvDiagnoses";
+            dgvDiagnoses.Size = new Size(321, 153);
+            dgvDiagnoses.TabIndex = 20;
             // 
-            // lblStatus
+            // label26
             // 
-            lblStatus.AutoSize = true;
-            lblStatus.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblStatus.Location = new Point(31, 155);
-            lblStatus.Name = "lblStatus";
-            lblStatus.Size = new Size(15, 17);
-            lblStatus.TabIndex = 19;
-            lblStatus.Text = "0";
-            // 
-            // label32
-            // 
-            label32.AutoSize = true;
-            label32.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label32.Location = new Point(18, 113);
-            label32.Name = "label32";
-            label32.Size = new Size(50, 17);
-            label32.TabIndex = 18;
-            label32.Text = "Status:";
+            label26.AutoSize = true;
+            label26.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label26.Location = new Point(16, 12);
+            label26.Name = "label26";
+            label26.Size = new Size(73, 17);
+            label26.TabIndex = 17;
+            label26.Text = "Diagnosis:";
             // 
             // panel8
             // 
             panel8.BackColor = Color.White;
-            panel8.Controls.Add(label25);
-            panel8.Controls.Add(lblAttending);
+            panel8.Controls.Add(lblAllergies);
+            panel8.Controls.Add(lblAttendingPhysician);
             panel8.Controls.Add(lblAdmissionDate);
             panel8.Controls.Add(lblRoomBed);
             panel8.Controls.Add(label21);
@@ -358,25 +226,25 @@
             panel8.Size = new Size(292, 203);
             panel8.TabIndex = 73;
             // 
-            // label25
+            // lblAllergies
             // 
-            label25.AutoSize = true;
-            label25.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label25.Location = new Point(127, 147);
-            label25.Name = "label25";
-            label25.Size = new Size(15, 17);
-            label25.TabIndex = 24;
-            label25.Text = "0";
+            lblAllergies.AutoSize = true;
+            lblAllergies.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAllergies.Location = new Point(127, 147);
+            lblAllergies.Name = "lblAllergies";
+            lblAllergies.Size = new Size(15, 17);
+            lblAllergies.TabIndex = 24;
+            lblAllergies.Text = "0";
             // 
-            // lblAttending
+            // lblAttendingPhysician
             // 
-            lblAttending.AutoSize = true;
-            lblAttending.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblAttending.Location = new Point(168, 113);
-            lblAttending.Name = "lblAttending";
-            lblAttending.Size = new Size(15, 17);
-            lblAttending.TabIndex = 23;
-            lblAttending.Text = "0";
+            lblAttendingPhysician.AutoSize = true;
+            lblAttendingPhysician.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAttendingPhysician.Location = new Point(168, 113);
+            lblAttendingPhysician.Name = "lblAttendingPhysician";
+            lblAttendingPhysician.Size = new Size(15, 17);
+            lblAttendingPhysician.TabIndex = 23;
+            lblAttendingPhysician.Text = "0";
             // 
             // lblAdmissionDate
             // 
@@ -470,6 +338,16 @@
             lblChiefComplaint.TabIndex = 19;
             lblChiefComplaint.Text = "0";
             // 
+            // lblStatus
+            // 
+            lblStatus.AutoSize = true;
+            lblStatus.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblStatus.Location = new Point(31, 155);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(15, 17);
+            lblStatus.TabIndex = 19;
+            lblStatus.Text = "0";
+            // 
             // label27
             // 
             label27.AutoSize = true;
@@ -480,24 +358,24 @@
             label27.TabIndex = 18;
             label27.Text = "Chief Complaint:";
             // 
-            // label26
+            // label32
             // 
-            label26.AutoSize = true;
-            label26.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label26.Location = new Point(16, 12);
-            label26.Name = "label26";
-            label26.Size = new Size(73, 17);
-            label26.TabIndex = 17;
-            label26.Text = "Diagnosis:";
+            label32.AutoSize = true;
+            label32.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label32.Location = new Point(18, 113);
+            label32.Name = "label32";
+            label32.Size = new Size(50, 17);
+            label32.TabIndex = 18;
+            label32.Text = "Status:";
             // 
             // panel3
             // 
             panel3.BackColor = Color.White;
-            panel3.Controls.Add(lblContactNo);
+            panel3.Controls.Add(lblContactNumber);
             panel3.Controls.Add(lblAddress);
             panel3.Controls.Add(lblBirthdate);
             panel3.Controls.Add(lblFullName);
-            panel3.Controls.Add(lblAdmissionID);
+            panel3.Controls.Add(lblAdmissionId);
             panel3.Controls.Add(lblAgeSex);
             panel3.Controls.Add(label8);
             panel3.Controls.Add(label7);
@@ -511,15 +389,15 @@
             panel3.Size = new Size(479, 203);
             panel3.TabIndex = 71;
             // 
-            // lblContactNo
+            // lblContactNumber
             // 
-            lblContactNo.AutoSize = true;
-            lblContactNo.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblContactNo.Location = new Point(324, 83);
-            lblContactNo.Name = "lblContactNo";
-            lblContactNo.Size = new Size(15, 17);
-            lblContactNo.TabIndex = 16;
-            lblContactNo.Text = "0";
+            lblContactNumber.AutoSize = true;
+            lblContactNumber.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblContactNumber.Location = new Point(324, 83);
+            lblContactNumber.Name = "lblContactNumber";
+            lblContactNumber.Size = new Size(15, 17);
+            lblContactNumber.TabIndex = 16;
+            lblContactNumber.Text = "0";
             // 
             // lblAddress
             // 
@@ -551,15 +429,15 @@
             lblFullName.TabIndex = 13;
             lblFullName.Text = "0";
             // 
-            // lblAdmissionID
+            // lblAdmissionId
             // 
-            lblAdmissionID.AutoSize = true;
-            lblAdmissionID.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblAdmissionID.Location = new Point(142, 83);
-            lblAdmissionID.Name = "lblAdmissionID";
-            lblAdmissionID.Size = new Size(15, 17);
-            lblAdmissionID.TabIndex = 12;
-            lblAdmissionID.Text = "0";
+            lblAdmissionId.AutoSize = true;
+            lblAdmissionId.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAdmissionId.Location = new Point(142, 83);
+            lblAdmissionId.Name = "lblAdmissionId";
+            lblAdmissionId.Size = new Size(15, 17);
+            lblAdmissionId.TabIndex = 12;
+            lblAdmissionId.Text = "0";
             // 
             // lblAgeSex
             // 
@@ -654,64 +532,192 @@
             button2.Text = "Overview";
             button2.UseVisualStyleBackColor = false;
             // 
+            // panel2
+            // 
+            panel2.BackColor = Color.FromArgb(0, 0, 64);
+            panel2.Controls.Add(btnServices);
+            panel2.Controls.Add(btnDischarge);
+            panel2.Controls.Add(btnDiagnosis);
+            panel2.Controls.Add(btnLogout);
+            panel2.Controls.Add(panel4);
+            panel2.Controls.Add(panel5);
+            panel2.Controls.Add(button5);
+            panel2.Controls.Add(btnRoom);
+            panel2.Controls.Add(btnPatient);
+            panel2.Controls.Add(button1);
+            panel2.Location = new Point(-2, 1);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(116, 759);
+            panel2.TabIndex = 80;
+            // 
+            // btnServices
+            // 
+            btnServices.BackColor = Color.FromArgb(0, 0, 64);
+            btnServices.FlatStyle = FlatStyle.Popup;
+            btnServices.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnServices.ForeColor = Color.White;
+            btnServices.Location = new Point(0, 279);
+            btnServices.Name = "btnServices";
+            btnServices.Size = new Size(116, 41);
+            btnServices.TabIndex = 6;
+            btnServices.Text = "Services";
+            btnServices.UseVisualStyleBackColor = false;
+            // 
+            // btnDischarge
+            // 
+            btnDischarge.BackColor = Color.MidnightBlue;
+            btnDischarge.FlatStyle = FlatStyle.Popup;
+            btnDischarge.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDischarge.ForeColor = Color.White;
+            btnDischarge.Location = new Point(0, 241);
+            btnDischarge.Name = "btnDischarge";
+            btnDischarge.Size = new Size(116, 41);
+            btnDischarge.TabIndex = 5;
+            btnDischarge.Text = "Discharge";
+            btnDischarge.UseVisualStyleBackColor = false;
+            // 
+            // btnDiagnosis
+            // 
+            btnDiagnosis.BackColor = Color.FromArgb(0, 0, 64);
+            btnDiagnosis.FlatStyle = FlatStyle.Popup;
+            btnDiagnosis.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDiagnosis.ForeColor = Color.White;
+            btnDiagnosis.Location = new Point(0, 207);
+            btnDiagnosis.Name = "btnDiagnosis";
+            btnDiagnosis.Size = new Size(116, 41);
+            btnDiagnosis.TabIndex = 4;
+            btnDiagnosis.Text = "Diagnosis";
+            btnDiagnosis.UseVisualStyleBackColor = false;
+            btnDiagnosis.Click += btnDiagnosis_Click;
+            // 
+            // btnLogout
+            // 
+            btnLogout.BackColor = Color.FromArgb(192, 0, 0);
+            btnLogout.FlatStyle = FlatStyle.Popup;
+            btnLogout.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Location = new Point(-1, 656);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Size = new Size(117, 41);
+            btnLogout.TabIndex = 3;
+            btnLogout.Text = "Logout";
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
+            // 
+            // panel4
+            // 
+            panel4.BackColor = SystemColors.AppWorkspace;
+            panel4.Controls.Add(label9);
+            panel4.Location = new Point(150, 116);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(147, 104);
+            panel4.TabIndex = 2;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new Font("Arial Narrow", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label9.Location = new Point(21, 20);
+            label9.Name = "label9";
+            label9.Size = new Size(110, 29);
+            label9.TabIndex = 0;
+            label9.Text = "Hi, Admin!";
+            // 
+            // panel5
+            // 
+            panel5.Location = new Point(122, 2);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(200, 79);
+            panel5.TabIndex = 1;
+            // 
+            // button5
+            // 
+            button5.BackColor = Color.FromArgb(0, 0, 64);
+            button5.FlatStyle = FlatStyle.Popup;
+            button5.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button5.ForeColor = Color.White;
+            button5.Location = new Point(0, 173);
+            button5.Name = "button5";
+            button5.Size = new Size(116, 41);
+            button5.TabIndex = 1;
+            button5.Text = "Medications";
+            button5.UseVisualStyleBackColor = false;
+            button5.Click += button5_Click;
+            // 
+            // btnRoom
+            // 
+            btnRoom.BackColor = Color.FromArgb(0, 0, 64);
+            btnRoom.FlatStyle = FlatStyle.Popup;
+            btnRoom.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRoom.ForeColor = Color.White;
+            btnRoom.Location = new Point(3, 136);
+            btnRoom.Name = "btnRoom";
+            btnRoom.Size = new Size(116, 41);
+            btnRoom.TabIndex = 1;
+            btnRoom.Text = "Room";
+            btnRoom.UseVisualStyleBackColor = false;
+            btnRoom.Click += btnRoom_Click;
+            // 
+            // btnPatient
+            // 
+            btnPatient.BackColor = Color.FromArgb(0, 0, 64);
+            btnPatient.FlatStyle = FlatStyle.Popup;
+            btnPatient.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPatient.ForeColor = Color.White;
+            btnPatient.Location = new Point(0, 106);
+            btnPatient.Name = "btnPatient";
+            btnPatient.Size = new Size(116, 38);
+            btnPatient.TabIndex = 1;
+            btnPatient.Text = "Admitting";
+            btnPatient.UseVisualStyleBackColor = false;
+            btnPatient.Click += btnPatient_Click;
+            // 
             // button1
             // 
-            button1.BackColor = Color.MidnightBlue;
+            button1.BackColor = Color.FromArgb(0, 0, 64);
             button1.FlatStyle = FlatStyle.Popup;
             button1.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.White;
-            button1.Location = new Point(0, 257);
+            button1.Location = new Point(0, 66);
             button1.Name = "button1";
-            button1.Size = new Size(136, 41);
-            button1.TabIndex = 4;
-            button1.Text = "Discharge";
+            button1.Size = new Size(116, 41);
+            button1.TabIndex = 0;
+            button1.Text = "Dashboard";
             button1.UseVisualStyleBackColor = false;
-            // 
-            // button3
-            // 
-            button3.BackColor = Color.FromArgb(0, 0, 64);
-            button3.FlatStyle = FlatStyle.Popup;
-            button3.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.ForeColor = Color.White;
-            button3.Location = new Point(0, 297);
-            button3.Name = "button3";
-            button3.Size = new Size(136, 41);
-            button3.TabIndex = 5;
-            button3.Text = "Services";
-            button3.UseVisualStyleBackColor = false;
+            button1.Click += button1_Click;
             // 
             // AdminDischargePatientUI
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1370, 749);
-            Controls.Add(pnlProfile);
+            Controls.Add(panel2);
+            Controls.Add(pnlPatientProfile);
             Controls.Add(cmbWardFilter);
             Controls.Add(cmbStatusFilter);
             Controls.Add(btnSearch);
             Controls.Add(txtSearch);
             Controls.Add(label2);
-            Controls.Add(dgvPatients);
-            Controls.Add(panel4);
+            Controls.Add(dgvDischargedPatients);
             Controls.Add(panel1);
             Name = "AdminDischargePatientUI";
             Text = "AdminDischargePatientUI";
-            ((System.ComponentModel.ISupportInitialize)dgvPatients).EndInit();
-            panel4.ResumeLayout(false);
-            panel5.ResumeLayout(false);
-            panel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvDischargedPatients).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            pnlProfile.ResumeLayout(false);
+            pnlPatientProfile.ResumeLayout(false);
             panel9.ResumeLayout(false);
             panel9.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDiagnoses).EndInit();
             panel8.ResumeLayout(false);
             panel8.PerformLayout();
             panel7.ResumeLayout(false);
             panel7.PerformLayout();
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
+            panel2.ResumeLayout(false);
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -723,27 +729,16 @@
         private Button btnSearch;
         private TextBox txtSearch;
         private Label label2;
-        private DataGridView dgvPatients;
-        private Panel panel4;
-        private Button btnDashboard;
-        private Button btnLogout;
-        private Panel panel5;
-        private Label label16;
-        private Panel panel6;
-        private Button button6;
-        private Button button7;
-        private Button button8;
-        private Button btnPatient;
+        private DataGridView dgvDischargedPatients;
         private Panel panel1;
         private Label label1;
-        private Button button1;
-        private Panel pnlProfile;
+        private Panel pnlPatientProfile;
         private Panel panel9;
-        private DataGridView dataGridView2;
+        private DataGridView dgvDiagnoses;
         private Label label26;
         private Panel panel8;
-        private Label label25;
-        private Label lblAttending;
+        private Label lblAllergies;
+        private Label lblAttendingPhysician;
         private Label lblAdmissionDate;
         private Label lblRoomBed;
         private Label label21;
@@ -757,11 +752,11 @@
         private Label label27;
         private Label label32;
         private Panel panel3;
-        private Label lblContactNo;
+        private Label lblContactNumber;
         private Label lblAddress;
         private Label lblBirthdate;
         private Label lblFullName;
-        private Label lblAdmissionID;
+        private Label lblAdmissionId;
         private Label lblAgeSex;
         private Label label8;
         private Label label7;
@@ -771,6 +766,17 @@
         private Label label15;
         private Label label3;
         private Button button2;
-        private Button button3;
+        private Panel panel2;
+        private Button btnServices;
+        private Button btnDischarge;
+        private Button btnDiagnosis;
+        private Button btnLogout;
+        private Panel panel4;
+        private Label label9;
+        private Panel panel5;
+        private Button button5;
+        private Button btnRoom;
+        private Button btnPatient;
+        private Button button1;
     }
 }

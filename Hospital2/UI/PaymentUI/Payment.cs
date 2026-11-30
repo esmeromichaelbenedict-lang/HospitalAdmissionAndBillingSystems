@@ -12,6 +12,7 @@ namespace HospitalPRAC
     public partial class Payment : Form
     {
         private readonly BillingController _controller = new BillingController();
+        private readonly PaymentDischargeController _discharge = new PaymentDischargeController();
 
         private readonly int patientId;
         private BillSummary _bill = new BillSummary();   // ang kasalukuyang bill (kasama ang mga dating room)
@@ -342,7 +343,7 @@ namespace HospitalPRAC
             Close();
         }
 
-        // Pay (kung may balance pa) at i-print ang receipt
+        // Pay (kung may balance pa), i-print ang receipt, tapos i-discharge
         private void BtnPay_Click(object? sender, EventArgs e)
         {
             if (busy) return;
@@ -361,7 +362,9 @@ namespace HospitalPRAC
             finally
             {
                 busy = false;
-                if (btnPayControl != null) btnPayControl.Enabled = admissionId >= 0;
+                // Puwedeng sarado na ang form pagkatapos ma-discharge
+                if (!IsDisposed && btnPayControl != null && !btnPayControl.IsDisposed)
+                    btnPayControl.Enabled = admissionId >= 0;
             }
         }
 
@@ -369,7 +372,7 @@ namespace HospitalPRAC
         {
             if (admissionId < 0)
             {
-                MessageBox.Show("This patient has no admission record, so there is no payment due..",
+                MessageBox.Show("This patient has no admission record, so there is no payment due.",
                     "Payment", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -381,21 +384,30 @@ namespace HospitalPRAC
 
             decimal remaining = Math.Round(totalBill - paid, 2);
 
-            // Bayad na lahat: receipt na lang ang i-print
+            // Bayad na lahat: receipt na lang, tapos discharge (kung hindi pa)
             if (remaining <= 0m)
             {
-                var again = MessageBox.Show("This bill has already been paid.\nWould you like to print the receipt?",
-                    "Payment", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
-                if (again == DialogResult.Yes)
-                {
-                    lastPaidNow = 0m;
-                    PrintReceipt();
-                }
+                bool alreadyDischarged = _discharge.IsDischarged(admissionId);
+
+                string question = alreadyDischarged
+                    ? "This bill has already been paid and the patient is already discharged.\nWould you like to print the receipt?"
+                    : "This bill has already been paid.\nPrint the receipt and discharge the patient?";
+
+                var again = MessageBox.Show(question, "Payment",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                if (again != DialogResult.Yes) return;
+
+                lastPaidNow = 0m;
+                PrintReceipt();
+
+                if (!alreadyDischarged)
+                    DischargeAndClose();
                 return;
             }
 
             var confirm = MessageBox.Show(
-                "Pay the full remaining balance of " + Money(remaining) + "?",
+                "Pay the full remaining balance of " + Money(remaining) + "?\n" +
+                "The patient will be discharged and the bed will be opened after the receipt is printed.",
                 "Payment", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm != DialogResult.Yes) return;
 
@@ -421,12 +433,47 @@ namespace HospitalPRAC
             lastPaidNow = result.Amount;
             lastPaidTime = result.PaidAt;
 
+            // Reload BAGO mag-discharge para kumpleto pa ang bill sa receipt
             Reload();   // lalabas na ang bagong bayad at Balance 0.00
 
             MessageBox.Show("Payment " + Money(result.Amount) + " saved successfully.", "Payment",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             PrintReceipt();
+            DischargeAndClose();
+        }
+
+        // I-discharge ang pasyente, buksan ang bed, tapos isara ang form
+        private void DischargeAndClose()
+        {
+            // Itago muna bago magbago ang data
+            string room = Get("Room");
+            string bed = Get("Bed");
+
+            PaymentDischargeResult r = _discharge.Discharge(_bill, DateTime.Now);
+
+            if (!r.Success)
+            {
+                MessageBox.Show("Payment is saved, but discharge failed:\n" + r.Message +
+                    "\nPress Pay again to retry the discharge.", "Discharge",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (r.AlreadyDischarged)
+            {
+                MessageBox.Show(r.Message, "Discharge",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Patient discharged.\nRoom " + room + " / Bed " + bed + " is now open.",
+                    "Discharge", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+            // Senyales sa Billing form na mag-refresh (lilipat ang pasyente sa discharged list)
+            DialogResult = DialogResult.OK;
+            Close();
         }
 
         // ---------------------------------------------------------
