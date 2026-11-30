@@ -2,327 +2,523 @@
 using Hospital2.UI;
 using HospitalPRAC.BusinessLogic.Controller;
 using HospitalPRAC.Model;
-using HospitalPRAC.UI.AdminPatient;
-using System.ComponentModel;
+using HospitalPRAC.UI.RoomUI;
+using HospitalUI.UI.AdminMedications;
 
-namespace HospitalPRAC.UI.AdminAdmitPatient
+namespace HospitalPRAC.UI.AdminPatient
 {
     public partial class AdmitPatient : Form
     {
-        private readonly AdmissionController _controller = new AdmissionController();
+        private int selectedPatientID = 0;
+        private readonly PatientController _controller = new PatientController();
+        private readonly AdmissionController _admissionController = new AdmissionController();
 
-        // The patient picked from the search results (null until the user double-clicks one).
-        private PatientRecord? _selectedPatient;
+        private bool _loadingDropdowns = false;
 
-        // Services chosen for this admission; the grid shows this list.
-        private readonly BindingList<ServiceItem> _selectedServices = new BindingList<ServiceItem>();
-
-        // True while dropdowns are being filled, so their change events are ignored.
-        private bool loading;
+        private readonly Dictionary<Button, Color> _buttonColors = new Dictionary<Button, Color>();
 
         public AdmitPatient()
         {
             InitializeComponent();
 
-            cmbRoomType.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbRoom.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbBed.DropDownStyle = ComboBoxStyle.DropDownList;
+            txtLastName.MaxLength = 50;
+            txtFirstName.MaxLength = 50;
+            txtMI.MaxLength = 50;
+            txtSuffix.MaxLength = 10;
+            txtCompanionName.MaxLength = 100;
+            txtCompanionRelationship.MaxLength = 50;
+            txtCompanionContact.MaxLength = 20;
+            txtChiefComplaint.MaxLength = 255;
+            txtAdmittingDiagnosis.MaxLength = 500;
+            txtInsuranceCompany.MaxLength = 100;
+            txtMemberID.MaxLength = 50;
 
-            SetupServiceGrid();
-            LoadLookups();
-            LoadRoomTypes();
-            LoadPatients();
-            ClearPatientLabels();
+            // Age: automatic mula sa Date of Birth
+            dtpDOB.MaxDate = DateTime.Today;
+            dtpDOB.ValueChanged += dtpDOB_ValueChanged;
 
-            // Events (wired here, so do not also create them by double-clicking in the Designer)
-            btnSearch.Click += btnSearch_Click;
-            dgvPatientList.CellDoubleClick += dgvPatientList_CellDoubleClick;
-            cmbService.SelectedIndexChanged += cmbService_SelectedIndexChanged;
-            btnAddService.Click += btnAddService_Click;
+            // Admission events
+            cmbWard.SelectedIndexChanged += cmbWard_SelectedIndexChanged;
             cmbRoomType.SelectedIndexChanged += cmbRoomType_SelectedIndexChanged;
             cmbRoom.SelectedIndexChanged += cmbRoom_SelectedIndexChanged;
+            cmbPayerType.SelectedIndexChanged += cmbPayerType_SelectedIndexChanged;
+            btnAdmitPatient.Click += btnAdmitPatient_Click;
+
+            SetupAdmissionControls();
+
+            LoadPatients();
+            LoadAdmissionDropdowns();
+            SetEditMode(false);
+            UpdateAge();
+            ClearAdmissionForm();
         }
 
-        // =====================================================
-        // SETUP
-        // =====================================================
-
-        private void SetupServiceGrid()
+        private void SetEditMode(bool editing)
         {
-            dgvServices.DataSource = _selectedServices;
-
-            dgvServices.Columns[nameof(ServiceItem.ServiceID)].Visible = false;
-            dgvServices.Columns[nameof(ServiceItem.ServiceName)].HeaderText = "Service";
-            dgvServices.Columns[nameof(ServiceItem.Price)].HeaderText = "Fee";
-            dgvServices.Columns[nameof(ServiceItem.Price)].DefaultCellStyle.Format = "₱#,##0.00";
-
-            dgvServices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvServices.AllowUserToAddRows = false;
-            dgvServices.ReadOnly = true;
+            SetButton(btnEdit, !editing);
+            SetButton(btnUpdate, editing);
+            SetButton(btnDelete, editing);
+            SetButton(btnCancel, editing);
         }
 
-        private void LoadLookups()
+        private void SetButton(Button button, bool enabled)
         {
-            try
-            {
-                cmbDoctor.Items.Clear();
-                cmbDoctor.Items.AddRange(_controller.GetDoctors().ToArray());
+            if (!_buttonColors.ContainsKey(button))
+                _buttonColors[button] = button.BackColor;
 
-                cmbAdmissionType.Items.Clear();
-                cmbAdmissionType.Items.AddRange(_controller.GetAdmissionTypes().ToArray());
-
-                cmbService.Items.Clear();
-                cmbService.Items.AddRange(_controller.GetServices().ToArray());
-
-                cmbDoctor.SelectedIndex = -1;
-                cmbAdmissionType.SelectedIndex = -1;
-                cmbService.SelectedIndex = -1;
-                lblServiceFee.Text = "₱0.00";
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error loading data:\n\n" + ex.Message,
-                    "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            button.Enabled = enabled;
+            button.BackColor = enabled ? _buttonColors[button] : Color.Gainsboro;
         }
 
-        // =====================================================
-        // ROOM TYPE -> ROOM -> BED
-        // =====================================================
-
-        private void LoadRoomTypes()
+        private void dtpDOB_ValueChanged(object? sender, EventArgs e)
         {
-            try
-            {
-                loading = true;
-                cmbRoom.DataSource = null;
-                cmbBed.DataSource = null;
-                cmbRoomType.DataSource = _controller.GetRoomTypes();
-                cmbRoomType.SelectedIndex = -1;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Could not load room types:\n\n" + ex.Message);
-            }
-            finally
-            {
-                loading = false;
-            }
+            UpdateAge();
         }
 
-        private void cmbRoomType_SelectedIndexChanged(object? sender, EventArgs e)
+        private void UpdateAge()
         {
-            if (loading || cmbRoomType.SelectedItem is not string roomType) return;
+            DateTime birth = dtpDOB.Value.Date;
+            DateTime today = DateTime.Today;
 
-            try
-            {
-                loading = true;
-                cmbBed.DataSource = null;
-                cmbRoom.DataSource = _controller.GetRooms(roomType);
-                cmbRoom.DisplayMember = nameof(RoomOption.RoomNumber);
-                cmbRoom.ValueMember = nameof(RoomOption.RoomID);
-                cmbRoom.SelectedIndex = -1;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Could not load rooms:\n\n" + ex.Message);
-            }
-            finally
-            {
-                loading = false;
-            }
+            int age = today.Year - birth.Year;
+            if (birth > today.AddYears(-age)) age--;
+
+            lblAge.Text = Math.Max(age, 0).ToString();
         }
-
-        private void cmbRoom_SelectedIndexChanged(object? sender, EventArgs e)
-        {
-            if (loading || cmbRoom.SelectedItem is not RoomOption room) return;
-
-            try
-            {
-                loading = true;
-                cmbBed.DataSource = _controller.GetBeds(room.RoomID);
-                cmbBed.DisplayMember = nameof(BedOption.BedNumber);
-                cmbBed.ValueMember = nameof(BedOption.BedID);
-                cmbBed.SelectedIndex = -1;
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Could not load beds:\n\n" + ex.Message);
-            }
-            finally
-            {
-                loading = false;
-            }
-        }
-
-        // =====================================================
-        // SEARCH PATIENT
-        // =====================================================
 
         private void LoadPatients(string search = "")
         {
             try
             {
-                dgvPatientList.DataSource = _controller.SearchPatients(search);
-
-                dgvPatientList.ReadOnly = true;
-                dgvPatientList.AllowUserToAddRows = false;
-                dgvPatientList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-                dgvPatientList.MultiSelect = false;
-
-                // Show only the columns needed to pick the right patient.
-                string[] hidden =
-                {
-                    nameof(PatientRecord.LastName), nameof(PatientRecord.FirstName),
-                    nameof(PatientRecord.MiddleName), nameof(PatientRecord.Suffix),
-                    nameof(PatientRecord.CivilStatus), nameof(PatientRecord.Address),
-                    nameof(PatientRecord.Weight), nameof(PatientRecord.Height),
-                    nameof(PatientRecord.CompanionName), nameof(PatientRecord.CompanionRelationship),
-                    nameof(PatientRecord.CompanionContact)
-                };
-
-                foreach (string name in hidden)
-                {
-                    if (dgvPatientList.Columns.Contains(name))
-                        dgvPatientList.Columns[name].Visible = false;
-                }
+                // Nasa taas ng list ang mga unknown (unconscious) patient
+                dgvPatients.DataSource = _controller.GetPatients(search)
+                    .OrderByDescending(p => p.IsUnconscious)
+                    .ToList();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Could not load patients:\n\n" + ex.Message);
+                MessageBox.Show("Could not load patients: " + ex.Message);
             }
         }
 
-        private void btnSearch_Click(object? sender, EventArgs e)
+        private PatientInput ReadForm()
+        {
+            return new PatientInput
+            {
+                // Kumpleto na ang info na ilalagay ng admin dito,
+                // kaya hindi na "unconscious/unknown" ang pasyente pagka-save.
+                IsUnconscious = false,
+                LastName = txtLastName.Text,
+                FirstName = txtFirstName.Text,
+                MiddleName = txtMI.Text,
+                Suffix = txtSuffix.Text,
+                DateOfBirth = dtpDOB.Value.Date,
+                Sex = cmbSex.Text,
+                CivilStatus = cmbCivilStatus.Text,
+                Age = lblAge.Text,
+                Address = txtAddress.Text,
+                ContactNumber = txtContactNumber.Text,
+                Weight = txtWeight.Text,
+                Height = txtHeight.Text,
+                CompanionName = txtCompanionName.Text,
+                CompanionRelationship = txtCompanionRelationship.Text,
+                CompanionContact = txtCompanionContact.Text
+            };
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
         {
             LoadPatients(txtSearch.Text.Trim());
         }
 
-        // Double-click a row: copy that patient into the Personal Information labels.
-        private void dgvPatientList_CellDoubleClick(object? sender, DataGridViewCellEventArgs e)
+        // ===================== EDIT / UPDATE / DELETE =====================
+
+        private void btnEdit_Click(object sender, EventArgs e)
         {
-            if (e.RowIndex < 0)
-                return;
-
-            if (dgvPatientList.Rows[e.RowIndex].DataBoundItem is not PatientRecord patient)
-                return;
-
-            _selectedPatient = patient;
-
-            lblFullName.Text = patient.FullName;
-            lblDateOfBirth.Text = patient.DateOfBirth.ToString("MMM dd, yyyy");
-            lblAge.Text = patient.Age.ToString();
-            lbl1.Text = patient.Sex;
-            lblCivilStatus.Text = patient.CivilStatus;
-            lblAddress.Text = patient.Address;
-            lblContactNumber.Text = patient.ContactNumber;
-        }
-
-        private void ClearPatientLabels()
-        {
-            _selectedPatient = null;
-
-            lblFullName.Text = string.Empty;
-            lblDateOfBirth.Text = string.Empty;
-            lblAge.Text = string.Empty;
-            lbl1.Text = string.Empty;
-            lblCivilStatus.Text = string.Empty;
-            lblAddress.Text = string.Empty;
-            lblContactNumber.Text = string.Empty;
-        }
-
-        // =====================================================
-        // SERVICES
-        // =====================================================
-
-        private void cmbService_SelectedIndexChanged(object? sender, EventArgs e)
-        {
-            if (cmbService.SelectedItem is ServiceItem service)
-                lblServiceFee.Text = "₱" + service.Price.ToString("N2");
-            else
-                lblServiceFee.Text = "₱0.00";
-        }
-
-        private void btnAddService_Click(object? sender, EventArgs e)
-        {
-            OperationResult result =
-                _controller.AddService(_selectedServices, cmbService.SelectedItem as ServiceItem);
-
-            if (!result.Success)
+            if (dgvPatients.CurrentRow?.DataBoundItem is not PatientRecord p)
             {
-                MessageBox.Show(result.Message, "Service",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please select a patient from the list first.");
                 return;
             }
 
-            cmbService.SelectedIndex = -1;
-            lblServiceFee.Text = "₱0.00";
+            selectedPatientID = p.PatientID;
+
+            txtLastName.Text = p.LastName;
+            txtFirstName.Text = p.FirstName;
+            txtMI.Text = p.MiddleName;
+            txtSuffix.Text = p.Suffix;
+            dtpDOB.Value = p.DateOfBirth > DateTime.Today ? DateTime.Today : p.DateOfBirth;
+            cmbSex.Text = p.Sex;
+            cmbCivilStatus.Text = p.CivilStatus;
+            txtAddress.Text = p.Address;
+            txtContactNumber.Text = p.ContactNumber;
+            txtWeight.Text = p.Weight?.ToString();
+            txtHeight.Text = p.Height?.ToString();
+
+            txtCompanionName.Text = p.CompanionName;
+            txtCompanionRelationship.Text = p.CompanionRelationship;
+            txtCompanionContact.Text = p.CompanionContact;
+
+            UpdateAge();
+            SetEditMode(true);
+
+            if (p.IsUnconscious)
+            {
+                MessageBox.Show(
+                    "This patient was admitted unconscious and has no personal information yet.\n" +
+                    "Please fill in the Personal Information, then click Update.",
+                    "Unknown Patient", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
-        // =====================================================
-        // ADMIT
-        // =====================================================
-
-        private void btnAdmitPatient_Click(object sender, EventArgs e)
+        private void btnCancel_Click(object sender, EventArgs e)
         {
-            var request = new AdmissionRequest
-            {
-                PatientID = _selectedPatient?.PatientID ?? 0,
-                AdmissionDateTime = dtpAdmissionDateTime.Value,
-                Reason = txtReasonForAdmission.Text,
-                Doctor = cmbDoctor.SelectedItem as DoctorItem,
-                Room = cmbRoom.SelectedItem as RoomOption,
-                Bed = cmbBed.SelectedItem as BedOption,
-                AdmissionType = cmbAdmissionType.SelectedItem as AdmissionTypeItem,
-                Services = _selectedServices.ToList()
-            };
+            ClearForm();
+        }
 
-            OperationResult result = _controller.AdmitPatient(request);
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            if (selectedPatientID == 0)
+            {
+                MessageBox.Show("Please select a patient first.");
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                "Are you sure you want to update this patient?",
+                "Confirm Update",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm == DialogResult.No)
+                return;
+
+            OperationResult result = _controller.UpdatePatient(selectedPatientID, ReadForm());
             MessageBox.Show(result.Message);
 
             if (result.Success)
             {
-                ClearAdmissionForm();
+                LoadPatients();
+                ClearForm();
             }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (selectedPatientID == 0)
+            {
+                MessageBox.Show("Please select a patient first.");
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                "Are you sure you want to delete this patient?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (confirm == DialogResult.No)
+                return;
+
+            OperationResult result = _controller.DeletePatient(selectedPatientID);
+            MessageBox.Show(result.Message);
+
+            if (result.Success)
+            {
+                LoadPatients();
+                ClearForm();
+            }
+        }
+
+        // ===================== ADMISSION: SETUP =====================
+
+        private void SetupAdmissionControls()
+        {
+            // Pili lang, bawal mag-type
+            foreach (var cmb in new[] { cmbAdmissionType, cmbPriority, cmbWard, cmbRoomType, cmbRoom, cmbBed,
+                                        cmbNurse, cmbResident, cmbAttending, cmbPayerType })
+                cmb.DropDownStyle = ComboBoxStyle.DropDownList;
+
+            dtpAdmissionDate.Format = DateTimePickerFormat.Custom;
+            dtpAdmissionDate.CustomFormat = "MMM dd, yyyy hh:mm tt";
+        }
+
+        private void LoadAdmissionDropdowns()
+        {
+            try
+            {
+                _loadingDropdowns = true;
+
+                cmbAdmissionType.DataSource = _admissionController.GetAdmissionTypes();
+                cmbPriority.DataSource = _admissionController.GetPriorityLevels();
+                cmbPayerType.DataSource = _admissionController.GetPayerTypes();
+                cmbWard.DataSource = _admissionController.GetWards();
+                cmbResident.DataSource = _admissionController.GetResidents();
+                cmbAttending.DataSource = _admissionController.GetAttendingPhysicians();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load admission options: " + ex.Message);
+            }
+            finally
+            {
+                _loadingDropdowns = false;
+            }
+        }
+
+        // ===================== ADMISSION: WARD → ROOM TYPE → ROOM → BED =====================
+
+        // Pagpili ng Ward: room types at nurses ng ward na iyon lang ang lalabas
+        private void cmbWard_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (_loadingDropdowns) return;
+
+            try
+            {
+                _loadingDropdowns = true;
+
+                cmbRoom.DataSource = null;
+                cmbBed.DataSource = null;
+
+                if (cmbWard.SelectedItem is not WardItem ward)
+                {
+                    cmbRoomType.DataSource = null;
+                    cmbNurse.DataSource = null;
+                    return;
+                }
+
+                cmbRoomType.DataSource = _admissionController.GetRoomTypes(ward.WardID);
+                cmbRoomType.SelectedIndex = -1;
+
+                cmbNurse.DataSource = _admissionController.GetNurses(ward.WardID);
+                cmbNurse.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load ward details: " + ex.Message);
+            }
+            finally
+            {
+                _loadingDropdowns = false;
+            }
+        }
+
+        private void cmbRoomType_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (_loadingDropdowns) return;
+
+            cmbBed.DataSource = null;
+
+            if (cmbWard.SelectedItem is not WardItem ward || cmbRoomType.SelectedItem is not string roomType)
+            {
+                cmbRoom.DataSource = null;
+                return;
+            }
+
+            try
+            {
+                _loadingDropdowns = true;
+                cmbRoom.DataSource = _admissionController.GetRooms(ward.WardID, roomType);
+                cmbRoom.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load rooms: " + ex.Message);
+            }
+            finally
+            {
+                _loadingDropdowns = false;
+            }
+        }
+
+        private void cmbRoom_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (_loadingDropdowns) return;
+
+            if (cmbRoom.SelectedItem is not RoomOption room)
+            {
+                cmbBed.DataSource = null;
+                return;
+            }
+
+            try
+            {
+                cmbBed.DataSource = _admissionController.GetBeds(room.RoomID);
+                cmbBed.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load beds: " + ex.Message);
+            }
+        }
+
+        // ===================== ADMISSION: PAYER =====================
+
+        // Insurance fields: bukas lang kapag hindi Self-Pay
+        private void cmbPayerType_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            bool insured = _admissionController.NeedsInsuranceDetails(cmbPayerType.Text);
+
+            txtInsuranceCompany.Enabled = insured;
+            txtMemberID.Enabled = insured;
+
+            if (!insured)
+            {
+                txtInsuranceCompany.Clear();
+                txtMemberID.Clear();
+            }
+        }
+
+        // ===================== ADMISSION: ADMIT =====================
+
+        private void btnAdmitPatient_Click(object? sender, EventArgs e)
+        {
+            if (dgvPatients.CurrentRow?.DataBoundItem is not PatientRecord p)
+            {
+                MessageBox.Show("Please select a patient from the list first.");
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                $"Admit {p.FullName}?",
+                "Confirm Admission",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (confirm == DialogResult.No)
+                return;
+
+            var request = new AdmissionRequest
+            {
+                PatientID = p.PatientID,
+                AdmissionDateTime = dtpAdmissionDate.Value,
+                Reason = txtChiefComplaint.Text,
+                AdmittingDiagnosis = txtAdmittingDiagnosis.Text,
+                AdmissionType = cmbAdmissionType.SelectedItem as AdmissionTypeItem,
+                PriorityLevel = cmbPriority.Text,
+                Ward = cmbWard.SelectedItem as WardItem,
+                Room = cmbRoom.SelectedItem as RoomOption,
+                Bed = cmbBed.SelectedItem as BedOption,
+                Nurse = cmbNurse.SelectedItem as NurseItem,
+                Doctor = cmbResident.SelectedItem as DoctorItem,
+                AttendingPhysician = cmbAttending.SelectedItem as DoctorItem,
+                PayerType = cmbPayerType.Text,
+                InsuranceCompany = txtInsuranceCompany.Text,
+                MemberID = txtMemberID.Text
+            };
+
+            OperationResult result = _admissionController.AdmitPatient(request);
+
+            MessageBox.Show(result.Message,
+                result.Success ? "Success" : "Error",
+                MessageBoxButtons.OK,
+                result.Success ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+
+            if (result.Success)
+            {
+                ClearAdmissionForm();
+                ClearForm();
+                LoadPatients();
+            }
+        }
+
+        // ===================== CLEAR =====================
+
+        private void ClearForm()
+        {
+            selectedPatientID = 0;
+            SetEditMode(false);
+
+            txtLastName.Clear();
+            txtFirstName.Clear();
+            txtMI.Clear();
+            txtSuffix.Clear();
+            txtAddress.Clear();
+            txtContactNumber.Clear();
+            txtWeight.Clear();
+            txtHeight.Clear();
+
+            txtCompanionName.Clear();
+            txtCompanionRelationship.Clear();
+            txtCompanionContact.Clear();
+
+            cmbSex.SelectedIndex = -1;
+            cmbCivilStatus.SelectedIndex = -1;
+
+            dtpDOB.Value = DateTime.Today;
+            UpdateAge();
+
+            dgvPatients.ClearSelection();
         }
 
         private void ClearAdmissionForm()
         {
-            ClearPatientLabels();
+            _loadingDropdowns = true;
 
-            txtReasonForAdmission.Clear();
-            cmbDoctor.SelectedIndex = -1;
+            dtpAdmissionDate.Value = DateTime.Now;
+            txtChiefComplaint.Clear();
+            txtAdmittingDiagnosis.Clear();
+
             cmbAdmissionType.SelectedIndex = -1;
-            cmbService.SelectedIndex = -1;
+            cmbPriority.SelectedIndex = -1;
+            cmbResident.SelectedIndex = -1;
+            cmbAttending.SelectedIndex = -1;
 
-            // Reload the room chain so the bed that was just taken no longer shows up.
-            LoadRoomTypes();
+            cmbWard.SelectedIndex = -1;
+            cmbRoomType.DataSource = null;
+            cmbRoom.DataSource = null;
+            cmbBed.DataSource = null;
+            cmbNurse.DataSource = null;
 
-            dtpAdmissionDateTime.Value = DateTime.Now;
-            lblServiceFee.Text = "₱0.00";
+            _loadingDropdowns = false;
 
-            _selectedServices.Clear();
-
-            dgvPatientList.ClearSelection();
+            // Bumalik sa walang payer, sarado ang insurance fields
+            cmbPayerType.SelectedIndex = -1;
+            txtInsuranceCompany.Clear();
+            txtMemberID.Clear();
+            txtInsuranceCompany.Enabled = false;
+            txtMemberID.Enabled = false;
         }
 
-        // =====================================================
-        // NAVIGATION
-        // =====================================================
+        // ===================== NAVIGATION =====================
 
-        private void btnPatient_Click(object sender, EventArgs e)
+        private void button1_Click(object sender, EventArgs e)
         {
-            Patient patientForm = new Patient();
-            patientForm.FormClosed += (s, args) => this.Close();
-            patientForm.Show();
+            AdmitPatient admitPatient = new AdmitPatient();
+            admitPatient.FormClosed += (s, args) => this.Close();
+            admitPatient.Show();
+            this.Hide();
+        }
+
+        private void btnRoom_Click(object sender, EventArgs e)
+        {
+            AdminRoomUI adminRoomUI = new AdminRoomUI();
+            adminRoomUI.FormClosed += (s, args) => this.Close();
+            adminRoomUI.Show();
+            this.Hide();
+        }
+
+        private void btnRoom_Click_1(object sender, EventArgs e)
+        {
+            AdminRoomUI adminRoomUI = new AdminRoomUI();
+            adminRoomUI.FormClosed += (s, args) => this.Close();
+            adminRoomUI.Show();
             this.Hide();
         }
 
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            AdminDashBoard dashboardForm = new AdminDashBoard();
-            dashboardForm.FormClosed += (s, args) => this.Close();
-            dashboardForm.Show();
+            AdminDashBoard adminDashBoard = new AdminDashBoard();
+            adminDashBoard.FormClosed += (s, args) => this.Close();
+            adminDashBoard.Show();
+            this.Hide();
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            AdmitPatient admitPatient = new AdmitPatient();
+            admitPatient.FormClosed += (s, args) => this.Close();
+            admitPatient.Show();
             this.Hide();
         }
 
@@ -331,6 +527,14 @@ namespace HospitalPRAC.UI.AdminAdmitPatient
             Form1 loginForm = new Form1();
             loginForm.FormClosed += (s, args) => this.Close();
             loginForm.Show();
+            this.Hide();
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            AdminMedications adminMedications = new AdminMedications();
+            adminMedications.FormClosed += (s, args) => this.Close();
+            adminMedications.Show();
             this.Hide();
         }
     }

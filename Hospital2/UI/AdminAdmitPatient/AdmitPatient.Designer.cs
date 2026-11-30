@@ -1,4 +1,4 @@
-﻿namespace HospitalPRAC.UI.AdminAdmitPatient
+﻿namespace HospitalPRAC.UI.AdminPatient
 {
     partial class AdmitPatient
     {
@@ -28,71 +28,881 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panel4 = new Panel();
-            btnLogout = new Button();
-            panel5 = new Panel();
-            label16 = new Label();
-            panel6 = new Panel();
-            button6 = new Button();
-            button7 = new Button();
-            button8 = new Button();
-            btnPatient = new Button();
-            btnDashboard = new Button();
             panel1 = new Panel();
             btnAdmitPatient = new Button();
             label1 = new Label();
-            panel3 = new Panel();
-            cmbRoomType = new ComboBox();
-            label20 = new Label();
-            btnAddService = new Button();
-            label18 = new Label();
-            cmbBed = new ComboBox();
-            lblServiceFee = new Label();
-            cmbService = new ComboBox();
-            label6 = new Label();
-            label22 = new Label();
-            cmbAdmissionType = new ComboBox();
-            cmbRoom = new ComboBox();
-            cmbDoctor = new ComboBox();
-            txtReasonForAdmission = new TextBox();
-            label23 = new Label();
-            dtpAdmissionDateTime = new DateTimePicker();
-            label15 = new Label();
-            label14 = new Label();
-            label13 = new Label();
-            label12 = new Label();
-            label11 = new Label();
-            label3 = new Label();
-            lbl1 = new Panel();
-            lblContactNumber = new Label();
-            lblAddress = new Label();
-            lblCivilStatus = new Label();
-            lblSex = new Label();
+            txtSearch = new TextBox();
+            btnSearch = new Button();
+            btnEdit = new Button();
+            btnCancel = new Button();
+            btnUpdate = new Button();
+            btnDelete = new Button();
+            panel2 = new Panel();
+            txtMemberID = new TextBox();
+            label28 = new Label();
+            txtInsuranceCompany = new TextBox();
+            label27 = new Label();
+            cmbPayerType = new ComboBox();
+            label24 = new Label();
             lblAge = new Label();
-            lblDateOfBirth = new Label();
-            lblFullName = new Label();
+            txtMI = new TextBox();
+            txtLastName = new TextBox();
+            txtHeight = new TextBox();
+            label23 = new Label();
+            txtSuffix = new TextBox();
+            label22 = new Label();
+            label21 = new Label();
+            label20 = new Label();
+            label19 = new Label();
+            txtWeight = new TextBox();
+            label18 = new Label();
+            label6 = new Label();
+            dtpDOB = new DateTimePicker();
+            txtContactNumber = new TextBox();
+            txtAddress = new TextBox();
+            cmbCivilStatus = new ComboBox();
+            cmbSex = new ComboBox();
             label17 = new Label();
             label10 = new Label();
             label9 = new Label();
             label8 = new Label();
             label7 = new Label();
             label5 = new Label();
+            txtFirstName = new TextBox();
             label4 = new Label();
             label2 = new Label();
-            dgvServices = new DataGridView();
-            txtSearch = new TextBox();
-            btnSearch = new Button();
-            label24 = new Label();
-            dgvPatientList = new DataGridView();
-            label19 = new Label();
+            panel3 = new Panel();
+            label14 = new Label();
+            cmbNurse = new ComboBox();
+            label38 = new Label();
+            label37 = new Label();
+            cmbRoom = new ComboBox();
+            cmbAttending = new ComboBox();
+            cmbResident = new ComboBox();
+            label36 = new Label();
+            cmbBed = new ComboBox();
+            label35 = new Label();
+            cmbRoomType = new ComboBox();
+            label34 = new Label();
+            label33 = new Label();
+            cmbPriority = new ComboBox();
+            label26 = new Label();
+            cmbAdmissionType = new ComboBox();
+            label25 = new Label();
+            txtChiefComplaint = new TextBox();
+            cmbWard = new ComboBox();
+            label15 = new Label();
+            label29 = new Label();
+            txtCompanionRelationship = new TextBox();
+            txtCompanionContact = new TextBox();
+            txtCompanionName = new TextBox();
+            label13 = new Label();
+            label12 = new Label();
+            label11 = new Label();
+            label3 = new Label();
+            txtAdmittingDiagnosis = new TextBox();
+            label32 = new Label();
+            dtpAdmissionDate = new DateTimePicker();
+            label30 = new Label();
+            label31 = new Label();
+            panel4 = new Panel();
+            btnLogout = new Button();
+            panel5 = new Panel();
+            label16 = new Label();
+            panel6 = new Panel();
+            button6 = new Button();
+            btnRoom = new Button();
+            button8 = new Button();
+            btnPatient = new Button();
+            btnDashboard = new Button();
+            dgvPatients = new DataGridView();
+            panel1.SuspendLayout();
+            panel2.SuspendLayout();
+            panel3.SuspendLayout();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
-            panel1.SuspendLayout();
-            panel3.SuspendLayout();
-            lbl1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvServices).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgvPatientList).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPatients).BeginInit();
             SuspendLayout();
+            // 
+            // panel1
+            // 
+            panel1.BackColor = SystemColors.ActiveBorder;
+            panel1.Controls.Add(btnAdmitPatient);
+            panel1.Controls.Add(label1);
+            panel1.Location = new Point(115, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(1257, 70);
+            panel1.TabIndex = 0;
+            // 
+            // btnAdmitPatient
+            // 
+            btnAdmitPatient.BackColor = Color.Lime;
+            btnAdmitPatient.FlatStyle = FlatStyle.Flat;
+            btnAdmitPatient.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAdmitPatient.Location = new Point(1108, 16);
+            btnAdmitPatient.Name = "btnAdmitPatient";
+            btnAdmitPatient.Size = new Size(118, 33);
+            btnAdmitPatient.TabIndex = 12;
+            btnAdmitPatient.Text = "Admit Patient";
+            btnAdmitPatient.UseVisualStyleBackColor = false;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(28, 16);
+            label1.Name = "label1";
+            label1.Size = new Size(94, 32);
+            label1.TabIndex = 0;
+            label1.Text = "Patient";
+            // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(159, 90);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(363, 23);
+            txtSearch.TabIndex = 1;
+            // 
+            // btnSearch
+            // 
+            btnSearch.FlatStyle = FlatStyle.Flat;
+            btnSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnSearch.Location = new Point(548, 84);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(118, 33);
+            btnSearch.TabIndex = 2;
+            btnSearch.Text = "Search";
+            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // btnEdit
+            // 
+            btnEdit.BackColor = Color.FromArgb(128, 255, 128);
+            btnEdit.FlatStyle = FlatStyle.Flat;
+            btnEdit.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnEdit.Location = new Point(809, 84);
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(118, 33);
+            btnEdit.TabIndex = 3;
+            btnEdit.Text = "Edit";
+            btnEdit.UseVisualStyleBackColor = false;
+            btnEdit.Click += btnEdit_Click;
+            // 
+            // btnCancel
+            // 
+            btnCancel.BackColor = SystemColors.ActiveBorder;
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCancel.Location = new Point(942, 84);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(118, 33);
+            btnCancel.TabIndex = 4;
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            btnCancel.Click += btnCancel_Click;
+            // 
+            // btnUpdate
+            // 
+            btnUpdate.BackColor = Color.FromArgb(128, 255, 128);
+            btnUpdate.FlatStyle = FlatStyle.Flat;
+            btnUpdate.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnUpdate.Location = new Point(1078, 84);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(118, 33);
+            btnUpdate.TabIndex = 5;
+            btnUpdate.Text = "Update";
+            btnUpdate.UseVisualStyleBackColor = false;
+            btnUpdate.Click += btnUpdate_Click;
+            // 
+            // btnDelete
+            // 
+            btnDelete.BackColor = Color.FromArgb(255, 128, 128);
+            btnDelete.FlatStyle = FlatStyle.Flat;
+            btnDelete.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnDelete.Location = new Point(1223, 84);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(118, 33);
+            btnDelete.TabIndex = 6;
+            btnDelete.Text = "Delete";
+            btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = Color.White;
+            panel2.Controls.Add(txtMemberID);
+            panel2.Controls.Add(label28);
+            panel2.Controls.Add(txtInsuranceCompany);
+            panel2.Controls.Add(label27);
+            panel2.Controls.Add(cmbPayerType);
+            panel2.Controls.Add(label24);
+            panel2.Controls.Add(lblAge);
+            panel2.Controls.Add(txtMI);
+            panel2.Controls.Add(txtLastName);
+            panel2.Controls.Add(txtHeight);
+            panel2.Controls.Add(label23);
+            panel2.Controls.Add(txtSuffix);
+            panel2.Controls.Add(label22);
+            panel2.Controls.Add(label21);
+            panel2.Controls.Add(label20);
+            panel2.Controls.Add(label19);
+            panel2.Controls.Add(txtWeight);
+            panel2.Controls.Add(label18);
+            panel2.Controls.Add(label6);
+            panel2.Controls.Add(dtpDOB);
+            panel2.Controls.Add(txtContactNumber);
+            panel2.Controls.Add(txtAddress);
+            panel2.Controls.Add(cmbCivilStatus);
+            panel2.Controls.Add(cmbSex);
+            panel2.Controls.Add(label17);
+            panel2.Controls.Add(label10);
+            panel2.Controls.Add(label9);
+            panel2.Controls.Add(label8);
+            panel2.Controls.Add(label7);
+            panel2.Controls.Add(label5);
+            panel2.Controls.Add(txtFirstName);
+            panel2.Controls.Add(label4);
+            panel2.Controls.Add(label2);
+            panel2.Location = new Point(159, 327);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(729, 334);
+            panel2.TabIndex = 8;
+            // 
+            // txtMemberID
+            // 
+            txtMemberID.Location = new Point(534, 287);
+            txtMemberID.Name = "txtMemberID";
+            txtMemberID.Size = new Size(95, 23);
+            txtMemberID.TabIndex = 56;
+            // 
+            // label28
+            // 
+            label28.AutoSize = true;
+            label28.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label28.Location = new Point(451, 288);
+            label28.Name = "label28";
+            label28.Size = new Size(77, 17);
+            label28.TabIndex = 55;
+            label28.Text = "Member ID:";
+            // 
+            // txtInsuranceCompany
+            // 
+            txtInsuranceCompany.Location = new Point(332, 287);
+            txtInsuranceCompany.Name = "txtInsuranceCompany";
+            txtInsuranceCompany.Size = new Size(113, 23);
+            txtInsuranceCompany.TabIndex = 54;
+            // 
+            // label27
+            // 
+            label27.AutoSize = true;
+            label27.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label27.Location = new Point(201, 287);
+            label27.Name = "label27";
+            label27.Size = new Size(125, 17);
+            label27.TabIndex = 53;
+            label27.Text = "Insurance Company:";
+            // 
+            // cmbPayerType
+            // 
+            cmbPayerType.FormattingEnabled = true;
+            cmbPayerType.Items.AddRange(new object[] { "Male", "Female" });
+            cmbPayerType.Location = new Point(92, 285);
+            cmbPayerType.Name = "cmbPayerType";
+            cmbPayerType.Size = new Size(103, 23);
+            cmbPayerType.TabIndex = 52;
+            // 
+            // label24
+            // 
+            label24.AutoSize = true;
+            label24.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label24.Location = new Point(12, 286);
+            label24.Name = "label24";
+            label24.Size = new Size(74, 17);
+            label24.TabIndex = 51;
+            label24.Text = "Payer Type:";
+            // 
+            // lblAge
+            // 
+            lblAge.AutoSize = true;
+            lblAge.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAge.Location = new Point(333, 75);
+            lblAge.Name = "lblAge";
+            lblAge.Size = new Size(14, 16);
+            lblAge.TabIndex = 50;
+            lblAge.Text = "0";
+            // 
+            // txtMI
+            // 
+            txtMI.Location = new Point(578, 36);
+            txtMI.Name = "txtMI";
+            txtMI.Size = new Size(139, 23);
+            txtMI.TabIndex = 49;
+            // 
+            // txtLastName
+            // 
+            txtLastName.Location = new Point(96, 34);
+            txtLastName.Name = "txtLastName";
+            txtLastName.Size = new Size(142, 23);
+            txtLastName.TabIndex = 48;
+            // 
+            // txtHeight
+            // 
+            txtHeight.Location = new Point(128, 249);
+            txtHeight.Name = "txtHeight";
+            txtHeight.Size = new Size(142, 23);
+            txtHeight.TabIndex = 47;
+            // 
+            // label23
+            // 
+            label23.AutoSize = true;
+            label23.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label23.Location = new Point(481, 36);
+            label23.Name = "label23";
+            label23.Size = new Size(91, 17);
+            label23.TabIndex = 46;
+            label23.Text = "Middle Name:";
+            // 
+            // txtSuffix
+            // 
+            txtSuffix.Location = new Point(529, 70);
+            txtSuffix.Name = "txtSuffix";
+            txtSuffix.Size = new Size(35, 23);
+            txtSuffix.TabIndex = 45;
+            // 
+            // label22
+            // 
+            label22.AutoSize = true;
+            label22.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label22.Location = new Point(481, 73);
+            label22.Name = "label22";
+            label22.Size = new Size(42, 17);
+            label22.TabIndex = 43;
+            label22.Text = "Suffix:";
+            // 
+            // label21
+            // 
+            label21.AutoSize = true;
+            label21.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label21.Location = new Point(17, 35);
+            label21.Name = "label21";
+            label21.Size = new Size(73, 17);
+            label21.TabIndex = 42;
+            label21.Text = "Last Name:";
+            // 
+            // label20
+            // 
+            label20.AutoSize = true;
+            label20.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label20.Location = new Point(276, 250);
+            label20.Name = "label20";
+            label20.Size = new Size(25, 17);
+            label20.TabIndex = 41;
+            label20.Text = "cm";
+            // 
+            // label19
+            // 
+            label19.AutoSize = true;
+            label19.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label19.Location = new Point(276, 221);
+            label19.Name = "label19";
+            label19.Size = new Size(22, 17);
+            label19.TabIndex = 40;
+            label19.Text = "kg";
+            // 
+            // txtWeight
+            // 
+            txtWeight.Location = new Point(128, 220);
+            txtWeight.Name = "txtWeight";
+            txtWeight.Size = new Size(142, 23);
+            txtWeight.TabIndex = 38;
+            // 
+            // label18
+            // 
+            label18.AutoSize = true;
+            label18.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label18.Location = new Point(73, 250);
+            label18.Name = "label18";
+            label18.Size = new Size(49, 17);
+            label18.TabIndex = 37;
+            label18.Text = "Height:";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label6.Location = new Point(71, 221);
+            label6.Name = "label6";
+            label6.Size = new Size(51, 17);
+            label6.TabIndex = 36;
+            label6.Text = "Weight:";
+            // 
+            // dtpDOB
+            // 
+            dtpDOB.CustomFormat = "yyyy-MM-dd";
+            dtpDOB.Format = DateTimePickerFormat.Short;
+            dtpDOB.Location = new Point(102, 70);
+            dtpDOB.Name = "dtpDOB";
+            dtpDOB.Size = new Size(185, 23);
+            dtpDOB.TabIndex = 32;
+            // 
+            // txtContactNumber
+            // 
+            txtContactNumber.Location = new Point(128, 191);
+            txtContactNumber.Name = "txtContactNumber";
+            txtContactNumber.Size = new Size(142, 23);
+            txtContactNumber.TabIndex = 35;
+            // 
+            // txtAddress
+            // 
+            txtAddress.Location = new Point(102, 162);
+            txtAddress.Name = "txtAddress";
+            txtAddress.Size = new Size(392, 23);
+            txtAddress.TabIndex = 34;
+            // 
+            // cmbCivilStatus
+            // 
+            cmbCivilStatus.FormattingEnabled = true;
+            cmbCivilStatus.Items.AddRange(new object[] { "Single", "", "Married", "", "Widowed", "", "Separated", "", "Annulled", "", "Divorced" });
+            cmbCivilStatus.Location = new Point(102, 133);
+            cmbCivilStatus.Name = "cmbCivilStatus";
+            cmbCivilStatus.Size = new Size(142, 23);
+            cmbCivilStatus.TabIndex = 33;
+            // 
+            // cmbSex
+            // 
+            cmbSex.FormattingEnabled = true;
+            cmbSex.Items.AddRange(new object[] { "Male", "Female" });
+            cmbSex.Location = new Point(102, 104);
+            cmbSex.Name = "cmbSex";
+            cmbSex.Size = new Size(142, 23);
+            cmbSex.TabIndex = 32;
+            // 
+            // label17
+            // 
+            label17.AutoSize = true;
+            label17.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label17.Location = new Point(62, 105);
+            label17.Name = "label17";
+            label17.Size = new Size(31, 17);
+            label17.TabIndex = 24;
+            label17.Text = "Sex:";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label10.Location = new Point(293, 74);
+            label10.Name = "label10";
+            label10.Size = new Size(34, 16);
+            label10.TabIndex = 22;
+            label10.Text = "Age:";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label9.Location = new Point(17, 192);
+            label9.Name = "label9";
+            label9.Size = new Size(107, 17);
+            label9.TabIndex = 21;
+            label9.Text = "Contact Number:";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label8.Location = new Point(34, 163);
+            label8.Name = "label8";
+            label8.Size = new Size(59, 17);
+            label8.TabIndex = 20;
+            label8.Text = "Address:";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label7.Location = new Point(20, 134);
+            label7.Name = "label7";
+            label7.Size = new Size(73, 17);
+            label7.TabIndex = 19;
+            label7.Text = "Civil Status:";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label5.Location = new Point(12, 73);
+            label5.Name = "label5";
+            label5.Size = new Size(84, 17);
+            label5.TabIndex = 11;
+            label5.Text = "Date of Birth:";
+            // 
+            // txtFirstName
+            // 
+            txtFirstName.Location = new Point(333, 35);
+            txtFirstName.Name = "txtFirstName";
+            txtFirstName.Size = new Size(142, 23);
+            txtFirstName.TabIndex = 10;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label4.Location = new Point(253, 35);
+            label4.Name = "label4";
+            label4.Size = new Size(74, 17);
+            label4.TabIndex = 2;
+            label4.Text = "First Name:";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.Location = new Point(4, 4);
+            label2.Name = "label2";
+            label2.Size = new Size(201, 25);
+            label2.TabIndex = 1;
+            label2.Text = "Personal Information";
+            // 
+            // panel3
+            // 
+            panel3.BackColor = Color.White;
+            panel3.Controls.Add(label14);
+            panel3.Controls.Add(cmbNurse);
+            panel3.Controls.Add(label38);
+            panel3.Controls.Add(label37);
+            panel3.Controls.Add(cmbRoom);
+            panel3.Controls.Add(cmbAttending);
+            panel3.Controls.Add(cmbResident);
+            panel3.Controls.Add(label36);
+            panel3.Controls.Add(cmbBed);
+            panel3.Controls.Add(label35);
+            panel3.Controls.Add(cmbRoomType);
+            panel3.Controls.Add(label34);
+            panel3.Controls.Add(label33);
+            panel3.Controls.Add(cmbPriority);
+            panel3.Controls.Add(label26);
+            panel3.Controls.Add(cmbAdmissionType);
+            panel3.Controls.Add(label25);
+            panel3.Controls.Add(txtChiefComplaint);
+            panel3.Controls.Add(cmbWard);
+            panel3.Controls.Add(label15);
+            panel3.Controls.Add(label29);
+            panel3.Controls.Add(txtCompanionRelationship);
+            panel3.Controls.Add(txtCompanionContact);
+            panel3.Controls.Add(txtCompanionName);
+            panel3.Controls.Add(label13);
+            panel3.Controls.Add(label12);
+            panel3.Controls.Add(label11);
+            panel3.Controls.Add(label3);
+            panel3.Controls.Add(txtAdmittingDiagnosis);
+            panel3.Controls.Add(label32);
+            panel3.Controls.Add(dtpAdmissionDate);
+            panel3.Controls.Add(label30);
+            panel3.Controls.Add(label31);
+            panel3.Location = new Point(903, 136);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(438, 525);
+            panel3.TabIndex = 9;
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label14.Location = new Point(32, 403);
+            label14.Name = "label14";
+            label14.Size = new Size(76, 16);
+            label14.TabIndex = 55;
+            label14.Text = "Room Type:";
+            // 
+            // cmbNurse
+            // 
+            cmbNurse.FormattingEnabled = true;
+            cmbNurse.Location = new Point(114, 430);
+            cmbNurse.Name = "cmbNurse";
+            cmbNurse.Size = new Size(303, 23);
+            cmbNurse.TabIndex = 54;
+            // 
+            // label38
+            // 
+            label38.AutoSize = true;
+            label38.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label38.Location = new Point(15, 490);
+            label38.Name = "label38";
+            label38.Size = new Size(127, 16);
+            label38.TabIndex = 53;
+            label38.Text = "Attending Physician:";
+            // 
+            // label37
+            // 
+            label37.AutoSize = true;
+            label37.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label37.Location = new Point(15, 461);
+            label37.Name = "label37";
+            label37.Size = new Size(104, 16);
+            label37.TabIndex = 52;
+            label37.Text = "Resident/Doctor:";
+            // 
+            // cmbRoom
+            // 
+            cmbRoom.FormattingEnabled = true;
+            cmbRoom.Location = new Point(304, 399);
+            cmbRoom.Name = "cmbRoom";
+            cmbRoom.Size = new Size(113, 23);
+            cmbRoom.TabIndex = 51;
+            // 
+            // cmbAttending
+            // 
+            cmbAttending.FormattingEnabled = true;
+            cmbAttending.Location = new Point(148, 488);
+            cmbAttending.Name = "cmbAttending";
+            cmbAttending.Size = new Size(269, 23);
+            cmbAttending.TabIndex = 50;
+            // 
+            // cmbResident
+            // 
+            cmbResident.FormattingEnabled = true;
+            cmbResident.Location = new Point(125, 459);
+            cmbResident.Name = "cmbResident";
+            cmbResident.Size = new Size(292, 23);
+            cmbResident.TabIndex = 49;
+            // 
+            // label36
+            // 
+            label36.AutoSize = true;
+            label36.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label36.Location = new Point(63, 432);
+            label36.Name = "label36";
+            label36.Size = new Size(45, 16);
+            label36.TabIndex = 48;
+            label36.Text = "Nurse:";
+            // 
+            // cmbBed
+            // 
+            cmbBed.FormattingEnabled = true;
+            cmbBed.Location = new Point(304, 370);
+            cmbBed.Name = "cmbBed";
+            cmbBed.Size = new Size(113, 23);
+            cmbBed.TabIndex = 47;
+            // 
+            // label35
+            // 
+            label35.AutoSize = true;
+            label35.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label35.Location = new Point(253, 401);
+            label35.Name = "label35";
+            label35.Size = new Size(45, 16);
+            label35.TabIndex = 46;
+            label35.Text = "Room:";
+            // 
+            // cmbRoomType
+            // 
+            cmbRoomType.FormattingEnabled = true;
+            cmbRoomType.Location = new Point(114, 401);
+            cmbRoomType.Name = "cmbRoomType";
+            cmbRoomType.Size = new Size(133, 23);
+            cmbRoomType.TabIndex = 45;
+            // 
+            // label34
+            // 
+            label34.AutoSize = true;
+            label34.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label34.Location = new Point(264, 372);
+            label34.Name = "label34";
+            label34.Size = new Size(34, 16);
+            label34.TabIndex = 44;
+            label34.Text = "Bed:";
+            // 
+            // label33
+            // 
+            label33.AutoSize = true;
+            label33.Font = new Font("Arial Narrow", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label33.Location = new Point(15, 341);
+            label33.Name = "label33";
+            label33.Size = new Size(110, 23);
+            label33.TabIndex = 43;
+            label33.Text = "Assignments";
+            // 
+            // cmbPriority
+            // 
+            cmbPriority.FormattingEnabled = true;
+            cmbPriority.Items.AddRange(new object[] { "Single", "", "Married", "", "Widowed", "", "Separated", "", "Annulled", "", "Divorced" });
+            cmbPriority.Location = new Point(181, 307);
+            cmbPriority.Name = "cmbPriority";
+            cmbPriority.Size = new Size(236, 23);
+            cmbPriority.TabIndex = 42;
+            // 
+            // label26
+            // 
+            label26.AutoSize = true;
+            label26.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label26.Location = new Point(89, 309);
+            label26.Name = "label26";
+            label26.Size = new Size(85, 16);
+            label26.TabIndex = 41;
+            label26.Text = "Priority Level:";
+            // 
+            // cmbAdmissionType
+            // 
+            cmbAdmissionType.FormattingEnabled = true;
+            cmbAdmissionType.Items.AddRange(new object[] { "Single", "", "Married", "", "Widowed", "", "Separated", "", "Annulled", "", "Divorced" });
+            cmbAdmissionType.Location = new Point(181, 278);
+            cmbAdmissionType.Name = "cmbAdmissionType";
+            cmbAdmissionType.Size = new Size(236, 23);
+            cmbAdmissionType.TabIndex = 40;
+            // 
+            // label25
+            // 
+            label25.AutoSize = true;
+            label25.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label25.Location = new Point(56, 280);
+            label25.Name = "label25";
+            label25.Size = new Size(119, 16);
+            label25.TabIndex = 39;
+            label25.Text = "Type Of Admission:";
+            // 
+            // txtChiefComplaint
+            // 
+            txtChiefComplaint.Location = new Point(181, 249);
+            txtChiefComplaint.Name = "txtChiefComplaint";
+            txtChiefComplaint.Size = new Size(236, 23);
+            txtChiefComplaint.TabIndex = 38;
+            // 
+            // cmbWard
+            // 
+            cmbWard.FormattingEnabled = true;
+            cmbWard.Location = new Point(114, 370);
+            cmbWard.Name = "cmbWard";
+            cmbWard.Size = new Size(133, 23);
+            cmbWard.TabIndex = 24;
+            // 
+            // label15
+            // 
+            label15.AutoSize = true;
+            label15.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label15.Location = new Point(72, 251);
+            label15.Name = "label15";
+            label15.Size = new Size(102, 16);
+            label15.TabIndex = 37;
+            label15.Text = "Chief Complaint:";
+            // 
+            // label29
+            // 
+            label29.AutoSize = true;
+            label29.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label29.Location = new Point(39, 372);
+            label29.Name = "label29";
+            label29.Size = new Size(69, 16);
+            label29.TabIndex = 26;
+            label29.Text = "Ward/Unit:";
+            // 
+            // txtCompanionRelationship
+            // 
+            txtCompanionRelationship.Location = new Point(181, 79);
+            txtCompanionRelationship.Name = "txtCompanionRelationship";
+            txtCompanionRelationship.Size = new Size(236, 23);
+            txtCompanionRelationship.TabIndex = 29;
+            // 
+            // txtCompanionContact
+            // 
+            txtCompanionContact.Location = new Point(181, 106);
+            txtCompanionContact.Name = "txtCompanionContact";
+            txtCompanionContact.Size = new Size(236, 23);
+            txtCompanionContact.TabIndex = 28;
+            // 
+            // txtCompanionName
+            // 
+            txtCompanionName.Location = new Point(181, 50);
+            txtCompanionName.Name = "txtCompanionName";
+            txtCompanionName.Size = new Size(236, 23);
+            txtCompanionName.TabIndex = 27;
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label13.Location = new Point(67, 110);
+            label13.Name = "label13";
+            label13.Size = new Size(107, 17);
+            label13.TabIndex = 26;
+            label13.Text = "Contact Number:";
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label12.Location = new Point(32, 81);
+            label12.Name = "label12";
+            label12.Size = new Size(142, 17);
+            label12.TabIndex = 25;
+            label12.Text = "Relationship to patient:";
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label11.Location = new Point(105, 52);
+            label11.Name = "label11";
+            label11.Size = new Size(69, 17);
+            label11.TabIndex = 24;
+            label11.Text = "Full Name:";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(15, 14);
+            label3.Name = "label3";
+            label3.Size = new Size(221, 25);
+            label3.TabIndex = 2;
+            label3.Text = "Accompanaying Person";
+            // 
+            // txtAdmittingDiagnosis
+            // 
+            txtAdmittingDiagnosis.Location = new Point(181, 196);
+            txtAdmittingDiagnosis.Multiline = true;
+            txtAdmittingDiagnosis.Name = "txtAdmittingDiagnosis";
+            txtAdmittingDiagnosis.Size = new Size(236, 47);
+            txtAdmittingDiagnosis.TabIndex = 24;
+            // 
+            // label32
+            // 
+            label32.AutoSize = true;
+            label32.Font = new Font("Arial Narrow", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label32.Location = new Point(11, 140);
+            label32.Name = "label32";
+            label32.Size = new Size(146, 23);
+            label32.TabIndex = 2;
+            label32.Text = "Admission Details";
+            // 
+            // dtpAdmissionDate
+            // 
+            dtpAdmissionDate.CustomFormat = "MMM dd, yyyy hh:mm tt";
+            dtpAdmissionDate.Format = DateTimePickerFormat.Custom;
+            dtpAdmissionDate.Location = new Point(181, 167);
+            dtpAdmissionDate.Name = "dtpAdmissionDate";
+            dtpAdmissionDate.Size = new Size(236, 23);
+            dtpAdmissionDate.TabIndex = 29;
+            // 
+            // label30
+            // 
+            label30.AutoSize = true;
+            label30.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label30.Location = new Point(47, 198);
+            label30.Name = "label30";
+            label30.Size = new Size(127, 16);
+            label30.TabIndex = 25;
+            label30.Text = "Admitting Diagnosis:";
+            // 
+            // label31
+            // 
+            label31.AutoSize = true;
+            label31.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label31.Location = new Point(15, 172);
+            label31.Name = "label31";
+            label31.Size = new Size(160, 16);
+            label31.TabIndex = 24;
+            label31.Text = "Admission Date and Time:";
             // 
             // panel4
             // 
@@ -101,14 +911,14 @@
             panel4.Controls.Add(panel5);
             panel4.Controls.Add(panel6);
             panel4.Controls.Add(button6);
-            panel4.Controls.Add(button7);
+            panel4.Controls.Add(btnRoom);
             panel4.Controls.Add(button8);
             panel4.Controls.Add(btnPatient);
             panel4.Controls.Add(btnDashboard);
-            panel4.Location = new Point(1, 0);
+            panel4.Location = new Point(0, 0);
             panel4.Name = "panel4";
-            panel4.Size = new Size(116, 752);
-            panel4.TabIndex = 12;
+            panel4.Size = new Size(116, 751);
+            panel4.TabIndex = 10;
             // 
             // btnLogout
             // 
@@ -116,10 +926,10 @@
             btnLogout.FlatStyle = FlatStyle.Popup;
             btnLogout.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(0, 542);
+            btnLogout.Location = new Point(-1, 656);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(116, 41);
-            btnLogout.TabIndex = 3;
+            btnLogout.Size = new Size(117, 41);
+            btnLogout.TabIndex = 14;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
             btnLogout.Click += btnLogout_Click;
@@ -154,33 +964,35 @@
             // 
             button6.BackColor = Color.FromArgb(0, 0, 64);
             button6.FlatStyle = FlatStyle.Popup;
-            button6.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button6.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button6.ForeColor = Color.White;
             button6.Location = new Point(0, 217);
             button6.Name = "button6";
             button6.Size = new Size(116, 41);
             button6.TabIndex = 1;
-            button6.Text = "Manage User";
+            button6.Text = "Medication";
             button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
             // 
-            // button7
+            // btnRoom
             // 
-            button7.BackColor = Color.FromArgb(0, 0, 64);
-            button7.FlatStyle = FlatStyle.Popup;
-            button7.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button7.ForeColor = Color.White;
-            button7.Location = new Point(0, 179);
-            button7.Name = "button7";
-            button7.Size = new Size(116, 41);
-            button7.TabIndex = 1;
-            button7.Text = "Room";
-            button7.UseVisualStyleBackColor = false;
+            btnRoom.BackColor = Color.FromArgb(0, 0, 64);
+            btnRoom.FlatStyle = FlatStyle.Popup;
+            btnRoom.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRoom.ForeColor = Color.White;
+            btnRoom.Location = new Point(0, 179);
+            btnRoom.Name = "btnRoom";
+            btnRoom.Size = new Size(116, 41);
+            btnRoom.TabIndex = 1;
+            btnRoom.Text = "Room";
+            btnRoom.UseVisualStyleBackColor = false;
+            btnRoom.Click += btnRoom_Click_1;
             // 
             // button8
             // 
-            button8.BackColor = Color.MidnightBlue;
+            button8.BackColor = Color.FromArgb(0, 0, 64);
             button8.FlatStyle = FlatStyle.Popup;
-            button8.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button8.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button8.ForeColor = Color.White;
             button8.Location = new Point(0, 141);
             button8.Name = "button8";
@@ -188,12 +1000,13 @@
             button8.TabIndex = 1;
             button8.Text = "Admitting";
             button8.UseVisualStyleBackColor = false;
+            button8.Click += button8_Click;
             // 
             // btnPatient
             // 
-            btnPatient.BackColor = Color.FromArgb(0, 0, 64);
+            btnPatient.BackColor = Color.MidnightBlue;
             btnPatient.FlatStyle = FlatStyle.Popup;
-            btnPatient.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPatient.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPatient.ForeColor = Color.White;
             btnPatient.Location = new Point(0, 106);
             btnPatient.Name = "btnPatient";
@@ -201,13 +1014,12 @@
             btnPatient.TabIndex = 1;
             btnPatient.Text = "Patient";
             btnPatient.UseVisualStyleBackColor = false;
-            btnPatient.Click += btnPatient_Click;
             // 
             // btnDashboard
             // 
             btnDashboard.BackColor = Color.FromArgb(0, 0, 64);
             btnDashboard.FlatStyle = FlatStyle.Popup;
-            btnDashboard.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDashboard.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnDashboard.ForeColor = Color.White;
             btnDashboard.Location = new Point(0, 66);
             btnDashboard.Name = "btnDashboard";
@@ -217,581 +1029,141 @@
             btnDashboard.UseVisualStyleBackColor = false;
             btnDashboard.Click += btnDashboard_Click;
             // 
-            // panel1
-            // 
-            panel1.BackColor = SystemColors.ActiveBorder;
-            panel1.Controls.Add(btnAdmitPatient);
-            panel1.Controls.Add(label1);
-            panel1.Location = new Point(116, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(1257, 70);
-            panel1.TabIndex = 11;
-            // 
-            // btnAdmitPatient
-            // 
-            btnAdmitPatient.BackColor = Color.Lime;
-            btnAdmitPatient.FlatStyle = FlatStyle.Flat;
-            btnAdmitPatient.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnAdmitPatient.Location = new Point(1124, 20);
-            btnAdmitPatient.Name = "btnAdmitPatient";
-            btnAdmitPatient.Size = new Size(118, 33);
-            btnAdmitPatient.TabIndex = 12;
-            btnAdmitPatient.Text = "Admit Patient";
-            btnAdmitPatient.UseVisualStyleBackColor = false;
-            btnAdmitPatient.Click += btnAdmitPatient_Click;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(28, 16);
-            label1.Name = "label1";
-            label1.Size = new Size(171, 32);
-            label1.TabIndex = 0;
-            label1.Text = "Admit Patient";
-            // 
-            // panel3
-            // 
-            panel3.BackColor = Color.White;
-            panel3.Controls.Add(cmbRoomType);
-            panel3.Controls.Add(label20);
-            panel3.Controls.Add(btnAddService);
-            panel3.Controls.Add(label18);
-            panel3.Controls.Add(cmbBed);
-            panel3.Controls.Add(lblServiceFee);
-            panel3.Controls.Add(cmbService);
-            panel3.Controls.Add(label6);
-            panel3.Controls.Add(label22);
-            panel3.Controls.Add(cmbAdmissionType);
-            panel3.Controls.Add(cmbRoom);
-            panel3.Controls.Add(cmbDoctor);
-            panel3.Controls.Add(txtReasonForAdmission);
-            panel3.Controls.Add(label23);
-            panel3.Controls.Add(dtpAdmissionDateTime);
-            panel3.Controls.Add(label15);
-            panel3.Controls.Add(label14);
-            panel3.Controls.Add(label13);
-            panel3.Controls.Add(label12);
-            panel3.Controls.Add(label11);
-            panel3.Controls.Add(label3);
-            panel3.Location = new Point(813, 332);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(520, 390);
-            panel3.TabIndex = 14;
-            // 
-            // cmbRoomType
-            // 
-            cmbRoomType.FormattingEnabled = true;
-            cmbRoomType.Location = new Point(181, 137);
-            cmbRoomType.Name = "cmbRoomType";
-            cmbRoomType.Size = new Size(218, 23);
-            cmbRoomType.TabIndex = 36;
-            // 
-            // label20
-            // 
-            label20.AutoSize = true;
-            label20.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label20.Location = new Point(99, 139);
-            label20.Name = "label20";
-            label20.Size = new Size(76, 16);
-            label20.TabIndex = 35;
-            label20.Text = "Room Type:";
-            // 
-            // btnAddService
-            // 
-            btnAddService.BackColor = Color.Lime;
-            btnAddService.FlatStyle = FlatStyle.Flat;
-            btnAddService.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnAddService.Location = new Point(181, 319);
-            btnAddService.Name = "btnAddService";
-            btnAddService.Size = new Size(206, 33);
-            btnAddService.TabIndex = 13;
-            btnAddService.Text = "Add Service";
-            btnAddService.UseVisualStyleBackColor = false;
-            btnAddService.Click += btnAddService_Click;
-            // 
-            // label18
-            // 
-            label18.AutoSize = true;
-            label18.Font = new Font("Arial Narrow", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label18.Location = new Point(15, 251);
-            label18.Name = "label18";
-            label18.Size = new Size(75, 23);
-            label18.TabIndex = 34;
-            label18.Text = "Services";
-            // 
-            // cmbBed
-            // 
-            cmbBed.FormattingEnabled = true;
-            cmbBed.Location = new Point(181, 195);
-            cmbBed.Name = "cmbBed";
-            cmbBed.Size = new Size(218, 23);
-            cmbBed.TabIndex = 33;
-            // 
-            // lblServiceFee
-            // 
-            lblServiceFee.AutoSize = true;
-            lblServiceFee.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblServiceFee.Location = new Point(247, 300);
-            lblServiceFee.Name = "lblServiceFee";
-            lblServiceFee.Size = new Size(14, 16);
-            lblServiceFee.TabIndex = 24;
-            lblServiceFee.Text = "0";
-            // 
-            // cmbService
-            // 
-            cmbService.FormattingEnabled = true;
-            cmbService.Location = new Point(181, 272);
-            cmbService.Name = "cmbService";
-            cmbService.Size = new Size(191, 23);
-            cmbService.TabIndex = 32;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label6.Location = new Point(92, 197);
-            label6.Name = "label6";
-            label6.Size = new Size(83, 16);
-            label6.TabIndex = 32;
-            label6.Text = "Bed Number:";
-            // 
-            // label22
-            // 
-            label22.AutoSize = true;
-            label22.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label22.Location = new Point(96, 300);
-            label22.Name = "label22";
-            label22.Size = new Size(79, 16);
-            label22.TabIndex = 11;
-            label22.Text = "Service Fee:";
-            // 
-            // cmbAdmissionType
-            // 
-            cmbAdmissionType.FormattingEnabled = true;
-            cmbAdmissionType.Location = new Point(181, 224);
-            cmbAdmissionType.Name = "cmbAdmissionType";
-            cmbAdmissionType.Size = new Size(218, 23);
-            cmbAdmissionType.TabIndex = 31;
-            // 
-            // cmbRoom
-            // 
-            cmbRoom.FormattingEnabled = true;
-            cmbRoom.Location = new Point(181, 166);
-            cmbRoom.Name = "cmbRoom";
-            cmbRoom.Size = new Size(218, 23);
-            cmbRoom.TabIndex = 30;
-            // 
-            // cmbDoctor
-            // 
-            cmbDoctor.FormattingEnabled = true;
-            cmbDoctor.Location = new Point(181, 108);
-            cmbDoctor.Name = "cmbDoctor";
-            cmbDoctor.Size = new Size(218, 23);
-            cmbDoctor.TabIndex = 24;
-            // 
-            // txtReasonForAdmission
-            // 
-            txtReasonForAdmission.Location = new Point(181, 79);
-            txtReasonForAdmission.Name = "txtReasonForAdmission";
-            txtReasonForAdmission.Size = new Size(325, 23);
-            txtReasonForAdmission.TabIndex = 24;
-            // 
-            // label23
-            // 
-            label23.AutoSize = true;
-            label23.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label23.Location = new Point(81, 274);
-            label23.Name = "label23";
-            label23.Size = new Size(94, 16);
-            label23.TabIndex = 2;
-            label23.Text = "Select Service:";
-            // 
-            // dtpAdmissionDateTime
-            // 
-            dtpAdmissionDateTime.CustomFormat = "MMM dd, yyyy hh:mm tt";
-            dtpAdmissionDateTime.Format = DateTimePickerFormat.Custom;
-            dtpAdmissionDateTime.Location = new Point(181, 50);
-            dtpAdmissionDateTime.Name = "dtpAdmissionDateTime";
-            dtpAdmissionDateTime.Size = new Size(218, 23);
-            dtpAdmissionDateTime.TabIndex = 29;
-            // 
-            // label15
-            // 
-            label15.AutoSize = true;
-            label15.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label15.Location = new Point(72, 226);
-            label15.Name = "label15";
-            label15.Size = new Size(103, 16);
-            label15.TabIndex = 28;
-            label15.Text = "Admission Type:";
-            // 
-            // label14
-            // 
-            label14.AutoSize = true;
-            label14.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label14.Location = new Point(130, 168);
-            label14.Name = "label14";
-            label14.Size = new Size(45, 16);
-            label14.TabIndex = 27;
-            label14.Text = "Room:";
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label13.Location = new Point(67, 110);
-            label13.Name = "label13";
-            label13.Size = new Size(108, 16);
-            label13.TabIndex = 26;
-            label13.Text = "Admitting Doctor:";
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label12.Location = new Point(38, 81);
-            label12.Name = "label12";
-            label12.Size = new Size(137, 16);
-            label12.TabIndex = 25;
-            label12.Text = "Reason for Admission:";
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label11.Location = new Point(15, 52);
-            label11.Name = "label11";
-            label11.Size = new Size(160, 16);
-            label11.TabIndex = 24;
-            label11.Text = "Admission Date and Time:";
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Arial Narrow", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.Location = new Point(15, 14);
-            label3.Name = "label3";
-            label3.Size = new Size(146, 23);
-            label3.TabIndex = 2;
-            label3.Text = "Admission Details";
-            // 
-            // lbl1
-            // 
-            lbl1.BackColor = Color.White;
-            lbl1.Controls.Add(lblContactNumber);
-            lbl1.Controls.Add(lblAddress);
-            lbl1.Controls.Add(lblCivilStatus);
-            lbl1.Controls.Add(lblSex);
-            lbl1.Controls.Add(lblAge);
-            lbl1.Controls.Add(lblDateOfBirth);
-            lbl1.Controls.Add(lblFullName);
-            lbl1.Controls.Add(label17);
-            lbl1.Controls.Add(label10);
-            lbl1.Controls.Add(label9);
-            lbl1.Controls.Add(label8);
-            lbl1.Controls.Add(label7);
-            lbl1.Controls.Add(label5);
-            lbl1.Controls.Add(label4);
-            lbl1.Controls.Add(label2);
-            lbl1.Location = new Point(144, 364);
-            lbl1.Name = "lbl1";
-            lbl1.Size = new Size(613, 269);
-            lbl1.TabIndex = 13;
-            // 
-            // lblContactNumber
-            // 
-            lblContactNumber.AutoSize = true;
-            lblContactNumber.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblContactNumber.Location = new Point(171, 206);
-            lblContactNumber.Name = "lblContactNumber";
-            lblContactNumber.Size = new Size(14, 16);
-            lblContactNumber.TabIndex = 31;
-            lblContactNumber.Text = "0";
-            // 
-            // lblAddress
-            // 
-            lblAddress.AutoSize = true;
-            lblAddress.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblAddress.Location = new Point(256, 173);
-            lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(14, 16);
-            lblAddress.TabIndex = 30;
-            lblAddress.Text = "0";
-            // 
-            // lblCivilStatus
-            // 
-            lblCivilStatus.AutoSize = true;
-            lblCivilStatus.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCivilStatus.Location = new Point(171, 144);
-            lblCivilStatus.Name = "lblCivilStatus";
-            lblCivilStatus.Size = new Size(14, 16);
-            lblCivilStatus.TabIndex = 29;
-            lblCivilStatus.Text = "0";
-            // 
-            // lblSex
-            // 
-            lblSex.AutoSize = true;
-            lblSex.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSex.Location = new Point(171, 112);
-            lblSex.Name = "lblSex";
-            lblSex.Size = new Size(14, 16);
-            lblSex.TabIndex = 28;
-            lblSex.Text = "0";
-            // 
-            // lblAge
-            // 
-            lblAge.AutoSize = true;
-            lblAge.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblAge.Location = new Point(343, 81);
-            lblAge.Name = "lblAge";
-            lblAge.Size = new Size(14, 16);
-            lblAge.TabIndex = 27;
-            lblAge.Text = "0";
-            // 
-            // lblDateOfBirth
-            // 
-            lblDateOfBirth.AutoSize = true;
-            lblDateOfBirth.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblDateOfBirth.Location = new Point(171, 81);
-            lblDateOfBirth.Name = "lblDateOfBirth";
-            lblDateOfBirth.Size = new Size(14, 16);
-            lblDateOfBirth.TabIndex = 26;
-            lblDateOfBirth.Text = "0";
-            // 
-            // lblFullName
-            // 
-            lblFullName.AutoSize = true;
-            lblFullName.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblFullName.Location = new Point(256, 50);
-            lblFullName.Name = "lblFullName";
-            lblFullName.Size = new Size(14, 16);
-            lblFullName.TabIndex = 25;
-            lblFullName.Text = "0";
-            // 
-            // label17
-            // 
-            label17.AutoSize = true;
-            label17.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label17.Location = new Point(21, 112);
-            label17.Name = "label17";
-            label17.Size = new Size(34, 16);
-            label17.TabIndex = 24;
-            label17.Text = "Sex:";
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label10.Location = new Point(293, 81);
-            label10.Name = "label10";
-            label10.Size = new Size(34, 16);
-            label10.TabIndex = 22;
-            label10.Text = "Age:";
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label9.Location = new Point(17, 206);
-            label9.Name = "label9";
-            label9.Size = new Size(105, 16);
-            label9.TabIndex = 21;
-            label9.Text = "Contact Number:";
-            // 
-            // label8
-            // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label8.Location = new Point(21, 173);
-            label8.Name = "label8";
-            label8.Size = new Size(59, 16);
-            label8.TabIndex = 20;
-            label8.Text = "Address:";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label7.Location = new Point(20, 144);
-            label7.Name = "label7";
-            label7.Size = new Size(76, 16);
-            label7.TabIndex = 19;
-            label7.Text = "Civil Status:";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label5.Location = new Point(17, 81);
-            label5.Name = "label5";
-            label5.Size = new Size(83, 16);
-            label5.TabIndex = 11;
-            label5.Text = "Date of Birth:";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Arial", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label4.Location = new Point(17, 52);
-            label4.Name = "label4";
-            label4.Size = new Size(70, 16);
-            label4.TabIndex = 2;
-            label4.Text = "Full Name:";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Arial Narrow", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(17, 14);
-            label2.Name = "label2";
-            label2.Size = new Size(168, 23);
-            label2.TabIndex = 1;
-            label2.Text = "Personal Information";
-            // 
-            // dgvServices
-            // 
-            dgvServices.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvServices.Location = new Point(813, 124);
-            dgvServices.Name = "dgvServices";
-            dgvServices.Size = new Size(520, 191);
-            dgvServices.TabIndex = 15;
-            // 
-            // txtSearch
-            // 
-            txtSearch.Location = new Point(131, 93);
-            txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(370, 23);
-            txtSearch.TabIndex = 37;
-            // 
-            // btnSearch
-            // 
-            btnSearch.Location = new Point(520, 86);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(98, 43);
-            btnSearch.TabIndex = 38;
-            btnSearch.Text = "Search";
-            btnSearch.UseVisualStyleBackColor = true;
-            // 
-            // label24
-            // 
-            label24.AutoSize = true;
-            label24.Font = new Font("Arial Narrow", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label24.Location = new Point(778, 98);
-            label24.Name = "label24";
-            label24.Size = new Size(75, 23);
-            label24.TabIndex = 39;
-            label24.Text = "Services";
-            // 
-            // dgvPatientList
-            // 
-            dgvPatientList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPatientList.Location = new Point(144, 179);
-            dgvPatientList.Name = "dgvPatientList";
-            dgvPatientList.Size = new Size(613, 162);
-            dgvPatientList.TabIndex = 40;
-            // 
-            // label19
-            // 
-            label19.AutoSize = true;
-            label19.Font = new Font("Arial Narrow", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label19.Location = new Point(123, 140);
-            label19.Name = "label19";
-            label19.Size = new Size(103, 23);
-            label19.TabIndex = 41;
-            label19.Text = "Patient Lists";
+            // dgvPatients
+            // 
+            dgvPatients.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvPatients.Location = new Point(160, 136);
+            dgvPatients.Name = "dgvPatients";
+            dgvPatients.Size = new Size(728, 172);
+            dgvPatients.TabIndex = 12;
             // 
             // AdmitPatient
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1370, 749);
-            Controls.Add(label19);
-            Controls.Add(dgvPatientList);
-            Controls.Add(label24);
+            Controls.Add(dgvPatients);
+            Controls.Add(panel4);
+            Controls.Add(panel3);
+            Controls.Add(panel2);
+            Controls.Add(btnDelete);
+            Controls.Add(btnUpdate);
+            Controls.Add(btnCancel);
+            Controls.Add(btnEdit);
             Controls.Add(btnSearch);
             Controls.Add(txtSearch);
-            Controls.Add(dgvServices);
-            Controls.Add(panel3);
-            Controls.Add(lbl1);
-            Controls.Add(panel4);
             Controls.Add(panel1);
             Name = "AdmitPatient";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "AdmitPatient";
+            Text = "Patient";
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             panel4.ResumeLayout(false);
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
-            lbl1.ResumeLayout(false);
-            lbl1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvServices).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgvPatientList).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvPatients).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
+        private Panel panel1;
+        private TextBox txtSearch;
+        private Button btnSearch;
+        private Button btnEdit;
+        private Button btnCancel;
+        private Button btnUpdate;
+        private Label label1;
+        private Button btnDelete;
+        private ListBox listBox1;
+        private Panel panel2;
+        private Label label4;
+        private Label label2;
+        private Panel panel3;
+        private Label label3;
+        private Label label9;
+        private Label label8;
+        private Label label7;
+        private ComboBox cmbPriority;
+        private ComboBox cmbAdmissionType;
+        private TextBox textBox7;
+        private Label label6;
+        private Label label5;
+        private TextBox txtFirstName;
+        private TextBox txtAge;
+        private Label label10;
+        private TextBox txtReason;
+        private DateTimePicker dtpAdmission;
+        private Label lblAge;
+        private Label label13;
+        private Label label12;
+        private Label label11;
         private Panel panel4;
         private Panel panel5;
         private Label label16;
         private Panel panel6;
         private Button button6;
-        private Button button7;
+        private Button btnRoom;
         private Button button8;
         private Button btnPatient;
         private Button btnDashboard;
-        private Panel panel1;
         private Button btnAdmitPatient;
-        private Label label1;
-        private Panel panel3;
-        private ComboBox cmbAdmissionType;
-        private ComboBox cmbRoom;
-        private ComboBox cmbDoctor;
-        private TextBox txtReasonForAdmission;
-        private DateTimePicker dtpAdmissionDateTime;
-        private Label label15;
-        private Label label14;
-        private Label label13;
-        private Label label12;
-        private Label label11;
-        private Label label3;
-        private Panel lbl1;
+        private TextBox txtContactNumber;
+        private TextBox txtAddress;
+        private ComboBox cmbCivilStatus;
+        private ComboBox cmbSex;
         private Label label17;
-        private Label label10;
-        private Label label9;
-        private Label label8;
-        private Label label7;
-        private Label label5;
-        private Label label4;
-        private Label label2;
-        private DataGridView dgvServices;
-        private Button btnAddService;
-        private ComboBox cmbService;
-        private Label lblServiceFee;
-        private Label label22;
-        private Label label23;
-        private ComboBox cmbBed;
-        private Label label6;
-        private Button btnLogout;
-        private TextBox txtSearch;
-        private Button btnSearch;
-        private Label label18;
-        private Label label24;
-        private DataGridView dgvPatientList;
-        private Label label19;
-        private Label lblSex;
-        private Label lblAge;
-        private Label lblDateOfBirth;
-        private Label lblFullName;
-        private Label lblAddress;
-        private Label lblCivilStatus;
-        private Label lblContactNumber;
-        private ComboBox cmbRoomType;
+        private DataGridView dgvPatients;
+        private DateTimePicker dtpDOB;
+        private Label label21;
         private Label label20;
+        private Label label19;
+        private TextBox txtWeight;
+        private Label label18;
+        private Label label23;
+        private TextBox txtSuffix;
+        private Label label22;
+        private TextBox txtMI;
+        private TextBox txtLastName;
+        private TextBox txtHeight;
+        private TextBox txtCompanionName;
+        private TextBox txtCompanionContact;
+        private TextBox txtCompanionRelationship;
+        private Button btnLogout;
+        private ComboBox cmbWard;
+        private TextBox txtAdmittingDiagnosis;
+        private DateTimePicker dtpAdmissionDate;
+        private Label label29;
+        private Label label30;
+        private Label label31;
+        private Label label32;
+        private TextBox txtChiefComplaint;
+        private Label label15;
+        private Label label34;
+        private Label label33;
+        private Label label26;
+        private Label label25;
+        private Label label38;
+        private Label label37;
+        private ComboBox cmbRoom;
+        private ComboBox cmbAttending;
+        private ComboBox cmbResident;
+        private Label label36;
+        private ComboBox cmbBed;
+        private Label label35;
+        private ComboBox cmbRoomType;
+        private Label label14;
+        private ComboBox cmbNurse;
+        private ComboBox cmbPayerType;
+        private Label label24;
+        private TextBox txtMemberID;
+        private Label label28;
+        private TextBox txtInsuranceCompany;
+        private Label label27;
     }
 }

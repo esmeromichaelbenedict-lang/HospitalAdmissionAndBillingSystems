@@ -60,7 +60,7 @@ namespace Hospital2.UI
 
         private void btnPatient_Click(object sender, EventArgs e)
         {
-            Patient patientForm = new Patient();
+            AdmitPatient patientForm = new AdmitPatient();
             patientForm.FormClosed += (s, args) => this.Close();
             patientForm.Show();
             this.Hide();
