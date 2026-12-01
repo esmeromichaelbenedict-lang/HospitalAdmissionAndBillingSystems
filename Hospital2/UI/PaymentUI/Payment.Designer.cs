@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            button1 = new Button();
             btnBack = new Button();
             panel2 = new Panel();
             label28 = new Label();
@@ -64,7 +65,6 @@
             label5 = new Label();
             dgvBills = new DataGridView();
             label4 = new Label();
-            button1 = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvBills).BeginInit();
@@ -79,6 +79,17 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(1371, 88);
             panel1.TabIndex = 85;
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.FromArgb(192, 255, 192);
+            button1.FlatStyle = FlatStyle.Popup;
+            button1.Location = new Point(1200, 26);
+            button1.Name = "button1";
+            button1.Size = new Size(128, 38);
+            button1.TabIndex = 1;
+            button1.Text = "Pay/Print Reciept";
+            button1.UseVisualStyleBackColor = false;
             // 
             // btnBack
             // 
@@ -443,17 +454,6 @@
             label4.TabIndex = 91;
             label4.Text = "Payment Breakdown";
             // 
-            // button1
-            // 
-            button1.BackColor = Color.FromArgb(192, 255, 192);
-            button1.FlatStyle = FlatStyle.Popup;
-            button1.Location = new Point(1200, 26);
-            button1.Name = "button1";
-            button1.Size = new Size(128, 38);
-            button1.TabIndex = 1;
-            button1.Text = "Pay/Print Reciept";
-            button1.UseVisualStyleBackColor = false;
-            // 
             // Payment
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -466,6 +466,7 @@
             Name = "Payment";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Payment";
+            WindowState = FormWindowState.Maximized;
             panel1.ResumeLayout(false);
             panel2.ResumeLayout(false);
             panel2.PerformLayout();

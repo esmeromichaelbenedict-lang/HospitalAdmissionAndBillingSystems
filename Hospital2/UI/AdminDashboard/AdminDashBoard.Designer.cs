@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AdminDashBoard));
             button1 = new Button();
             panel1 = new Panel();
+            btnMedications = new Button();
             btnServices = new Button();
             btnDischarge = new Button();
             btnDiagnosis = new Button();
@@ -42,32 +42,28 @@
             btnPatient = new Button();
             panel3 = new Panel();
             lblAvailableRoomCount = new Label();
+            dgvAvailableRooms = new DataGridView();
+            panel8 = new Panel();
+            lblER = new Label();
+            label6 = new Label();
+            panel7 = new Panel();
+            lblICU = new Label();
+            label5 = new Label();
+            panel5 = new Panel();
+            lblAdmitted = new Label();
+            label4 = new Label();
+            panel6 = new Panel();
+            lblTotalPatients = new Label();
             label1 = new Label();
             label2 = new Label();
-            panel5 = new Panel();
-            label5 = new Label();
-            pictureBox1 = new PictureBox();
-            panel6 = new Panel();
-            label7 = new Label();
-            lblPatientCount = new Label();
-            pictureBox2 = new PictureBox();
-            panel7 = new Panel();
-            label9 = new Label();
-            lblUserCount = new Label();
-            pictureBox3 = new PictureBox();
-            label10 = new Label();
-            dgvRecentAdmissions = new DataGridView();
-            btnMedications = new Button();
             panel1.SuspendLayout();
             panel4.SuspendLayout();
             panel3.SuspendLayout();
-            panel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
-            panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvAvailableRooms).BeginInit();
+            panel8.SuspendLayout();
             panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgvRecentAdmissions).BeginInit();
+            panel5.SuspendLayout();
+            panel6.SuspendLayout();
             SuspendLayout();
             // 
             // button1
@@ -100,6 +96,19 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(116, 759);
             panel1.TabIndex = 0;
+            // 
+            // btnMedications
+            // 
+            btnMedications.BackColor = Color.FromArgb(0, 0, 64);
+            btnMedications.FlatStyle = FlatStyle.Popup;
+            btnMedications.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnMedications.ForeColor = Color.White;
+            btnMedications.Location = new Point(0, 289);
+            btnMedications.Name = "btnMedications";
+            btnMedications.Size = new Size(116, 41);
+            btnMedications.TabIndex = 7;
+            btnMedications.Text = "Medications";
+            btnMedications.UseVisualStyleBackColor = false;
             // 
             // btnServices
             // 
@@ -230,188 +239,154 @@
             lblAvailableRoomCount.TabIndex = 4;
             lblAvailableRoomCount.Text = "Hi, Admin!";
             // 
+            // dgvAvailableRooms
+            // 
+            dgvAvailableRooms.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvAvailableRooms.Location = new Point(151, 415);
+            dgvAvailableRooms.Name = "dgvAvailableRooms";
+            dgvAvailableRooms.Size = new Size(1170, 250);
+            dgvAvailableRooms.TabIndex = 36;
+            // 
+            // panel8
+            // 
+            panel8.BackColor = SystemColors.ActiveBorder;
+            panel8.Controls.Add(lblER);
+            panel8.Controls.Add(label6);
+            panel8.Location = new Point(1015, 105);
+            panel8.Name = "panel8";
+            panel8.Size = new Size(209, 175);
+            panel8.TabIndex = 35;
+            // 
+            // lblER
+            // 
+            lblER.AutoSize = true;
+            lblER.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblER.Location = new Point(100, 75);
+            lblER.Name = "lblER";
+            lblER.Size = new Size(19, 21);
+            lblER.TabIndex = 4;
+            lblER.Text = "0";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.Location = new Point(48, 21);
+            label6.Name = "label6";
+            label6.Size = new Size(110, 25);
+            label6.TabIndex = 3;
+            label6.Text = "ER Patients";
+            // 
+            // panel7
+            // 
+            panel7.BackColor = SystemColors.ActiveBorder;
+            panel7.Controls.Add(lblICU);
+            panel7.Controls.Add(label5);
+            panel7.Location = new Point(728, 105);
+            panel7.Name = "panel7";
+            panel7.Size = new Size(209, 175);
+            panel7.TabIndex = 34;
+            // 
+            // lblICU
+            // 
+            lblICU.AutoSize = true;
+            lblICU.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblICU.Location = new Point(98, 75);
+            lblICU.Name = "lblICU";
+            lblICU.Size = new Size(19, 21);
+            lblICU.TabIndex = 3;
+            lblICU.Text = "0";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(44, 21);
+            label5.Name = "label5";
+            label5.Size = new Size(120, 25);
+            label5.TabIndex = 2;
+            label5.Text = "ICU Patients";
+            // 
+            // panel5
+            // 
+            panel5.BackColor = SystemColors.ActiveBorder;
+            panel5.Controls.Add(lblAdmitted);
+            panel5.Controls.Add(label4);
+            panel5.Location = new Point(440, 105);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(209, 175);
+            panel5.TabIndex = 33;
+            // 
+            // lblAdmitted
+            // 
+            lblAdmitted.AutoSize = true;
+            lblAdmitted.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAdmitted.Location = new Point(93, 76);
+            lblAdmitted.Name = "lblAdmitted";
+            lblAdmitted.Size = new Size(19, 21);
+            lblAdmitted.TabIndex = 2;
+            lblAdmitted.Text = "0";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(50, 21);
+            label4.Name = "label4";
+            label4.Size = new Size(95, 25);
+            label4.TabIndex = 1;
+            label4.Text = "Admitted";
+            // 
+            // panel6
+            // 
+            panel6.BackColor = SystemColors.ActiveBorder;
+            panel6.Controls.Add(lblTotalPatients);
+            panel6.Controls.Add(label1);
+            panel6.Location = new Point(153, 105);
+            panel6.Name = "panel6";
+            panel6.Size = new Size(209, 175);
+            panel6.TabIndex = 32;
+            // 
+            // lblTotalPatients
+            // 
+            lblTotalPatients.AutoSize = true;
+            lblTotalPatients.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTotalPatients.Location = new Point(88, 75);
+            lblTotalPatients.Name = "lblTotalPatients";
+            lblTotalPatients.Size = new Size(19, 21);
+            lblTotalPatients.TabIndex = 1;
+            lblTotalPatients.Text = "0";
+            // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(109, 64);
+            label1.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(34, 21);
             label1.Name = "label1";
-            label1.Size = new Size(15, 17);
+            label1.Size = new Size(131, 25);
             label1.TabIndex = 0;
-            label1.Text = "0";
+            label1.Text = "Total Patients";
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.Location = new Point(136, 77);
+            label2.Location = new Point(130, 371);
             label2.Name = "label2";
-            label2.Size = new Size(138, 32);
-            label2.TabIndex = 1;
-            label2.Text = "Dashboard";
-            // 
-            // panel5
-            // 
-            panel5.BackColor = SystemColors.ActiveBorder;
-            panel5.Controls.Add(label1);
-            panel5.Controls.Add(label5);
-            panel5.Controls.Add(pictureBox1);
-            panel5.Location = new Point(287, 119);
-            panel5.Name = "panel5";
-            panel5.Size = new Size(180, 158);
-            panel5.TabIndex = 2;
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.Location = new Point(37, 125);
-            label5.Name = "label5";
-            label5.Size = new Size(102, 17);
-            label5.TabIndex = 4;
-            label5.Text = "Available room";
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = HospitalUI.Properties.Resources._4564982;
-            pictureBox1.InitialImage = (Image)resources.GetObject("pictureBox1.InitialImage");
-            pictureBox1.Location = new Point(21, 45);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(56, 53);
-            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox1.TabIndex = 0;
-            pictureBox1.TabStop = false;
-            // 
-            // panel6
-            // 
-            panel6.BackColor = SystemColors.ActiveBorder;
-            panel6.Controls.Add(label7);
-            panel6.Controls.Add(lblPatientCount);
-            panel6.Controls.Add(pictureBox2);
-            panel6.Location = new Point(567, 119);
-            panel6.Name = "panel6";
-            panel6.Size = new Size(180, 158);
-            panel6.TabIndex = 3;
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.Location = new Point(73, 125);
-            label7.Name = "label7";
-            label7.Size = new Size(52, 17);
-            label7.TabIndex = 5;
-            label7.Text = "Patient";
-            // 
-            // lblPatientCount
-            // 
-            lblPatientCount.AutoSize = true;
-            lblPatientCount.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPatientCount.Location = new Point(124, 64);
-            lblPatientCount.Name = "lblPatientCount";
-            lblPatientCount.Size = new Size(15, 17);
-            lblPatientCount.TabIndex = 5;
-            lblPatientCount.Text = "0";
-            // 
-            // pictureBox2
-            // 
-            pictureBox2.Image = HospitalUI.Properties.Resources.add;
-            pictureBox2.InitialImage = HospitalUI.Properties.Resources.download__1_;
-            pictureBox2.Location = new Point(34, 47);
-            pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(56, 53);
-            pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox2.TabIndex = 5;
-            pictureBox2.TabStop = false;
-            // 
-            // panel7
-            // 
-            panel7.BackColor = SystemColors.ActiveBorder;
-            panel7.Controls.Add(label9);
-            panel7.Controls.Add(lblUserCount);
-            panel7.Controls.Add(pictureBox3);
-            panel7.Location = new Point(891, 119);
-            panel7.Name = "panel7";
-            panel7.Size = new Size(180, 158);
-            panel7.TabIndex = 3;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.Location = new Point(78, 121);
-            label9.Name = "label9";
-            label9.Size = new Size(35, 17);
-            label9.TabIndex = 6;
-            label9.Text = "User";
-            // 
-            // lblUserCount
-            // 
-            lblUserCount.AutoSize = true;
-            lblUserCount.BackColor = Color.Transparent;
-            lblUserCount.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblUserCount.ForeColor = Color.Black;
-            lblUserCount.Location = new Point(128, 70);
-            lblUserCount.Name = "lblUserCount";
-            lblUserCount.Size = new Size(15, 17);
-            lblUserCount.TabIndex = 6;
-            lblUserCount.Text = "0";
-            // 
-            // pictureBox3
-            // 
-            pictureBox3.BackColor = Color.Transparent;
-            pictureBox3.BackgroundImageLayout = ImageLayout.Center;
-            pictureBox3.Image = HospitalUI.Properties.Resources.user;
-            pictureBox3.InitialImage = HospitalUI.Properties.Resources.download__1_;
-            pictureBox3.Location = new Point(31, 47);
-            pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(56, 53);
-            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox3.TabIndex = 6;
-            pictureBox3.TabStop = false;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label10.Location = new Point(136, 328);
-            label10.Name = "label10";
-            label10.Size = new Size(222, 32);
-            label10.TabIndex = 4;
-            label10.Text = "Recent Dashboard";
-            // 
-            // dgvRecentAdmissions
-            // 
-            dgvRecentAdmissions.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvRecentAdmissions.Location = new Point(136, 363);
-            dgvRecentAdmissions.Name = "dgvRecentAdmissions";
-            dgvRecentAdmissions.Size = new Size(1126, 182);
-            dgvRecentAdmissions.TabIndex = 5;
-            // 
-            // btnMedications
-            // 
-            btnMedications.BackColor = Color.FromArgb(0, 0, 64);
-            btnMedications.FlatStyle = FlatStyle.Popup;
-            btnMedications.Font = new Font("Arial Narrow", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnMedications.ForeColor = Color.White;
-            btnMedications.Location = new Point(0, 289);
-            btnMedications.Name = "btnMedications";
-            btnMedications.Size = new Size(116, 41);
-            btnMedications.TabIndex = 7;
-            btnMedications.Text = "Medications";
-            btnMedications.UseVisualStyleBackColor = false;
+            label2.Size = new Size(192, 32);
+            label2.TabIndex = 31;
+            label2.Text = "Available Room";
             // 
             // AdminDashBoard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1370, 749);
-            Controls.Add(dgvRecentAdmissions);
-            Controls.Add(label10);
+            Controls.Add(dgvAvailableRooms);
+            Controls.Add(panel8);
             Controls.Add(panel7);
-            Controls.Add(panel6);
             Controls.Add(panel5);
+            Controls.Add(panel6);
             Controls.Add(label2);
             Controls.Add(panel3);
             Controls.Add(panel1);
@@ -424,16 +399,15 @@
             panel4.PerformLayout();
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
-            panel5.ResumeLayout(false);
-            panel5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
-            panel6.ResumeLayout(false);
-            panel6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvAvailableRooms).EndInit();
+            panel8.ResumeLayout(false);
+            panel8.PerformLayout();
             panel7.ResumeLayout(false);
             panel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgvRecentAdmissions).EndInit();
+            panel5.ResumeLayout(false);
+            panel5.PerformLayout();
+            panel6.ResumeLayout(false);
+            panel6.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -446,28 +420,27 @@
         private Button btnRoom;
         private Button btnPatient;
         private Panel panel3;
-        private Label label1;
         private Panel panel4;
         private Label label3;
-        private Label label2;
-        private Panel panel5;
-        private Panel panel6;
-        private Panel panel7;
-        private Label label5;
         private Label lblAvailableRoomCount;
-        private PictureBox pictureBox1;
-        private PictureBox pictureBox2;
-        private Label label7;
-        private Label lblPatientCount;
-        private Label lblUserCount;
-        private PictureBox pictureBox3;
-        private Label label9;
-        private Label label10;
         private Button btnLogout;
-        private DataGridView dgvRecentAdmissions;
         private Button btnDiagnosis;
         private Button btnDischarge;
         private Button btnServices;
         private Button btnMedications;
+        private DataGridView dgvAvailableRooms;
+        private Panel panel8;
+        private Label lblER;
+        private Label label6;
+        private Panel panel7;
+        private Label lblICU;
+        private Label label5;
+        private Panel panel5;
+        private Label lblAdmitted;
+        private Label label4;
+        private Panel panel6;
+        private Label lblTotalPatients;
+        private Label label1;
+        private Label label2;
     }
 }

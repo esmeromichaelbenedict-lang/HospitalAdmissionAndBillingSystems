@@ -10,12 +10,14 @@ namespace Hospital2.UI
 {
     public partial class AdminDashBoard : Form
     {
-        private readonly DashboardController _controller = new DashboardController();
+    
+        private readonly NurseDashboardController _countsController = new NurseDashboardController();
+        private readonly AvailableRoomController _roomController = new AvailableRoomController();
 
         public AdminDashBoard()
         {
             InitializeComponent();
-            RefreshDashboard();
+            SetupRoomGrid();
         }
 
         protected override void OnVisibleChanged(EventArgs e)
@@ -29,7 +31,7 @@ namespace Hospital2.UI
             try
             {
                 LoadDashboardCounts();
-                LoadRecentAdmissions();
+                LoadAvailableRooms();
             }
             catch (Exception ex)
             {
@@ -38,27 +40,57 @@ namespace Hospital2.UI
             }
         }
 
+        // DASHBOARD CARDS
         private void LoadDashboardCounts()
         {
-            var counts = _controller.GetCounts();
-            label1.Text = counts.AvailableRooms.ToString();
-            lblPatientCount.Text = counts.Patients.ToString();
-            lblUserCount.Text = counts.Users.ToString();
+            NurseDashboardCountsModel counts = _countsController.GetCounts();
+
+            lblTotalPatients.Text = counts.TotalPatients.ToString();
+            lblAdmitted.Text = counts.Admitted.ToString();
+            lblICU.Text = counts.IcuPatients.ToString();
+            lblER.Text = counts.ErPatients.ToString();
         }
 
-        private void LoadRecentAdmissions()
+        // AVAILABLE ROOM - SETUP NG GRID
+        private void SetupRoomGrid()
         {
-            dgvRecentAdmissions.DataSource = _controller.GetRecentAdmissions(10);
+            dgvAvailableRooms.AutoGenerateColumns = false;
+            dgvAvailableRooms.Columns.Clear();
+            dgvAvailableRooms.ReadOnly = true;
+            dgvAvailableRooms.AllowUserToAddRows = false;
+            dgvAvailableRooms.AllowUserToDeleteRows = false;
+            dgvAvailableRooms.AllowUserToResizeRows = false;
+            dgvAvailableRooms.RowHeadersVisible = false;
+            dgvAvailableRooms.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvAvailableRooms.MultiSelect = false;
+            dgvAvailableRooms.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvAvailableRooms.BackgroundColor = Color.White;
 
-            dgvRecentAdmissions.ReadOnly = true;
-            dgvRecentAdmissions.AllowUserToAddRows = false;
-            dgvRecentAdmissions.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRecentAdmissions.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            AddRoomColumn(nameof(AvailableRoomModel.RoomNumber), "Room", 80);
+            AddRoomColumn(nameof(AvailableRoomModel.TotalBeds), "Total Beds", 70);
+            AddRoomColumn(nameof(AvailableRoomModel.OccupiedBeds), "Occupied", 70);
+            AddRoomColumn(nameof(AvailableRoomModel.AvailableBeds), "Available", 70);
+            AddRoomColumn(nameof(AvailableRoomModel.AvailableBedNumbers), "Available Bed No.", 160);
 
-            // Friendly headers (model property names -> what the user sees)
-            dgvRecentAdmissions.Columns[nameof(AdmissionRecord.AdmissionId)].HeaderText = "Admission ID";
-            dgvRecentAdmissions.Columns[nameof(AdmissionRecord.AdmittedOn)].HeaderText = "Admitted On";
-            dgvRecentAdmissions.Columns[nameof(AdmissionRecord.AdmittedOn)].DefaultCellStyle.Format = "MMM dd, yyyy hh:mm tt";
+            dgvAvailableRooms.DataBindingComplete +=
+                (s, e) => dgvAvailableRooms.ClearSelection();
+        }
+
+        private void AddRoomColumn(string property, string header, int weight)
+        {
+            dgvAvailableRooms.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "col" + property,
+                DataPropertyName = property,
+                HeaderText = header,
+                FillWeight = weight
+            });
+        }
+
+        // AVAILABLE ROOM - LOAD DATA
+        private void LoadAvailableRooms()
+        {
+            dgvAvailableRooms.DataSource = _roomController.GetAvailableRooms();
         }
 
         private void btnPatient_Click(object sender, EventArgs e)
@@ -106,6 +138,14 @@ namespace Hospital2.UI
             AdminServicesUI servicesForm = new AdminServicesUI();
             servicesForm.FormClosed += (s, args) => this.Close();
             servicesForm.Show();
+            this.Hide();
+        }
+
+        private void btnMedications_Click(object sender, EventArgs e)
+        {
+            var medicationsForm = new global::HospitalUI.UI.AdminMedications.AdminMedications();
+            medicationsForm.FormClosed += (s, args) => this.Close();
+            medicationsForm.Show();
             this.Hide();
         }
     }

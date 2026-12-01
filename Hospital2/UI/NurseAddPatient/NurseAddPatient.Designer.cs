@@ -552,6 +552,7 @@
             Controls.Add(panel1);
             Name = "NurseAddPatient";
             Text = "NurseAddPatient";
+            WindowState = FormWindowState.Maximized;
             panel4.ResumeLayout(false);
             panel5.ResumeLayout(false);
             panel5.PerformLayout();

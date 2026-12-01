@@ -685,6 +685,7 @@
             Controls.Add(panel2);
             Name = "Patient_Bill_List_Downpayment";
             Text = "Patient_Bill_List_Downpayment";
+            WindowState = FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)dgvBills).EndInit();
             panel1.ResumeLayout(false);
             panel2.ResumeLayout(false);

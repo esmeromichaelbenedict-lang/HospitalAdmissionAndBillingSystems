@@ -51,7 +51,7 @@
             btnNursesNotes = new Button();
             pnlProfile = new Panel();
             panel9 = new Panel();
-            dataGridView2 = new DataGridView();
+            dgvCurrentMedications = new DataGridView();
             lblStatus = new Label();
             label32 = new Label();
             label33 = new Label();
@@ -91,7 +91,7 @@
             ((System.ComponentModel.ISupportInitialize)dgvPatients).BeginInit();
             pnlProfile.SuspendLayout();
             panel9.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCurrentMedications).BeginInit();
             panel8.SuspendLayout();
             panel7.SuspendLayout();
             panel3.SuspendLayout();
@@ -125,6 +125,7 @@
             btnDashboard.TabIndex = 0;
             btnDashboard.Text = "Dashboard";
             btnDashboard.UseVisualStyleBackColor = false;
+            btnDashboard.Click += btnDashboard_Click;
             // 
             // btnLogout
             // 
@@ -206,6 +207,7 @@
             button8.TabIndex = 1;
             button8.Text = "Add Patient";
             button8.UseVisualStyleBackColor = false;
+            button8.Click += button8_Click;
             // 
             // btnPatient
             // 
@@ -352,7 +354,7 @@
             // panel9
             // 
             panel9.BackColor = Color.White;
-            panel9.Controls.Add(dataGridView2);
+            panel9.Controls.Add(dgvCurrentMedications);
             panel9.Controls.Add(lblStatus);
             panel9.Controls.Add(label32);
             panel9.Controls.Add(label33);
@@ -361,13 +363,13 @@
             panel9.Size = new Size(352, 220);
             panel9.TabIndex = 73;
             // 
-            // dataGridView2
+            // dgvCurrentMedications
             // 
-            dataGridView2.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView2.Location = new Point(28, 43);
-            dataGridView2.Name = "dataGridView2";
-            dataGridView2.Size = new Size(295, 77);
-            dataGridView2.TabIndex = 20;
+            dgvCurrentMedications.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvCurrentMedications.Location = new Point(28, 43);
+            dgvCurrentMedications.Name = "dgvCurrentMedications";
+            dgvCurrentMedications.Size = new Size(295, 77);
+            dgvCurrentMedications.TabIndex = 20;
             // 
             // lblStatus
             // 
@@ -733,6 +735,7 @@
             Controls.Add(dateTimePicker1);
             Name = "NursePatient";
             Text = "NursePatient";
+            WindowState = FormWindowState.Maximized;
             panel4.ResumeLayout(false);
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
@@ -742,7 +745,7 @@
             pnlProfile.ResumeLayout(false);
             panel9.ResumeLayout(false);
             panel9.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvCurrentMedications).EndInit();
             panel8.ResumeLayout(false);
             panel8.PerformLayout();
             panel7.ResumeLayout(false);
@@ -803,7 +806,7 @@
         private Label lblFullName;
         private Label lblAdmissionID;
         private Panel panel9;
-        private DataGridView dataGridView2;
+        private DataGridView dgvCurrentMedications;
         private Label lblStatus;
         private Label label32;
         private Label label33;

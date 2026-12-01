@@ -509,7 +509,6 @@
             btnDischarge.TabIndex = 5;
             btnDischarge.Text = "Discharge";
             btnDischarge.UseVisualStyleBackColor = false;
-
             // 
             // btnDiagnosis
             // 
@@ -635,6 +634,7 @@
             Controls.Add(panel1);
             Name = "AdminRoomUI";
             Text = "AdminRoomUI";
+            WindowState = FormWindowState.Maximized;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvPatients).EndInit();

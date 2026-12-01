@@ -36,7 +36,15 @@ namespace HospitalPRAC.UI.AdminPatient
             txtInsuranceCompany.MaxLength = 100;
             txtMemberID.MaxLength = 50;
 
-            // Age: automatic mula sa Date of Birth
+            // ===== Name fields: bawal ang number =====
+            txtLastName.KeyPress += NameField_KeyPress;
+            txtFirstName.KeyPress += NameField_KeyPress;
+            txtMI.KeyPress += NameField_KeyPress;
+            txtSuffix.KeyPress += NameField_KeyPress;
+            txtCompanionName.KeyPress += NameField_KeyPress;
+
+            // ===== Date of Birth: 130 years ago hanggang ngayong araw lang =====
+            dtpDOB.MinDate = DateTime.Today.AddYears(-130);
             dtpDOB.MaxDate = DateTime.Today;
             dtpDOB.ValueChanged += dtpDOB_ValueChanged;
 
@@ -72,6 +80,21 @@ namespace HospitalPRAC.UI.AdminPatient
             button.Enabled = enabled;
             button.BackColor = enabled ? _buttonColors[button] : Color.Gainsboro;
         }
+
+        // ===================== NAME INPUT FILTER =====================
+        // Letters, space, tuldok (Jr., Ma.), gitling (Dela-Cruz), apostrophe (O'Neil) lang
+
+        private void NameField_KeyPress(object? sender, KeyPressEventArgs e)
+        {
+            char c = e.KeyChar;
+
+            if (char.IsControl(c)) return;   // Backspace, Ctrl+C/V, etc.
+
+            if (!char.IsLetter(c) && c != ' ' && c != '.' && c != '-' && c != '\'')
+                e.Handled = true;            // i-block ang number at ibang symbols
+        }
+
+        // ===================== AGE =====================
 
         private void dtpDOB_ValueChanged(object? sender, EventArgs e)
         {
@@ -150,7 +173,13 @@ namespace HospitalPRAC.UI.AdminPatient
             txtFirstName.Text = p.FirstName;
             txtMI.Text = p.MiddleName;
             txtSuffix.Text = p.Suffix;
-            dtpDOB.Value = p.DateOfBirth > DateTime.Today ? DateTime.Today : p.DateOfBirth;
+
+            // I-clamp sa loob ng MinDate/MaxDate para hindi mag-error ang DateTimePicker
+            DateTime dob = p.DateOfBirth;
+            if (dob > dtpDOB.MaxDate) dob = dtpDOB.MaxDate;
+            if (dob < dtpDOB.MinDate) dob = dtpDOB.MinDate;
+            dtpDOB.Value = dob;
+
             cmbSex.Text = p.Sex;
             cmbCivilStatus.Text = p.CivilStatus;
             txtAddress.Text = p.Address;
@@ -244,6 +273,21 @@ namespace HospitalPRAC.UI.AdminPatient
 
             dtpAdmissionDate.Format = DateTimePickerFormat.Custom;
             dtpAdmissionDate.CustomFormat = "MMM dd, yyyy hh:mm tt";
+
+            SetAdmissionDateLimits();
+        }
+
+        // Admission Date: ilang araw pabalik lang (late encoding) hanggang ngayong araw.
+        // Ang oras na lampas sa "ngayon" ay sasaluhin ng AdmissionController.
+        private void SetAdmissionDateLimits()
+        {
+            DateTime min = DateTime.Today.AddDays(-AdmissionController.MaxAdmissionDaysBack);
+            DateTime max = DateTime.Today.AddDays(1).AddSeconds(-1);   // hanggang 11:59:59 PM ngayon
+
+            // Unahin ang MinDate para hindi mag-conflict sa lumang MaxDate
+            dtpAdmissionDate.MinDate = DateTimePicker.MinimumDateTime;
+            dtpAdmissionDate.MaxDate = max;
+            dtpAdmissionDate.MinDate = min;
         }
 
         private void LoadAdmissionDropdowns()
@@ -458,7 +502,10 @@ namespace HospitalPRAC.UI.AdminPatient
         {
             _loadingDropdowns = true;
 
+            // I-refresh ang limits (kung naiwang bukas ang form lampas hatinggabi)
+            SetAdmissionDateLimits();
             dtpAdmissionDate.Value = DateTime.Now;
+
             txtChiefComplaint.Clear();
             txtAdmittingDiagnosis.Clear();
 
@@ -555,7 +602,6 @@ namespace HospitalPRAC.UI.AdminPatient
             dischargeForm.FormClosed += (s, args) => this.Close();
             dischargeForm.Show();
             this.Hide();
-
         }
 
         private void btnServices_Click(object sender, EventArgs e)

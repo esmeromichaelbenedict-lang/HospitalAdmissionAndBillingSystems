@@ -28,8 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            cmbWardFilter = new ComboBox();
-            cmbStatusFilter = new ComboBox();
             btnSearch = new Button();
             txtSearch = new TextBox();
             label2 = new Label();
@@ -94,22 +92,6 @@
             panel4.SuspendLayout();
             SuspendLayout();
             // 
-            // cmbWardFilter
-            // 
-            cmbWardFilter.FormattingEnabled = true;
-            cmbWardFilter.Location = new Point(934, 210);
-            cmbWardFilter.Name = "cmbWardFilter";
-            cmbWardFilter.Size = new Size(147, 23);
-            cmbWardFilter.TabIndex = 75;
-            // 
-            // cmbStatusFilter
-            // 
-            cmbStatusFilter.FormattingEnabled = true;
-            cmbStatusFilter.Location = new Point(1087, 210);
-            cmbStatusFilter.Name = "cmbStatusFilter";
-            cmbStatusFilter.Size = new Size(147, 23);
-            cmbStatusFilter.TabIndex = 74;
-            // 
             // btnSearch
             // 
             btnSearch.BackColor = Color.FromArgb(0, 0, 64);
@@ -144,9 +126,9 @@
             // 
             dgvDischargedPatients.BackgroundColor = Color.White;
             dgvDischargedPatients.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvDischargedPatients.Location = new Point(170, 239);
+            dgvDischargedPatients.Location = new Point(170, 242);
             dgvDischargedPatients.Name = "dgvDischargedPatients";
-            dgvDischargedPatients.Size = new Size(1064, 448);
+            dgvDischargedPatients.Size = new Size(1064, 445);
             dgvDischargedPatients.TabIndex = 70;
             // 
             // panel1
@@ -562,6 +544,7 @@
             btnServices.TabIndex = 6;
             btnServices.Text = "Services";
             btnServices.UseVisualStyleBackColor = false;
+            btnServices.Click += btnServices_Click;
             // 
             // btnDischarge
             // 
@@ -693,8 +676,6 @@
             ClientSize = new Size(1370, 749);
             Controls.Add(panel2);
             Controls.Add(pnlPatientProfile);
-            Controls.Add(cmbWardFilter);
-            Controls.Add(cmbStatusFilter);
             Controls.Add(btnSearch);
             Controls.Add(txtSearch);
             Controls.Add(label2);
@@ -702,6 +683,7 @@
             Controls.Add(panel1);
             Name = "AdminDischargePatientUI";
             Text = "AdminDischargePatientUI";
+            WindowState = FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)dgvDischargedPatients).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
@@ -723,9 +705,6 @@
         }
 
         #endregion
-
-        private ComboBox cmbWardFilter;
-        private ComboBox cmbStatusFilter;
         private Button btnSearch;
         private TextBox txtSearch;
         private Label label2;
