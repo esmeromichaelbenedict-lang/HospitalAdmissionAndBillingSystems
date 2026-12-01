@@ -53,7 +53,7 @@
             panel8 = new Panel();
             lblER = new Label();
             label6 = new Label();
-            dataGridView1 = new DataGridView();
+            dgvMedicationDue = new DataGridView();
             panel4.SuspendLayout();
             panel5.SuspendLayout();
             panel1.SuspendLayout();
@@ -61,7 +61,7 @@
             panel3.SuspendLayout();
             panel7.SuspendLayout();
             panel8.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvMedicationDue).BeginInit();
             SuspendLayout();
             // 
             // label2
@@ -231,18 +231,20 @@
             // lblTotalPatients
             // 
             lblTotalPatients.AutoSize = true;
-            lblTotalPatients.Location = new Point(86, 81);
+            lblTotalPatients.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTotalPatients.Location = new Point(88, 75);
             lblTotalPatients.Name = "lblTotalPatients";
-            lblTotalPatients.Size = new Size(13, 15);
+            lblTotalPatients.Size = new Size(19, 21);
             lblTotalPatients.TabIndex = 1;
             lblTotalPatients.Text = "0";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(57, 49);
+            label3.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label3.Location = new Point(34, 21);
             label3.Name = "label3";
-            label3.Size = new Size(77, 15);
+            label3.Size = new Size(131, 25);
             label3.TabIndex = 0;
             label3.Text = "Total Patients";
             // 
@@ -259,18 +261,20 @@
             // lblAdmitted
             // 
             lblAdmitted.AutoSize = true;
-            lblAdmitted.Location = new Point(92, 81);
+            lblAdmitted.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblAdmitted.Location = new Point(93, 76);
             lblAdmitted.Name = "lblAdmitted";
-            lblAdmitted.Size = new Size(13, 15);
+            lblAdmitted.Size = new Size(19, 21);
             lblAdmitted.TabIndex = 2;
             lblAdmitted.Text = "0";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(69, 49);
+            label4.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.Location = new Point(50, 21);
             label4.Name = "label4";
-            label4.Size = new Size(57, 15);
+            label4.Size = new Size(95, 25);
             label4.TabIndex = 1;
             label4.Text = "Admitted";
             // 
@@ -287,18 +291,20 @@
             // lblICU
             // 
             lblICU.AutoSize = true;
-            lblICU.Location = new Point(106, 81);
+            lblICU.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblICU.Location = new Point(98, 75);
             lblICU.Name = "lblICU";
-            lblICU.Size = new Size(13, 15);
+            lblICU.Size = new Size(19, 21);
             lblICU.TabIndex = 3;
             lblICU.Text = "0";
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(77, 49);
+            label5.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.Location = new Point(43, 21);
             label5.Name = "label5";
-            label5.Size = new Size(71, 15);
+            label5.Size = new Size(120, 25);
             label5.TabIndex = 2;
             label5.Text = "ICU Patients";
             // 
@@ -315,35 +321,37 @@
             // lblER
             // 
             lblER.AutoSize = true;
-            lblER.Location = new Point(102, 81);
+            lblER.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblER.Location = new Point(100, 75);
             lblER.Name = "lblER";
-            lblER.Size = new Size(13, 15);
+            lblER.Size = new Size(19, 21);
             lblER.TabIndex = 4;
             lblER.Text = "0";
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(75, 49);
+            label6.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.Location = new Point(48, 21);
             label6.Name = "label6";
-            label6.Size = new Size(65, 15);
+            label6.Size = new Size(110, 25);
             label6.TabIndex = 3;
             label6.Text = "ER Patients";
             // 
-            // dataGridView1
+            // dgvMedicationDue
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(168, 444);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1170, 250);
-            dataGridView1.TabIndex = 30;
+            dgvMedicationDue.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvMedicationDue.Location = new Point(168, 444);
+            dgvMedicationDue.Name = "dgvMedicationDue";
+            dgvMedicationDue.Size = new Size(1170, 250);
+            dgvMedicationDue.TabIndex = 30;
             // 
             // NurseDashboard
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1370, 749);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvMedicationDue);
             Controls.Add(panel8);
             Controls.Add(panel7);
             Controls.Add(panel3);
@@ -354,6 +362,7 @@
             Name = "NurseDashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "NurseDashboard";
+            WindowState = FormWindowState.Maximized;
             panel4.ResumeLayout(false);
             panel5.ResumeLayout(false);
             panel5.PerformLayout();
@@ -367,7 +376,7 @@
             panel7.PerformLayout();
             panel8.ResumeLayout(false);
             panel8.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvMedicationDue).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -396,7 +405,7 @@
         private Label label5;
         private Panel panel8;
         private Label label6;
-        private DataGridView dataGridView1;
+        private DataGridView dgvMedicationDue;
         private Label lblAdmitted;
         private Label lblICU;
         private Label lblER;

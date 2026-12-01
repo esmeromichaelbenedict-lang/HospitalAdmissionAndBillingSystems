@@ -1,13 +1,19 @@
 ﻿using Hospital2;
+using Hospital2.UI.NurseDashboard;
 using HospitalPRAC.BusinessLogic.Controller;
 using HospitalPRAC.Model;
-using HospitalUI.UI.NursesNotes;
+using NurseAddPatientForm = HospitalUI.UI.NurseAddPatient.NurseAddPatient;
 
 namespace HospitalUI.UI.NursePatient
 {
     public partial class NursePatient : Form
     {
         private readonly NurseCensusController _controller = new NurseCensusController();
+
+        private readonly CurrentMedicationController _currentMedController = new CurrentMedicationController();
+
+        // BAGO: DataGridView sa ilalim ng "Current Medications"
+        private DataGridView? _currentMedGrid;
 
         // BAGO: Admission ID ng patient na naka-open sa profile popup
         private int _currentAdmissionId;
@@ -26,6 +32,8 @@ namespace HospitalUI.UI.NursePatient
             dgvPatients.MultiSelect = false;
             dgvPatients.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPatients.RowHeadersVisible = false;
+
+            SetupCurrentMedicationGrid();   // BAGO
 
             // Filter dropdowns: pili lang, bawal mag-type
             cmbWardFilter.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -155,7 +163,86 @@ namespace HospitalUI.UI.NursePatient
             lblChiefComplaint.Text = profile.ChiefComplaint;
             lblStatus.Text = profile.Status;
 
+            LoadCurrentMedications(profile.AdmissionID);   
+
             OpenProfileWindow();
+        }
+
+
+        private void SetupCurrentMedicationGrid()
+        {
+
+            _currentMedGrid = dgvCurrentMedications;
+
+            if (_currentMedGrid == null)
+                return;
+
+            _currentMedGrid.AutoGenerateColumns = false;
+            _currentMedGrid.Columns.Clear();
+            _currentMedGrid.ReadOnly = true;
+            _currentMedGrid.AllowUserToAddRows = false;
+            _currentMedGrid.AllowUserToDeleteRows = false;
+            _currentMedGrid.AllowUserToResizeRows = false;
+            _currentMedGrid.RowHeadersVisible = false;
+            _currentMedGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            _currentMedGrid.MultiSelect = false;
+            _currentMedGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            _currentMedGrid.BackgroundColor = Color.White;
+
+            AddMedicationColumn("MedicineName", "Medicine", 130);
+            AddMedicationColumn("Dose", "Dose", 60);
+            AddMedicationColumn("Frequency", "Frequency", 85);
+            AddMedicationColumn("TimeText", "Time", 75);
+
+            _currentMedGrid.DataBindingComplete += (s, e) => _currentMedGrid.ClearSelection();
+        }
+
+        private void AddMedicationColumn(string property, string header, int weight)
+        {
+            _currentMedGrid!.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "col" + property,
+                DataPropertyName = property,
+                HeaderText = header,
+                FillWeight = weight
+            });
+        }
+
+        private static DataGridView? FindGrid(Control parent)
+        {
+            foreach (Control control in parent.Controls)
+            {
+                if (control is DataGridView grid) return grid;
+
+                DataGridView? inner = FindGrid(control);
+                if (inner != null) return inner;
+            }
+            return null;
+        }
+
+        // BAGO: CURRENT MEDICATIONS - LOAD DATA
+        private void LoadCurrentMedications(int admissionId)
+        {
+            if (_currentMedGrid == null)
+            {
+                MessageBox.Show("Walang DataGridView sa loob ng pnlProfile para sa Current Medications.");
+                return;
+            }
+
+            try
+            {
+                // Burahin muna para hindi maiwan ang gamot ng naunang patient
+                _currentMedGrid.DataSource = null;
+                _currentMedGrid.DataSource = _currentMedController.GetByAdmission(admissionId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error loading Current Medications:\n" + ex.Message,
+                    "Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         // BAGO: MEDICATION BUTTON (nasa loob ng profile popup)
@@ -175,6 +262,9 @@ namespace HospitalUI.UI.NursePatient
                 using var medicationForm = new global::HospitalUI.UI.NursePatientMedication.NursePatientMedication(_currentAdmissionId);
                 medicationForm.StartPosition = FormStartPosition.CenterParent;
                 medicationForm.ShowDialog(owner);
+
+                // BAGO: i-refresh pagkasara ng Medication window
+                LoadCurrentMedications(_currentAdmissionId);
             }
             catch (Exception ex)
             {
@@ -305,6 +395,22 @@ namespace HospitalUI.UI.NursePatient
             Form1 loginForm = new Form1();
             loginForm.FormClosed += (s, args) => this.Close();
             loginForm.Show();
+            this.Hide();
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            NurseAddPatientForm addPatientForm = new NurseAddPatientForm();
+            addPatientForm.FormClosed += (s, args) => this.Show();
+            addPatientForm.Show();
+            this.Hide();
+        }
+
+        private void btnDashboard_Click(object sender, EventArgs e)
+        {
+            NurseDashboard nurseDashboard = new NurseDashboard();
+            nurseDashboard.FormClosed += (s, args) => this.Show();
+            nurseDashboard.Show();
             this.Hide();
         }
     }

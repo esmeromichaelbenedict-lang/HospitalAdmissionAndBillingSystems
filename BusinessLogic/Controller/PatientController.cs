@@ -1,11 +1,17 @@
 ﻿using HospitalPRAC.BusinessLogic.Repository;
 using HospitalPRAC.Model;
+using System.Text.RegularExpressions;
 
 namespace HospitalPRAC.BusinessLogic.Controller
 {
     public class PatientController
     {
         private readonly IPatientRepository _repository;
+
+        // Letters (kasama ñ, é), space, tuldok, gitling, apostrophe lang — bawal ang number
+        private static readonly Regex NamePattern = new Regex(@"^[\p{L} .'\-]+$");
+
+        private const int MaxAgeYears = 130;
 
         public PatientController() : this(new PatientRepository()) { }
 
@@ -80,6 +86,9 @@ namespace HospitalPRAC.BusinessLogic.Controller
                 if (string.IsNullOrWhiteSpace(input.CompanionName))
                     return "Please enter the Accompanying Person's full name.";
 
+                if (!IsValidName(input.CompanionName, true))
+                    return "Accompanying Person's name must not contain numbers or symbols.";
+
                 return null;
             }
 
@@ -87,13 +96,22 @@ namespace HospitalPRAC.BusinessLogic.Controller
             if (string.IsNullOrWhiteSpace(input.LastName) || string.IsNullOrWhiteSpace(input.FirstName))
                 return "Last Name and First Name are required.";
 
+            if (!IsValidName(input.LastName, true) ||
+                !IsValidName(input.FirstName, true) ||
+                !IsValidName(input.MiddleName, false) ||
+                !IsValidName(input.Suffix, false))
+                return "Names must contain letters only (no numbers).";
+
             if (string.IsNullOrWhiteSpace(input.Sex) || string.IsNullOrWhiteSpace(input.CivilStatus))
                 return "Please select Sex and Civil Status.";
 
             if (input.DateOfBirth.Date > DateTime.Today)
                 return "Date of birth cannot be in the future.";
 
-            if (!int.TryParse(input.Age, out int age) || age < 0 || age > 130)
+            if (input.DateOfBirth.Date < DateTime.Today.AddYears(-MaxAgeYears))
+                return "Date of birth is too far in the past.";
+
+            if (!int.TryParse(input.Age, out int age) || age < 0 || age > MaxAgeYears)
                 return "Age must be a number from 0 to 130.";
 
             if (!string.IsNullOrWhiteSpace(input.Weight) &&
@@ -109,7 +127,18 @@ namespace HospitalPRAC.BusinessLogic.Controller
                  !string.IsNullOrWhiteSpace(input.CompanionContact)))
                 return "Please enter the Accompanying Person's full name.";
 
+            if (!IsValidName(input.CompanionName, false))
+                return "Accompanying Person's name must not contain numbers or symbols.";
+
             return null;
+        }
+
+        private static bool IsValidName(string? value, bool required)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return !required;
+
+            return NamePattern.IsMatch(value.Trim());
         }
 
         public static string MakeFullName(PatientInput input)

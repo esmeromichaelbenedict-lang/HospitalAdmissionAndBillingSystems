@@ -665,6 +665,7 @@
             Controls.Add(panel1);
             Name = "AdminDiagnosisUI";
             Text = "AdminDiagnosisUI";
+            WindowState = FormWindowState.Maximized;
             Panel.ResumeLayout(false);
             Panel.PerformLayout();
             panel8.ResumeLayout(false);

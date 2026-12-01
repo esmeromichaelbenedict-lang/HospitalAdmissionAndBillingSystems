@@ -9,11 +9,38 @@ namespace Hospital2
     public partial class Form1 : Form
     {
         private UserController userController;
+
         public Form1()
         {
             InitializeComponent();
             userController = new UserController();
+
+
+            txtPassword.UseSystemPasswordChar = false;
+            txtPassword.PasswordChar = '*';
+
+
+            rbShowPassword.AutoCheck = false;
+            rbShowPassword.Checked = false;
+            rbShowPassword.Click += rbShowPassword_Click;
+            rbShowPassword.CheckedChanged += rbShowPassword_CheckedChanged;
+
+            this.AcceptButton = btnLogin;
         }
+
+
+        private void rbShowPassword_Click(object? sender, EventArgs e)
+        {
+            rbShowPassword.Checked = !rbShowPassword.Checked;
+        }
+
+        private void rbShowPassword_CheckedChanged(object? sender, EventArgs e)
+        {
+
+            txtPassword.PasswordChar = rbShowPassword.Checked ? '\0' : '*';
+        }
+
+
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
@@ -28,8 +55,8 @@ namespace Hospital2
                     switch (matchingUser.Role)
                     {
                         case "Nurse":
-                           NurseDashboard nurseForm = new NurseDashboard();
-                           nurseForm.FormClosed += (s, args) => this.Close();
+                            NurseDashboard nurseForm = new NurseDashboard();
+                            nurseForm.FormClosed += (s, args) => this.Close();
                             nurseForm.Show();
                             break;
 
@@ -61,7 +88,6 @@ namespace Hospital2
                 MessageBox.Show(EX.Message);
                 this.Show();
             }
-
         }
     }
 }

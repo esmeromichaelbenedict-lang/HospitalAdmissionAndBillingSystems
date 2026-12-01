@@ -14,6 +14,9 @@ namespace HospitalPRAC.BusinessLogic.Controller
         private readonly IPatientRepository _patients;
         private readonly IRoomRepository _rooms;
 
+        // Gaano kalayo sa nakaraan pwedeng i-encode ang admission (late encoding)
+        public const int MaxAdmissionDaysBack = 7;
+
         public AdmissionController()
             : this(new AdmissionRepository(), new PatientRepository(), new RoomRepository()) { }
 
@@ -126,6 +129,9 @@ namespace HospitalPRAC.BusinessLogic.Controller
 
             if (request.AdmissionDateTime > DateTime.Now.AddMinutes(5))
                 return "Admission date and time cannot be in the future.";
+
+            if (request.AdmissionDateTime.Date < DateTime.Today.AddDays(-MaxAdmissionDaysBack))
+                return $"Admission date cannot be more than {MaxAdmissionDaysBack} days ago.";
 
             if (string.IsNullOrWhiteSpace(request.Reason))
                 return "Please enter the Chief Complaint.";

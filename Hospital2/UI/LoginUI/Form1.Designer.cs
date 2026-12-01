@@ -34,6 +34,7 @@
             label1 = new Label();
             label2 = new Label();
             pnlLogin = new Panel();
+            rbShowPassword = new RadioButton();
             label4 = new Label();
             label3 = new Label();
             pictureBoxHospital = new PictureBox();
@@ -56,7 +57,7 @@
             // 
             txtPassword.BackColor = SystemColors.Control;
             txtPassword.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPassword.Location = new Point(328, 378);
+            txtPassword.Location = new Point(328, 353);
             txtPassword.Name = "txtPassword";
             txtPassword.Size = new Size(271, 27);
             txtPassword.TabIndex = 6;
@@ -66,7 +67,7 @@
             txtUsername.BackColor = SystemColors.Control;
             txtUsername.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtUsername.ForeColor = SystemColors.WindowText;
-            txtUsername.Location = new Point(328, 319);
+            txtUsername.Location = new Point(328, 294);
             txtUsername.Name = "txtUsername";
             txtUsername.Size = new Size(271, 27);
             txtUsername.TabIndex = 7;
@@ -75,7 +76,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(328, 296);
+            label1.Location = new Point(328, 271);
             label1.Name = "label1";
             label1.Size = new Size(75, 20);
             label1.TabIndex = 8;
@@ -85,7 +86,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(328, 355);
+            label2.Location = new Point(328, 330);
             label2.Name = "label2";
             label2.Size = new Size(70, 20);
             label2.TabIndex = 9;
@@ -94,6 +95,7 @@
             // pnlLogin
             // 
             pnlLogin.BackColor = Color.White;
+            pnlLogin.Controls.Add(rbShowPassword);
             pnlLogin.Controls.Add(label4);
             pnlLogin.Controls.Add(label3);
             pnlLogin.Controls.Add(txtUsername);
@@ -106,6 +108,17 @@
             pnlLogin.Name = "pnlLogin";
             pnlLogin.Size = new Size(896, 632);
             pnlLogin.TabIndex = 11;
+            // 
+            // rbShowPassword
+            // 
+            rbShowPassword.AutoSize = true;
+            rbShowPassword.Location = new Point(492, 386);
+            rbShowPassword.Name = "rbShowPassword";
+            rbShowPassword.Size = new Size(107, 19);
+            rbShowPassword.TabIndex = 12;
+            rbShowPassword.TabStop = true;
+            rbShowPassword.Text = "Show Password";
+            rbShowPassword.UseVisualStyleBackColor = true;
             // 
             // label4
             // 
@@ -151,6 +164,7 @@
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
+            WindowState = FormWindowState.Maximized;
             pnlLogin.ResumeLayout(false);
             pnlLogin.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxHospital).EndInit();
@@ -169,5 +183,6 @@
         private Label label4;
         private Label label3;
         private PictureBox pictureBoxHospital;
+        private RadioButton rbShowPassword;
     }
 }

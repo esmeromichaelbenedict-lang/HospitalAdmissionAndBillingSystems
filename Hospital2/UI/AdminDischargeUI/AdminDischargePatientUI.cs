@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
@@ -12,6 +11,7 @@ using Hospital2.UI.NurseDashboard;
 using HospitalPRAC.UI.AdminPatient;
 using HospitalPRAC.UI.RoomUI;
 using HospitalUI.UI.AdminMedications;
+using HospitalUI.UI.AdminServicesUI;
 
 namespace HospitalUI.UI.AdminDischargeUI
 {
@@ -67,6 +67,10 @@ namespace HospitalUI.UI.AdminDischargeUI
             dgvDiagnoses.RowHeadersVisible = false;
             dgvDiagnoses.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
+
+            // DIAGNOSIS COLUMN LANG ANG IPAPAKITA
+            dgvDiagnoses.DataBindingComplete +=
+                dgvDiagnoses_DataBindingComplete;
 
             // CREATE FLOATING POPUP
             CreateOverlay();
@@ -333,6 +337,24 @@ namespace HospitalUI.UI.AdminDischargeUI
             }
         }
 
+        // DIAGNOSIS ONLY
+        private void dgvDiagnoses_DataBindingComplete(
+            object sender,
+            DataGridViewBindingCompleteEventArgs e)
+        {
+            if (dgvDiagnoses.Columns.Count == 0)
+                return;
+
+            // Unang column (diagnosis) lang ang visible, nakatago ang iba
+            foreach (DataGridViewColumn column in dgvDiagnoses.Columns)
+            {
+                column.Visible = column.Index == 0;
+            }
+
+            dgvDiagnoses.Columns[0].HeaderText = "Diagnosis";
+            dgvDiagnoses.ClearSelection();
+        }
+
         // CLOSE POPUP
         private void HidePatientPopup()
         {
@@ -413,11 +435,10 @@ namespace HospitalUI.UI.AdminDischargeUI
 
         private void button1_Click(object sender, EventArgs e)
         {
-            NurseDashboard adminDashBoard = new NurseDashboard();
-            adminDashBoard.FormClosed += (s, args) => this.Close();
-            adminDashBoard.Show();
+            AdminDashBoard adminDashboard = new AdminDashBoard();
+            adminDashboard.FormClosed += (s, args) => this.Close();
+            adminDashboard.Show();
             this.Hide();
-
         }
 
         private void btnPatient_Click(object sender, EventArgs e)
@@ -455,6 +476,14 @@ namespace HospitalUI.UI.AdminDischargeUI
 
             servicesForm.FormClosed += (s, args) => this.Close();
 
+            servicesForm.Show();
+            this.Hide();
+        }
+
+        private void btnServices_Click(object sender, EventArgs e)
+        {
+            var servicesForm = new global::HospitalUI.UI.AdminServicesUI.AdminServicesUI();
+            servicesForm.FormClosed += (s, args) => this.Close();
             servicesForm.Show();
             this.Hide();
         }

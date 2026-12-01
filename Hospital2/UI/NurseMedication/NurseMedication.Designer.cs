@@ -356,6 +356,7 @@
             Controls.Add(panel1);
             Name = "NurseMedication";
             Text = "NurseMedication";
+            WindowState = FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)dgvMedications).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvPatients).EndInit();
             panel4.ResumeLayout(false);

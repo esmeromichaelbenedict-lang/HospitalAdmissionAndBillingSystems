@@ -1,7 +1,6 @@
 ﻿
 using BusinessLogic.Controller;
 using Model;
-
 using System;
 using System.Linq;
 using System.Windows.Forms;

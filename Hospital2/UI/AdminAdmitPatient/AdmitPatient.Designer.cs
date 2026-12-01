@@ -1088,6 +1088,7 @@
             Name = "AdmitPatient";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Patient";
+            WindowState = FormWindowState.Maximized;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);

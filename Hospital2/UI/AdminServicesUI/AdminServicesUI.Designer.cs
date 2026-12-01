@@ -643,6 +643,7 @@
             Controls.Add(panel1);
             Name = "AdminServicesUI";
             Text = "AdminServicesUI";
+            WindowState = FormWindowState.Maximized;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             Panel.ResumeLayout(false);

@@ -17,15 +17,25 @@ namespace HospitalUI.UI.NurseAddPatient
         {
             InitializeComponent();
 
-            LoadDropdowns();   // <-- BAGO: lagyan ng laman ang Sex at Civil Status
+            LoadDropdowns();
+
+            // ===== Birthdate limit: 130 years ago hanggang ngayong araw lang =====
+            dtpBirthdate.MinDate = DateTime.Today.AddYears(-130);
+            dtpBirthdate.MaxDate = DateTime.Today;
+            dtpBirthdate.Value = DateTime.Today;
+
+            // ===== Name fields: bawal ang number =====
+            txtLastName.KeyPress += NameField_KeyPress;
+            txtFirstName.KeyPress += NameField_KeyPress;
+            txtMiddleName.KeyPress += NameField_KeyPress;
+            txtSuffix.KeyPress += NameField_KeyPress;
+            txtAccFullName.KeyPress += NameField_KeyPress;
 
             rbUnconscious.AutoCheck = false;
             rbUnconscious.Click += rbUnconscious_Click;
             rbUnconscious.CheckedChanged += rbUnconscious_CheckedChanged;
             dtpBirthdate.ValueChanged += dtpBirthdate_ValueChanged;
             btnAddPatient.Click += btnAddPatient_Click;
-
-            dtpBirthdate.MaxDate = DateTime.Today;
 
             ApplyUnconsciousState();
             UpdateAge();
@@ -47,6 +57,19 @@ namespace HospitalUI.UI.NurseAddPatient
                 "Single", "Married", "Widowed", "Separated", "Divorced"
             });
             cmbCivilStatus.SelectedIndex = -1;
+        }
+
+        // ===== Name input filter =====
+        // Letters, space, tuldok (Jr., Ma.), gitling (Dela-Cruz), apostrophe (O'Neil) lang
+
+        private void NameField_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            char c = e.KeyChar;
+
+            if (char.IsControl(c)) return;   // Backspace, Ctrl+C/V, etc.
+
+            if (!char.IsLetter(c) && c != ' ' && c != '.' && c != '-' && c != '\'')
+                e.Handled = true;            // i-block ang number at ibang symbols
         }
 
         // ===== Unconscious =====
@@ -95,7 +118,7 @@ namespace HospitalUI.UI.NurseAddPatient
             txtSuffix.Clear();
             txtMiddleName.Clear();
             dtpBirthdate.Value = DateTime.Today;
-            cmbSex.SelectedIndex = -1;          // <-- BAGO
+            cmbSex.SelectedIndex = -1;
             cmbCivilStatus.SelectedIndex = -1;
             txtAddress.Clear();
             txtContactNo.Clear();
@@ -109,7 +132,7 @@ namespace HospitalUI.UI.NurseAddPatient
             txtAccContactNo.Clear();
         }
 
-        // ===== Validation =====
+        // ===== Validation (mabilis na feedback lang; ang main rules ay nasa PatientController) =====
 
         private bool ValidateForm()
         {
@@ -187,6 +210,8 @@ namespace HospitalUI.UI.NurseAddPatient
             ClearAccompanyingPerson();
         }
 
+        // ===== Navigation =====
+
         private void btnDashboard_Click(object sender, EventArgs e)
         {
             NurseDashboard nurseDashboard = new NurseDashboard();
@@ -205,7 +230,7 @@ namespace HospitalUI.UI.NurseAddPatient
         private void button7_Click(object sender, EventArgs e)
         {
             global::HospitalUI.UI.NurseMedication.NurseMedication nurseMedication =
-        new global::HospitalUI.UI.NurseMedication.NurseMedication();
+                new global::HospitalUI.UI.NurseMedication.NurseMedication();
 
             nurseMedication.FormClosed += (s, args) => this.Close();
 
@@ -216,7 +241,7 @@ namespace HospitalUI.UI.NurseAddPatient
         private void button6_Click(object sender, EventArgs e)
         {
             global::HospitalUI.UI.NursesNotes.NursesNotes nurseNotes =
-     new global::HospitalUI.UI.NursesNotes.NursesNotes();
+                new global::HospitalUI.UI.NursesNotes.NursesNotes();
 
             nurseNotes.FormClosed += (s, args) => this.Close();
 
